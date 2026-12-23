@@ -29,7 +29,7 @@ const y = (i: number) => 50 + i * 100;
       <div class="weave">
         <ul lang={w.lang}>{words(w).map(([word, to]) => <li class:list={[to === 'price' && 'asks']}><span>{word}</span></li>)}</ul>
         <svg viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true">
-          {words(w).map(([, to], i) => { const j = means.findIndex((m) => m.id === to); return <path class:list={[to === 'price' && 'asks']} style={`--n:${i}`} pathLength="1" d={`M0 ${y(i)}C52 ${y(i)} 48 ${y(j)} 100 ${y(j)}`} />; })}
+          {words(w).map(([, to], i) => { const j = means.findIndex((m) => m.id === to); return <path class:list={[to === 'price' && 'asks']} d={`M0 ${y(i)}C52 ${y(i)} 48 ${y(j)} 100 ${y(j)}`} />; })}
         </svg>
         <ul class="means">{means.map((m) => <li class:list={[m.ask && 'you']}><i class:list={['sq', m.ask && 'you']} aria-hidden="true"></i><span>{m.text}</span></li>)}</ul>
       </div>
@@ -73,9 +73,10 @@ const y = (i: number) => 50 + i * 100;
   .loom:has(#say-en:checked) .tabs .tab-en::after, .loom:has(#say-ta:checked) .tabs .tab-ta::after, .loom:has(#say-mix:checked) .tabs .tab-mix::after { background: var(--petrol); }
   #say-en:focus-visible + label, #say-ta:focus-visible + label, #say-mix:focus-visible + label { outline: 2px solid var(--ink); outline-offset: -.375rem; border-radius: 4px; }
   @media (prefers-reduced-motion: no-preference) {
-    path { stroke-dasharray: 1; animation: draw .7s cubic-bezier(.3, .6, .2, 1) calc(var(--n) * 70ms) backwards; }
+    .weave svg { animation: draw .7s cubic-bezier(.3, .6, .2, 1) backwards; }
   }
-  @keyframes draw { from { stroke-dashoffset: 1; } }
+  /* the threads come out from behind a curtain; dashes would break them, because the drawing is stretched */
+  @keyframes draw { from { clip-path: inset(-1rem 100% -1rem 0); } to { clip-path: inset(-1rem -2rem -1rem 0); } }
 
   @media (max-width: 47.99rem) {
     .loom { margin-inline: calc(-1 * var(--gutter) + .5rem); }

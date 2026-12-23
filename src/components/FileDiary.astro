@@ -64,7 +64,7 @@ const card = [
 
 <style>
   .diary { position: relative; display: grid; grid-template-columns: minmax(0, 33fr) minmax(0, 28fr); box-shadow: var(--shadow-page); overflow: hidden; }
-  .strip span { position: relative; }
+  .strip span { position: relative; display: grid; }
   .strip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 
   .strip { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: .75rem 1.75rem 0; border-bottom: 1px solid var(--line-2); }
