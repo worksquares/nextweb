@@ -5,7 +5,7 @@
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), saves = () => navigator.connection?.saveData === true;
 const wide = matchMedia('(min-width: 75rem)'), hand = matchMedia('(max-width: 47.99rem)');
 const settled = new Promise((done) => (document.readyState === 'complete' ? done() : addEventListener('load', done, { once: true })));
-const KINDS = { av1: 'video/webm; codecs="av01.0.12M.08"', vp9: 'video/webm; codecs="vp09.00.50.08"', h264: 'video/mp4; codecs="avc1.640033"' };
+const KINDS = { av1: 'video/webm; codecs="av01.0.12M.08"', h264: 'video/mp4; codecs="avc1.640033"' };
 const LOOP = 14; // seconds: every film is one loop of this length
 const all = [];
 

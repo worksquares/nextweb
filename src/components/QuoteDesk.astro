@@ -6,7 +6,7 @@
  */
 const cuts = [
   { id: 'none', label: 'None', off: '', less: '', net: '3,56,000', tax: '64,080', sum: '4,20,080', each: '₹ 8,900 each: today’s list. In October this customer paid ₹ 8,450.', sign: '' },
-  { id: 'four', label: '4 per cent', off: '4 %', less: '14,240', net: '3,41,760', tax: '61,517', sum: '4,03,277', each: '₹ 8,544 each. This customer had 4 per cent the last time, too.', sign: '' },
+  { id: 'four', label: '4 per cent', off: '4 %', less: '14,240', net: '3,41,760', tax: '61,517', sum: '4,03,277', each: '₹ 8,544 each. This customer got 4 per cent last time, too.', sign: '' },
   { id: 'seven', label: '7 per cent', off: '7 %', less: '24,920', net: '3,31,080', tax: '59,594', sum: '3,90,674', each: '₹ 8,277 each. That is below your limit of ₹ 8,300, so the sales manager has to agree first.', sign: 'you' },
 ];
 const ways = [
@@ -22,8 +22,8 @@ const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll('
     <p class="mail"><b>The enquiry</b> “Please quote 40 pumps 2214-B, delivery to Erode, before Pongal.”</p>
     <ul>
       <li><i class="sq"></i><p><b>Price:</b> {nb('₹ 8,900')}, from today’s list.</p></li>
-      <li><i class="sq"></i><p><b>Stock:</b> 28 are here, 12 come on 7 January.</p></li>
-      <li><i class="sq"></i><p><b>Customer:</b> number 1187, pays in 30 days.</p></li>
+      <li><i class="sq"></i><p><b>Stock:</b> 28 are here, 12 arrive on 7 January.</p></li>
+      <li><i class="sq"></i><p><b>Customer:</b> number 1187, payment within 30 days.</p></li>
     </ul>
     <div class="ask">
       <p class="q"><b>You decide the discount.</b></p>
@@ -44,7 +44,7 @@ const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll('
             {c.off && <tr><th scope="row">Discount</th><td class="n">{nb(c.off)}</td><td class="n">−&nbsp;{c.less}</td></tr>}
             <tr class="soft"><th scope="row" colspan="2">Net</th><td class="n">{c.net}</td></tr>
             <tr class="soft last"><th scope="row" colspan="2">Tax, 18&nbsp;%</th><td class="n">{c.tax}</td></tr>
-            <tr class="sum"><th scope="row" colspan="2">Together</th><td class="n">₹&nbsp;{c.sum}</td></tr>
+            <tr class="sum"><th scope="row" colspan="2">Total</th><td class="n">₹&nbsp;{c.sum}</td></tr>
           </tbody>
         </table>
       ))}

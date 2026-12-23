@@ -7,6 +7,7 @@ import { createServer, request as ask } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
+import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -35,9 +36,16 @@ function readRules(file = join(ROOT, 'nginx/site.conf')) {
   return { bare: new RegExp(bare[1]), spelling, exact: new RegExp(exact[1]) };
 }
 
+/** The headers of every answer, read from the web server's own file. */
+export function readHeaders(file = join(ROOT, 'nginx/headers.conf')) {
+  const list = Object.fromEntries([...readFileSync(file, 'utf8').matchAll(/^add_header (\S+) "([^"]+)"/gm)].map(([, name, value]) => [name, value]));
+  if (!list['Content-Security-Policy']) throw new Error('headers.conf: the security rules are missing');
+  return list;
+}
+
 export function standIn({ dist = join(ROOT, 'dist'), form } = {}) {
   const old = new Map(readMap().map(({ from, to }) => [from.toLowerCase(), to]));
-  const rules = readRules();
+  const rules = readRules(), headers = readHeaders();
   const isFile = (path) => stat(path).then((s) => s.isFile(), () => false);
   const isFolder = (path) => stat(path).then((s) => s.isDirectory(), () => false);
 
@@ -46,14 +54,16 @@ export function standIn({ dist = join(ROOT, 'dist'), form } = {}) {
     const forward = (to, status = 301) => { answer.writeHead(status, { location: to }); answer.end(); };
     const file = async (path, status = 200) => {
       const all = await readFile(path), type = TYPES[extname(path)] ?? 'application/octet-stream';
+      const keep = path.includes('_astro') ? 'public, max-age=31536000, immutable' : path.includes('fonts') ? 'public, max-age=2592000' : 'no-cache';
       const [, from, to] = /^bytes=(\d+)-(\d*)$/.exec(request.headers.range ?? '') ?? [];
       if (from !== undefined && +from < all.length) { // films are asked for in parts
         const end = to ? Math.min(+to, all.length - 1) : all.length - 1;
-        answer.writeHead(206, { 'content-type': type, 'accept-ranges': 'bytes', 'content-range': `bytes ${from}-${end}/${all.length}`, 'content-length': end - from + 1 });
+        answer.writeHead(206, { ...headers, 'cache-control': keep, 'content-type': type, 'accept-ranges': 'bytes', 'content-range': `bytes ${from}-${end}/${all.length}`, 'content-length': end - from + 1 });
         return answer.end(all.subarray(+from, end + 1));
       }
-      answer.writeHead(status, { 'content-type': type, 'accept-ranges': 'bytes', 'content-length': all.length });
-      answer.end(all);
+      const zip = all.length > 1024 && /text|xml|svg|javascript/.test(type) && /gzip/.test(request.headers['accept-encoding'] ?? ''), body = zip ? gzipSync(all) : all;
+      answer.writeHead(status, { ...headers, 'cache-control': keep, 'content-type': type, 'content-length': body.length, ...(zip ? { 'content-encoding': 'gzip', vary: 'Accept-Encoding' } : { 'accept-ranges': 'bytes' }) });
+      answer.end(body);
     };
 
     const to = old.get((rules.bare.exec(uri)?.groups.front ?? uri).toLowerCase());

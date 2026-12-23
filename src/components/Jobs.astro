@@ -7,9 +7,9 @@ type Step = [what: string, more: string, you?: true];
 const jobs: { id: string; name: string; asks: string; to?: string; steps: Step[] }[] = [
   { id: 'invoice', name: 'An incoming invoice', asks: 'From the mailbox into the accounts.', to: 'invoices', steps: [
     ['Reads the invoice', 'as it came: an email, a scan or a photograph.'],
-    ['Finds the order', 'and the note of the goods that came in.'],
+    ['Finds the order', 'and the goods receipt.'],
     ['Compares', 'pieces, prices and tax, line by line.'],
-    ['You decide', 'when a price differs: pay as ordered, pay as billed, or ask purchasing.', true],
+    ['You decide', 'when a price is different: pay as ordered, pay as billed, or ask purchasing.', true],
     ['Enters it', 'in the accounts, with the invoice attached.'],
   ] },
   { id: 'support', name: 'A support email', asks: '“Pump 2214 loses pressure after an hour.”', to: 'support-mail', steps: [
@@ -22,26 +22,26 @@ const jobs: { id: string; name: string; asks: string; to?: string; steps: Step[]
   { id: 'quote', name: 'A quote', asks: '“Please quote 40 pumps, bronze impeller, delivery to Erode.”', to: 'quotes', steps: [
     ['Reads the enquiry', 'and finds the customer and their terms.'],
     ['Takes the prices', 'from today’s list, not from the last quote.'],
-    ['Asks the stock', '28 are there, 12 come in three weeks.'],
+    ['Checks the stock', '28 are here, 12 arrive in three weeks.'],
     ['You decide', 'on the discount. Last time it was 4 per cent.', true],
     ['Writes the quote', 'in your own layout, ready to send.'],
   ] },
   { id: 'month', name: 'A month-end check', asks: 'The bank statement against the ledger.', to: 'month-end-check', steps: [
-    ['Matches the payments', '412 of 418 agree.'],
+    ['Matches the payments', '412 of 418 match.'],
     ['Lists the other six', 'each with the reason and its best guess.'],
     ['You decide', 'on those six, one by one.', true],
     ['Writes the note', 'for the file: what was checked, what was open, who decided.'],
   ] },
   { id: 'phone', name: 'A question by phone', asks: 'In Tamil, in English or in German.', steps: [
-    ['Answers', 'in the language of the caller, and says that it is a machine.'],
+    ['Answers', 'in the caller’s language, and says that it is a machine.'],
     ['Finds the order', 'by name or number, and says where it is.'],
     ['Writes down', 'who called, what they asked and what they were told.'],
-    ['A person takes over', 'when it is a complaint, or when the caller asks for one.', true],
+    ['A person takes over', 'if it is a complaint, or if the caller asks for one.', true],
   ] },
   { id: 'report', name: 'A weekly report', asks: 'Every Friday, before the meeting.', to: 'weekly-report', steps: [
-    ['Takes the figures', 'from the systems they stand in.'],
-    ['Writes what changed', 'and why, and names the source of every figure.'],
-    ['Marks', 'what it cannot explain, instead of guessing.'],
+    ['Collects the figures', 'from the systems that hold them.'],
+    ['Writes what changed', 'and why, with the source of every figure.'],
+    ['Marks', 'what it can’t explain, instead of guessing.'],
     ['You decide', 'what stays, what goes and who gets it.', true],
   ] },
 ];
@@ -55,7 +55,7 @@ const jobs: { id: string; name: string; asks: string; to?: string; steps: Step[]
   <div class="show">
     {jobs.map((j) => (
       <section class={`job-${j.id}`} aria-label={j.name}>
-        <h3>{j.name}</h3>
+        <h2>{j.name}</h2>
         <p>{j.asks}</p>
         {j.to && <a class="go" href={`/ai-agents/${j.to}/`}>Try this one yourself</a>}
         <ol>{j.steps.map(([what, more, you]) => <li class:list={[you && 'you']}><i class="sq"></i><p><b>{what}</b> {more}</p></li>)}</ol>
@@ -74,8 +74,8 @@ const jobs: { id: string; name: string; asks: string; to?: string; steps: Step[]
   .show { display: grid; }
   .show > section > .go { position: absolute; right: 2rem; top: 2rem; }
   .show > section { position: relative; grid-area: 1 / 1; padding: 1.75rem 2rem 1.5rem; visibility: hidden; opacity: 0; }
-  h3 { font-size: 1.5rem; }
-  h3 + p { margin-top: .375rem; color: var(--ink-3); font-size: 1.0625rem; }
+  h2 { font-size: 1.5rem; line-height: 1.3; letter-spacing: -.018em; }
+  h2 + p { margin-top: .375rem; color: var(--ink-3); font-size: 1.0625rem; }
   ol { margin-top: 1.5rem; }
   li { display: grid; grid-template-columns: .75rem minmax(0, 1fr); gap: 1rem; align-items: baseline; padding-block: .875rem; border-top: 1px solid var(--line-2); font-size: 1.0625rem; color: var(--ink-2); }
   li b { color: var(--ink); }

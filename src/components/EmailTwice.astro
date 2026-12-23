@@ -3,11 +3,11 @@
 type Reading = [state: 'yes' | 'no' | 'you', words: string];
 const line: { before?: string; said: string; after?: string; general: Reading; own: Reading; end?: string }[] = [
   { before: 'Please send ', said: '40\u00a0nos', general: ['yes', '40 pieces'], own: ['yes', '40 pieces'] },
-  { before: 'of ', said: '2214-B', general: ['no', 'A part number. Of what?'], own: ['yes', 'Pump 2214, bronze impeller'] },
+  { before: 'of ', said: '2214-B', general: ['no', 'A part number. For what?'], own: ['yes', 'Pump 2214, bronze impeller'] },
   { before: 'with ', said: 'the old flange', general: ['no', 'Worn out, or an earlier type?'], own: ['yes', 'Drawing 7, made until 2019'] },
   { before: 'to ', said: 'the Erode store', after: ',', general: ['no', 'A city in Tamil Nadu. Which address?'], own: ['yes', 'Customer 1187, second address'] },
   { said: 'same price as last time', after: ',', general: ['no', 'Which price? Which time?'], own: ['you', '₹\u00a08,450 in October, ₹\u00a08,900 on today’s list.'], end: 'A person decides.' },
-  { said: 'before Pongal', after: '. Kumar', general: ['yes', 'The middle of January'], own: ['yes', 'Must leave here by 11 January'] },
+  { said: 'before Pongal', after: '. Kumar', general: ['yes', 'Mid-January'], own: ['yes', 'Must leave here by 11 January'] },
 ];
 const sign = { yes: 'sq', no: 'sq no', you: 'sq you' };
 ---

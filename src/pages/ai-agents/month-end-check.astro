@@ -4,26 +4,26 @@ import MonthEnd from '../../components/MonthEnd.astro';
 ---
 <JobPage
   title="An agent for the month-end check | Digisquares"
-  description="It compares the bank statement with the ledger, finds what does not agree, and says why it thinks so. You decide on the few that are left."
-  h1="The month’s end, without the search"
-  lead="Bank and ledger never quite agree, and finding out why takes days. The agent compares every payment. What is left is a short list, and beside each line stands its best guess."
+  description="It compares the bank statement with the ledger, finds what doesn’t match, and suggests why. You decide on the few that are left."
+  h1="Month-end, without the search"
+  lead="Bank and ledger never quite match, and finding out why takes time. The agent compares every payment. What is left is a short list, with its best guess beside each line."
   piece="month" alt="The cloth with one straight fold down the middle: two halves that meet."
-  note="A made-up month. Decide on the six points: the number below them goes down, and at zero the month can be closed."
+  note="A made-up month. Decide on the six open points: the number below them goes down, and at zero the month can be closed."
   says={['It searches, you judge.', 'Of 418 payments, six are worth your time.']}
   comes="The bank statement as a file, and the ledger from your accounts. Also the list of open invoices, if there is one."
-  alone={['Matches each payment by sum, date and name, also when one of them is slightly off.', 'Finds what is missing on one side, booked twice, or booked with changed digits.', 'Writes beside each open point why it thinks so.', 'Writes the note for the file.']}
+  alone={['Matches each payment by amount, date and name, even if one of them is slightly off.', 'Finds what is missing on one side, booked twice, or booked with swapped digits.', 'Writes its best guess beside each open point, with the reason.', 'Writes the note for the file.']}
   yours={['Each open point: accept its guess, or say what it was.', 'When the month is closed.']}
   never={['Change the ledger without a yes.', 'Hide a difference, or book it away because it is small.']}
-  needs={['Bank statements and ledger of some months that are already closed.', 'How your bank and your program write names and numbers.', 'Somebody from accounts who can say what the right answer was.']}
-  wrong="A wrong guess stands there as a guess, with its reason, and you say no to it. Nothing in the ledger has changed by then. What it was in truth, the agent remembers for the next month."
+  needs={['Bank statements and ledgers for a few months that are already closed.', 'How your bank and your program write names and numbers.', 'Somebody from accounts who can say what the right answer was.']}
+  wrong="A wrong guess is marked as a guess, with its reason, and you reject it. Nothing in the ledger has changed by then. The agent remembers what it really was, for next month."
   one="payment" many="Payments"
   questions={[
-    { q: 'We have several banks and currencies.', a: 'It takes each statement for itself, and shows differences in the rate as what they are.' },
-    { q: 'Isn’t that what our accounting program does?', a: 'Many do it well, as long as sum and name agree exactly. If yours leaves you only a handful, you don’t need us for this.' },
-    { q: 'Can it do more than the bank?', a: 'Yes: stock against counting, supplier statements against your own books, wages against hours. It is the same kind of work.' },
-    { q: 'Who is responsible for the result?', a: 'You are, as today. That is why it shows its reasons and leaves each decision to a person.' },
+    { q: 'We have several banks and currencies.', a: 'It takes each statement on its own, and shows exchange rate differences for what they are.' },
+    { q: 'Isn’t that what our accounting program does?', a: 'Many do it well, as long as the amount and the name match exactly. If yours leaves you only a handful, you don’t need us for this.' },
+    { q: 'Can it do more than the bank?', a: 'Yes: stock against the count, supplier statements against your own books, wages against hours. It is the same kind of work.' },
+    { q: 'Who is responsible for the result?', a: 'You are, as you are today. That is why it shows its reasons and leaves each decision to a person.' },
   ]}
-  talk="How many days does your month’s end take?"
+  talk="How many days does your month-end take?"
   next={{ href: '/ai-agents/weekly-report/', label: 'The next job: the weekly report' }}
 >
   <MonthEnd />

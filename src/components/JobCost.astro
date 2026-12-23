@@ -12,9 +12,9 @@ const { one, many } = Astro.props;
     <p><label for="c-min">Minutes for one {one}</label><input id="c-min" inputmode="decimal" autocomplete="off" /></p>
     <p><label for="c-hour">What an hour costs you</label><input id="c-hour" inputmode="decimal" autocomplete="off" /></p>
   </div>
-  <p class="out" aria-live="polite" data-out>Pieces times minutes, divided by 60: that is the hours in a month. Times the cost of an hour: that is the money.</p>
+  <p class="out" aria-live="polite" data-out>Number a month × minutes ÷ 60 = hours a month. Hours × what an hour costs = the money.</p>
 </div>
-<p class="note">Your figures stay in this page. Take the cost of an hour in any currency; what comes out is in the same one. We don’t promise how much of it an agent saves you: the test shows it.</p>
+<p class="note">Your figures stay on this page. Use any currency; the result is in the same one. We don’t promise how much of it an agent will save you: the test shows that.</p>
 <script>import '../lib/cost.js';</script>
 
 <style>

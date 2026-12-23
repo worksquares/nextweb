@@ -7,27 +7,27 @@ import WaysIn from '../../components/WaysIn.astro';
 import Steps from '../../components/Steps.astro';
 import Talk from '../../components/Talk.astro';
 const safe = [
-  { is: 'An account of its own', text: 'It sees only what that account may see. What you would not show a new colleague, it does not see either.' },
+  { is: 'An account of its own', text: 'It sees only what that account may see. What you wouldn’t show a new colleague, it doesn’t see either.' },
   { is: 'Limits', text: 'A sum, a number of emails a day, a list of customers. Beyond them it stops and asks.' },
   { is: 'A record', text: 'Every step is written down: what it read, what it did, who agreed.' },
-  { is: 'A stop button', text: 'One button stops it at once. What was not finished stays open, and you see it.' },
+  { is: 'A stop button', text: 'One button stops it at once. Whatever is unfinished stays open, and you can see it.' },
 ];
 const questions = [
-  { q: 'When should we not use an agent?', a: 'When the job comes once a month and takes ten minutes. When nobody can say what a right result looks like. And when a simple rule in the software you already have would do: then we tell you which one.' },
-  { q: 'What happens when it is wrong?', a: 'It will be, sometimes. That is why the steps that matter wait for a person, and why every step is on record. What it got wrong becomes a new test case, so that it does not come back.' },
-  { q: 'What makes it cost more?', a: 'Systems that are hard to connect, papers that all look different, and many exceptions to the rule. You hear the price after we have seen a sample, and before you decide.' },
+  { q: 'When should we not use an agent?', a: 'When the job comes up once a month and takes ten minutes. When nobody can say what a correct result looks like. And when a simple rule in the software you already have would do: then we tell you which one.' },
+  { q: 'What happens when it is wrong?', a: 'It will be, sometimes. That is why the steps that matter wait for a person, and why every step is on record. What it got wrong becomes a new test case, so that it doesn’t happen again.' },
+  { q: 'What makes it cost more?', a: 'Systems that are hard to connect, documents that all look different, and many exceptions to the rule. We give you the price after we have seen a sample, and before you decide.' },
   { q: 'Can it do damage in our systems?', a: 'Only as much as its account allows, and we ask for as few rights as the job needs. In the first weeks it proposes, and your people do.' },
-  { q: 'Do we need a model of our own for it?', a: 'Often not. For many jobs a general model with your documents beside it is enough. Where your own words decide, we train one.' },
+  { q: 'Do we need a model of our own for it?', a: 'Often not. For many jobs a general model with your documents is enough. Where your own terms matter, we train one.' },
   { q: 'Does it learn from our data for others?', a: 'No. We never mix two customers, and we never use your documents to improve something we sell to somebody else.' },
-  { q: 'What if Digisquares closes one day?', a: 'What we make from your data is yours: a trained model, the cleaned data and the test cases. Who keeps the agent running then, and what you get for it, belongs in the contract. Ask us, and everybody else who offers you this, before you sign.' },
-  { q: 'What becomes of our people?', a: 'An agent takes over the looking up, the copying and the comparing. The decisions stay with your people, and so do the customers.' },
+  { q: 'What if Digisquares closes one day?', a: 'What we make from your data is yours: a trained model, the cleaned data and the test cases. Who keeps the agent running then, and what you receive, belongs in the contract. Ask us, and anyone else who offers you this, before you sign.' },
+  { q: 'What becomes of our people?', a: 'An agent takes over looking things up, copying and comparing. The decisions stay with your people, and so do the customers.' },
 ];
 ---
-<Base title="AI agents | Digisquares" description="Agents that do a whole job in the systems you already have: invoices, support mail, quotes, the month’s end, the weekly report. Where a person has to decide, they stop and ask.">
+<Base title="AI agents | Digisquares" description="Agents that do a whole job in the systems you already have: invoices, support mail, quotes, the month’s end, reports. Where a person decides, they stop and ask.">
   <Opening piece="agents" title="AI agents that finish the job" alt="A golden cloth in deep folds, row beside row of small silk squares.">
     <p slot="lead">An agent is a program that is given a job, not a question. It looks things up, works in your systems with the rights you give it, and goes on until the job is done or until it needs you.</p>
     <Jobs />
-    <p class="note">Six examples, with made-up figures. Copper marks the place where a person decides.</p>
+    <p class="note">Six examples, with made-up figures. Copper marks where a person decides.</p>
   </Opening>
 
   <section class="part in" aria-labelledby="h-safe">
@@ -40,7 +40,7 @@ const questions = [
     <div class="in">
       <h2 id="h-in">It works in what you have. <span>You don’t need a new system for it.</span></h2>
       <div class="more"><WaysIn /></div>
-      <p class="note">We look at your programs before we promise anything. If one of them lets nobody in, we say so.</p>
+      <p class="note">We look at your programs before we promise anything. If one of them can’t be connected, we say so.</p>
     </div>
   </section>
 
@@ -52,7 +52,7 @@ const questions = [
 
   <section class="part mist" aria-labelledby="h-ask">
     <div class="in">
-      <h2 id="h-ask">The questions one should ask</h2>
+      <h2 id="h-ask">Questions you should ask</h2>
       <dl class="more rows open">{questions.map(({ q, a }) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
     </div>
   </section>

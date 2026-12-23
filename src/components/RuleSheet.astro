@@ -3,14 +3,14 @@
 const ways = ['Alone', 'With my yes', 'Never'];
 const signs = ['', 'you', 'no'];
 const rules = [
-  { id: 'enter', step: 'Enter an invoice that agrees with its order', at: 0, means: ['It enters them as they come in. You find each one in the record.', 'It prepares them, and you press one button for each.', 'It checks them, and leaves the entering to you.'] },
-  { id: 'reply', step: 'Answer a customer’s question', at: 1, means: ['It answers at once, if it has found a source. If not, it asks you.', 'The reply lies ready with its sources. You read it and send it.', 'It finds the pages in the manual for you, and writes nothing.'] },
-  { id: 'discount', step: 'Give a discount', at: 1, means: ['Up to the limit you set. Above it, it asks.', 'It proposes what the customer had the last time. You decide.', 'It quotes the list price, always.'] },
-  { id: 'account', step: 'Enter a new bank account', at: 2, means: ['', '', 'This one is not for you to change: no agent of ours does it, because this is how money is stolen.'] },
+  { id: 'enter', step: 'Enter an invoice that agrees with its order', at: 0, means: ['It enters them as they come in. You find each one in the record.', 'It prepares them, and you press one button for each.', 'It checks them and leaves the data entry to you.'] },
+  { id: 'reply', step: 'Answer a customer’s question', at: 1, means: ['It answers right away if it has found a source. If not, it asks you.', 'The reply is ready, with its sources. You read it and send it.', 'It finds the pages in the manual for you, and writes nothing.'] },
+  { id: 'discount', step: 'Give a discount', at: 1, means: ['Up to the limit you set. Above it, it asks.', 'It proposes what the customer had last time. You decide.', 'It quotes the list price, always.'] },
+  { id: 'account', step: 'Enter a new bank account', at: 2, means: ['', '', 'This one is not yours to change: no agent of ours does it, because this is how money is stolen.'] },
 ];
 ---
 <form class="win sheet">
-  <div class="bar"><strong>What this agent may do</strong><span>Set it as you would. You can change it later, at any time.</span></div>
+  <div class="bar"><strong>What this agent may do</strong><span>Set it the way you would. You can change it at any time.</span></div>
   <ul>
     {rules.map((r) => (
       <li>
@@ -35,7 +35,7 @@ const rules = [
   .set > * { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.625rem; padding-inline: .875rem; border-radius: var(--r); color: var(--ink-3); white-space: nowrap; }
   label { cursor: pointer; }
   label:hover { color: var(--ink); }
-  .shut { opacity: .45; }
+  .shut { text-decoration: line-through; text-decoration-thickness: 1px; }
   .set .sq { opacity: .4; }
   .means { display: grid; color: var(--ink-2); line-height: 1.45; }
   .means p { grid-area: 1 / 1; align-self: center; visibility: hidden; opacity: 0; }
