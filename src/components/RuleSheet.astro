@@ -1,6 +1,6 @@
 ---
-/** What an agent may do, as the visitor sets it: for each step alone, only with a yes, or never; the sentence beside it says what that means on a working day. */
-const ways = ['Alone', 'With my yes', 'Never'];
+/** What an agent may do, as the visitor sets it: for each step alone, only if a person approves, or never; the sentence beside it says what that means on a working day. */
+const ways = ['Alone', 'If I approve', 'Never'];
 const signs = ['', 'you', 'no'];
 const rules = [
   { id: 'enter', step: 'Enter an invoice that matches its order', at: 0, means: ['It enters them as they come in. You find each one in the record.', 'It prepares them, and you press one button for each.', 'It checks them and leaves the data entry to you.'] },

@@ -30,10 +30,10 @@ export const PIECES = {
   'home-hand': { S: under([0.07, 0.08, 0.93, 0.5]), cut: CUTS.hand },
   // behind the promises: the shade of the cloth, with one golden ridge at its side
   'shade-wide': piece([1.6, 12.5, 15.5, -2.8], calm),
-  'shade-hand': piece([1, 7.5, 16, -4.2], calm),
-  // the end of the home page: near, golden, whole
-  'whole-wide': piece([3.2, 12.5, 0.8, -4.4], slow),
-  'whole-hand': piece([1.6, 7, 0.5, -3.6], slow),
+  'shade-hand': near(piece([1.28, 8.5, 0.5, -1.5], { ...calm, 'cloth.dir': -60, 'cloth.len': 12 }), 0.2),
+  // the end of the home page: golden, whole, and the form stands on it
+  'whole-wide': near(piece([3.6, 17, 1.5, -3], slow), 0.14),
+  'whole-hand': near(piece([1.16, 8.5, 0, -2.6], slow), 0.14),
   // AI agents: row beside row, in folds like a curtain's
   'agents-wide': piece([3, 15, 4, 2.5], curtain),
   'agents-hand': piece([1.4, 8, 3, 2.5], curtain),

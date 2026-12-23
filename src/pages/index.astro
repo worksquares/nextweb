@@ -3,7 +3,7 @@ import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Cloth from '../components/Cloth.astro';
 import DayWindow from '../components/DayWindow.astro';
-import InvoiceAgent from '../components/InvoiceAgent.astro';
+import SourcedReply from '../components/SourcedReply.astro';
 import EmailTwice from '../components/EmailTwice.astro';
 import Steps from '../components/Steps.astro';
 import Promises from '../components/Promises.astro';
@@ -21,7 +21,7 @@ const places = ['Email', 'Spreadsheets', 'Accounts', 'Orders and stock', 'Docume
     <div class="words">
       <h1 id="first">We build AI that knows your business.</h1>
       <p class="lead"><span>Models trained on your own documents.</span> <span>Agents that work in the systems you already have.</span></p>
-      <p class="ways"><a class="btn" href="#contact">Tell us about your case</a><a class="go" href="#agents">See an agent at work</a></p>
+      <p class="ways"><a class="btn" href="#contact">Tell us about the job</a><a class="go" href="#agents">See an agent at work</a></p>
     </div>
     <DayWindow />
   </section>
@@ -33,15 +33,18 @@ const places = ['Email', 'Spreadsheets', 'Accounts', 'Orders and stock', 'Docume
 
   <section class="part in agents" id="agents" aria-labelledby="h-agents">
     <h2 id="h-agents">An agent does the whole job. <span>Where a person has to decide, it stops and asks.</span></h2>
-    <div class="more"><InvoiceAgent /></div>
-    <p class="note">This agent is waiting for your answer: try it. The invoice is made up; the sums are right. Copper marks where a person decides.</p>
+    <div class="more"><SourcedReply about="order" /></div>
+    <p class="note">Another agent, another job. Press a sentence to see where it comes from, then decide. We made the case up; copper marks where a person decides.</p>
     <div class="rules">
-      <h3>What an agent may do is written down first. <span>It has the rights you give it and no others, it keeps a record of every step, and you can stop it at any time.</span></h3>
+      <div>
+        <h3>What an agent may do is written down first</h3>
+        <p>It has the rights you give it and no others, it keeps a record of every step, and you can stop it at any time.</p>
+      </div>
       <div>
         <dl>
           <div><dt><i class="sq"></i>Alone</dt><dd>Read an invoice, compare it with the order, and enter it when the two match.</dd></div>
-          <div><dt><i class="sq you"></i>Only with your yes</dt><dd>Pay a different price. Write to a supplier.</dd></div>
-          <div><dt><i class="sq no"></i>Never</dt><dd>Change a supplier’s bank account.</dd></div>
+          <div><dt><i class="sq you"></i>Only if you approve</dt><dd>Accept a different price. Write to a supplier.</dd></div>
+          <div><dt><i class="sq no"></i>Never</dt><dd>Release a payment. Change a supplier’s bank account.</dd></div>
         </dl>
         <p class="ways"><a class="go" href="/ai-agents/">AI agents, job by job</a></p>
       </div>
@@ -62,9 +65,10 @@ const places = ['Email', 'Spreadsheets', 'Accounts', 'Orders and stock', 'Docume
   </section>
 
   <section class="part in" aria-labelledby="h-how">
-    <h2 id="h-how">We start with one case. <span>Every step ends with a decision, and the decision is yours.</span></h2>
+    <h2 id="h-how">We start with one job</h2>
+    <p class="under">Every step ends with a decision, and the decision is yours.</p>
     <div class="more"><Steps /></div>
-    <p class="ways"><a class="go" href="/how-we-work/#ready">Is your case ready? Seven questions</a><a class="go" href="/how-we-work/">How we work</a></p>
+    <p class="ways"><a class="go" href="/how-we-work/#ready">Seven questions before you start</a><a class="go" href="/how-we-work/">How we work</a></p>
   </section>
 
   <Promises />
@@ -82,7 +86,7 @@ const places = ['Email', 'Spreadsheets', 'Accounts', 'Orders and stock', 'Docume
     </figure>
   </section>
 
-  <section class="part mist" id="contact" aria-labelledby="h-contact">
+  <section class="part mist goal" id="contact" aria-labelledby="h-contact">
     <div class="in talk">
       <div>
         <h2 id="h-contact">Which job takes your people too long?</h2>
@@ -91,9 +95,8 @@ const places = ['Email', 'Spreadsheets', 'Accounts', 'Orders and stock', 'Docume
       </div>
       <ContactForm />
     </div>
+    <div class="last"><Cloth name="whole" alt="The same cloth: every square in its place." /></div>
   </section>
-
-  <div class="last"><Cloth name="whole" alt="The same cloth, close: every square in its place." /></div>
 </Base>
 
 <style>
@@ -108,11 +111,12 @@ const places = ['Email', 'Spreadsheets', 'Accounts', 'Orders and stock', 'Docume
   .places p { color: var(--ink-2); font-size: 1.125rem; }
   .places ul { display: flex; flex: 1 1 34rem; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.75rem; max-width: 52rem; }
   .places li { font-size: 1.375rem; font-weight: 500; letter-spacing: -.02em; }
-  .agents { padding-top: clamp(3.5rem, 6vw, 5.5rem); }
+  .agents { padding-top: clamp(3rem, 4.5vw, 4rem); }
+  .agents :global(.win) { box-shadow: var(--shadow-page); }
 
   .rules { display: grid; grid-template-columns: minmax(0, 27fr) minmax(0, 34fr); gap: 2rem 0; margin-top: clamp(4rem, 7vw, 6.5rem); }
-  .rules h3 { padding-inline-end: 3rem; }
-  .rules > div { padding-inline-start: 1.75rem; }
+  .rules h3 + p { max-width: 25em; margin-top: .75rem; padding-inline-end: 1rem; color: var(--ink-2); }
+  .rules > div + div { padding-inline-start: 1.75rem; }
   .rules dl div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: .25rem 1.5rem; padding-block: 1.125rem; border-top: 1px solid var(--line); }
   .rules dl div:last-child { border-bottom: 1px solid var(--line); }
   .rules dt { display: flex; align-items: baseline; gap: .75rem; font-weight: 600; }
@@ -131,7 +135,10 @@ const places = ['Email', 'Spreadsheets', 'Accounts', 'Orders and stock', 'Docume
   .talk { display: grid; grid-template-columns: minmax(0, 24fr) minmax(0, 34fr); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: start; }
   .say { max-width: 24em; margin-top: 1.25rem; color: var(--ink-2); font-size: 1.1875rem; line-height: 1.45; }
 
-  .last { position: relative; height: clamp(15rem, 31vw, 34rem); overflow: hidden; }
+  /* the form, where the page wants to lead, stands on the cloth */
+  .goal { position: relative; padding-bottom: 7rem; overflow: hidden; }
+  .goal .in { position: relative; z-index: 1; }
+  .last { position: absolute; inset: auto 0 0; height: clamp(17rem, 27vw, 30rem); overflow: hidden; }
 
   @media (max-width: 74.99rem) {
     .first { aspect-ratio: 1.12; min-height: 47rem; }
@@ -141,7 +148,7 @@ const places = ['Email', 'Spreadsheets', 'Accounts', 'Orders and stock', 'Docume
     .first .ways { margin-top: 1.625rem; }
     .first :global(.day) { left: auto; right: var(--gutter); top: 45%; width: min(39rem, 66%); }
     .rules, .talk { grid-template-columns: minmax(0, 1fr); }
-    .rules > div { padding-inline-start: 0; }
+    .rules > div + div { padding-inline-start: 0; }
   }
   @media (max-width: 61.99rem) {
     .own { grid-template-columns: minmax(0, 1fr); }
@@ -164,10 +171,10 @@ const places = ['Email', 'Spreadsheets', 'Accounts', 'Orders and stock', 'Docume
     .places { display: block; padding-block: 2.25rem; }
     .places ul { justify-content: flex-start; gap: .25rem 1.25rem; margin-top: .75rem; }
     .places li { font-size: 1.1875rem; }
-    .rules h3 { padding-inline-end: 0; }
     .rules dl div { grid-template-columns: minmax(0, 1fr); }
     .rules dd { padding-inline-start: 1.5rem; }
     .when { grid-template-columns: minmax(0, 1fr); }
-    .last { height: 62vw; }
+    .goal { padding-bottom: 5.5rem; }
+    .last { height: 21rem; }
   }
 </style>

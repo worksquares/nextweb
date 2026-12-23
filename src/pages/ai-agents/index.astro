@@ -4,17 +4,10 @@ import Opening from '../../components/Opening.astro';
 import Jobs from '../../components/Jobs.astro';
 import RuleSheet from '../../components/RuleSheet.astro';
 import WaysIn from '../../components/WaysIn.astro';
-import Steps from '../../components/Steps.astro';
 import Talk from '../../components/Talk.astro';
-const safe = [
-  { is: 'An account of its own', text: 'It sees only what that account may see. What you wouldn’t show a new colleague, it doesn’t see either.' },
-  { is: 'Limits', text: 'A sum, a number of emails a day, a list of customers. Beyond them it stops and asks.' },
-  { is: 'A record', text: 'Every step is written down: what it read, what it did, who agreed.' },
-  { is: 'A stop button', text: 'One button stops it at once. Whatever is unfinished stays open, and you can see it.' },
-];
 const questions = [
   { q: 'When should we not use an agent?', a: 'When the job comes up once a month and takes ten minutes. When nobody can say what a correct result looks like. And when a simple rule in the software you already have would do: then we tell you which one.' },
-  { q: 'What happens when it is wrong?', a: 'It will be, sometimes. That is why the steps that matter wait for a person, and why every step is on record. What it got wrong becomes a new test case, so that it doesn’t happen again.' },
+  { q: 'What happens when it is wrong?', a: 'It will be, sometimes. That is why the steps that matter wait for a person, and why every step is on record. What it got wrong becomes a new test case, and the next version has to pass it.' },
   { q: 'What makes it cost more?', a: 'Systems that are hard to connect, documents that all look different, and many exceptions to the rule. We give you the price after we have seen a sample, and before you decide.' },
   { q: 'Can it do damage in our systems?', a: 'Only as much as its account allows, and we ask for as few rights as the job needs. In the first weeks it only proposes, and your people act.' },
   { q: 'Do we need a model of our own for it?', a: 'Often not. For many jobs a general model with your documents is enough. Where your own terms matter, we train one.' },
@@ -27,35 +20,33 @@ const questions = [
   <Opening piece="agents" title="AI agents that finish the job" alt="A golden cloth in deep folds, row beside row of small silk squares.">
     <p slot="lead">An agent is a program that is given a job, not a question. It looks things up, works in your systems with the rights you give it, and goes on until the job is done or until it needs you.</p>
     <Jobs />
-    <p class="note">Six examples, with made-up figures. Copper marks where a person decides.</p>
+    <p class="note">Five examples, with made-up figures. Copper marks where a person decides.</p>
   </Opening>
 
   <section class="part in" aria-labelledby="h-safe">
-    <h2 id="h-safe">You can leave it alone, <span>because it was told first what it may not do.</span></h2>
+    <h2 id="h-safe">You can let it work alone, <span>because it was told first what it may not do.</span></h2>
     <div class="more"><RuleSheet /></div>
-    <dl class="more rows">{safe.map((s) => <div><dt>{s.is}</dt><dd>{s.text}</dd></div>)}</dl>
+    <p class="under safe">It has an account of its own and sees only what that account may see. Beyond the limits you set, a sum or a number of emails a day, it stops and asks. Every step is on record. And one button stops it at once: whatever is unfinished stays open, and you can see it.</p>
   </section>
 
   <section class="part mist" aria-labelledby="h-in">
     <div class="in">
-      <h2 id="h-in">It works in what you have. <span>You don’t need a new system for it.</span></h2>
+      <h2 id="h-in">It works with what you have</h2>
+      <p class="under">You don’t need a new system for it.</p>
       <div class="more"><WaysIn /></div>
       <p class="note">We look at your programs before we promise anything. If one of them can’t be connected, we say so.</p>
+      <p class="ways"><a class="go" href="/how-we-work/">How we get from one job to an agent at work</a><a class="go" href="/how-we-work/#ready">Seven questions before you start</a></p>
     </div>
   </section>
 
-  <section class="part in" aria-labelledby="h-how">
-    <h2 id="h-how">From one job to an agent at work. <span>Every step ends with a decision, and the decision is yours.</span></h2>
-    <div class="more"><Steps /></div>
-    <p class="ways"><a class="go" href="/how-we-work/#ready">Is your case ready? Seven questions</a><a class="go" href="/custom-ai-training/#test-sheet">What the test looks like</a></p>
-  </section>
-
-  <section class="part mist" aria-labelledby="h-ask">
-    <div class="in">
-      <h2 id="h-ask">Questions you should ask</h2>
-      <dl class="more rows open">{questions.map(({ q, a }) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
-    </div>
+  <section class="part in" aria-labelledby="h-ask">
+    <h2 id="h-ask">Questions you should ask</h2>
+    <dl class="more rows open">{questions.map(({ q, a }) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
   </section>
 
   <Talk title="Which job would you give it first?" />
 </Base>
+
+<style>
+  .safe { max-width: 44em; margin-top: 2rem; }
+</style>

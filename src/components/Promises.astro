@@ -35,8 +35,10 @@ const promises = [
   dd { color: #c5d6d8; }
   @media (max-width: 74.99rem) { .in::before { width: 100vw; background: linear-gradient(90deg, var(--deep) 66%, rgb(5 35 43 / .45)); } dl { max-width: 36rem; } }
   @media (max-width: 47.99rem) {
-    .in { padding-block: 4.5rem 21rem; }
-    .in::before { width: 100vw; background: linear-gradient(var(--deep) calc(100% - 22rem), transparent calc(100% - 13rem)); }
+    /* on a phone the cloth lies below the words, as wide as the screen */
+    .wall :global(.cloth) { inset: auto 0 0; height: 19rem; }
+    .in { padding-block: 4.5rem 20.5rem; }
+    .in::before { inset: auto auto 0 calc(50% - 50vw); width: 100vw; height: 19rem; background: linear-gradient(var(--deep), transparent 45%); }
     dl div { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

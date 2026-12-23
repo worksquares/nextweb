@@ -1,6 +1,6 @@
 ---
 /**
- * Six jobs of an agent, step by step. Radio buttons choose the job; no script is needed. Without styles, all six stand
+ * Five jobs of an agent, step by step. Radio buttons choose the job; no script is needed. Without styles, all five stand
  * one below the other. A copper square is the place where a person decides.
  */
 type Step = [what: string, more: string, you?: true];
@@ -32,13 +32,7 @@ const jobs: { id: string; name: string; asks: string; to?: string; steps: Step[]
     ['You decide', 'on those six, one by one.', true],
     ['Writes the note', 'for the file: what was checked, what was open, who decided.'],
   ] },
-  { id: 'phone', name: 'A question by phone', asks: 'In Tamil, in English or in German.', steps: [
-    ['Answers', 'in the caller’s language, and says that it is a machine.'],
-    ['Finds the order', 'by name or number, and says where it is.'],
-    ['Writes down', 'who called, what they asked and what they were told.'],
-    ['A person takes over', 'if it is a complaint, or if the caller asks for one.', true],
-  ] },
-  { id: 'report', name: 'A weekly report', asks: 'Every Friday, before the meeting.', to: 'weekly-report', steps: [
+  { id: 'report', name: 'A weekly report', asks: 'Every Monday, before the meeting.', to: 'weekly-report', steps: [
     ['Collects the figures', 'from the systems that hold them.'],
     ['Writes what changed', 'and why, with the source of every figure.'],
     ['Marks', 'what it can’t explain, instead of guessing.'],
@@ -49,7 +43,7 @@ const jobs: { id: string; name: string; asks: string; to?: string; steps: Step[]
 <form class="win jobs">
   {jobs.map((j, i) => <input type="radio" name="job" id={`job-${j.id}`} checked={i === 0} aria-label={j.name} />)}
   <div class="pick">
-    <p>Six jobs</p>
+    <p>Five jobs</p>
     {jobs.map((j) => <label for={`job-${j.id}`}>{j.name}</label>)}
   </div>
   <div class="show">
@@ -82,9 +76,9 @@ const jobs: { id: string; name: string; asks: string; to?: string; steps: Step[]
   li.you { margin-inline: -1rem; padding-inline: 1rem; background: var(--glow); border-top-color: transparent; border-radius: 4px; color: var(--ink); }
   li.you b { color: var(--copper); }
   li.you + li { border-top-color: transparent; }
-  .jobs > input:nth-of-type(1):checked ~ .show > section:nth-child(1), .jobs > input:nth-of-type(2):checked ~ .show > section:nth-child(2), .jobs > input:nth-of-type(3):checked ~ .show > section:nth-child(3), .jobs > input:nth-of-type(4):checked ~ .show > section:nth-child(4), .jobs > input:nth-of-type(5):checked ~ .show > section:nth-child(5), .jobs > input:nth-of-type(6):checked ~ .show > section:nth-child(6) { visibility: visible; opacity: 1; }
-  .jobs > input:nth-of-type(1):checked ~ .pick label:nth-of-type(1), .jobs > input:nth-of-type(2):checked ~ .pick label:nth-of-type(2), .jobs > input:nth-of-type(3):checked ~ .pick label:nth-of-type(3), .jobs > input:nth-of-type(4):checked ~ .pick label:nth-of-type(4), .jobs > input:nth-of-type(5):checked ~ .pick label:nth-of-type(5), .jobs > input:nth-of-type(6):checked ~ .pick label:nth-of-type(6) { background: #fff; box-shadow: 0 0 0 1px var(--line-2), 0 1px 2px rgb(3 22 28 / .06); color: var(--ink); font-weight: 500; }
-  .jobs > input:nth-of-type(1):focus-visible ~ .pick label:nth-of-type(1), .jobs > input:nth-of-type(2):focus-visible ~ .pick label:nth-of-type(2), .jobs > input:nth-of-type(3):focus-visible ~ .pick label:nth-of-type(3), .jobs > input:nth-of-type(4):focus-visible ~ .pick label:nth-of-type(4), .jobs > input:nth-of-type(5):focus-visible ~ .pick label:nth-of-type(5), .jobs > input:nth-of-type(6):focus-visible ~ .pick label:nth-of-type(6) { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .jobs > input:nth-of-type(1):checked ~ .show > section:nth-child(1), .jobs > input:nth-of-type(2):checked ~ .show > section:nth-child(2), .jobs > input:nth-of-type(3):checked ~ .show > section:nth-child(3), .jobs > input:nth-of-type(4):checked ~ .show > section:nth-child(4), .jobs > input:nth-of-type(5):checked ~ .show > section:nth-child(5){ visibility: visible; opacity: 1; }
+  .jobs > input:nth-of-type(1):checked ~ .pick label:nth-of-type(1), .jobs > input:nth-of-type(2):checked ~ .pick label:nth-of-type(2), .jobs > input:nth-of-type(3):checked ~ .pick label:nth-of-type(3), .jobs > input:nth-of-type(4):checked ~ .pick label:nth-of-type(4), .jobs > input:nth-of-type(5):checked ~ .pick label:nth-of-type(5){ background: #fff; box-shadow: 0 0 0 1px var(--line-2), 0 1px 2px rgb(3 22 28 / .06); color: var(--ink); font-weight: 500; }
+  .jobs > input:nth-of-type(1):focus-visible ~ .pick label:nth-of-type(1), .jobs > input:nth-of-type(2):focus-visible ~ .pick label:nth-of-type(2), .jobs > input:nth-of-type(3):focus-visible ~ .pick label:nth-of-type(3), .jobs > input:nth-of-type(4):focus-visible ~ .pick label:nth-of-type(4), .jobs > input:nth-of-type(5):focus-visible ~ .pick label:nth-of-type(5){ outline: 2px solid var(--ink); outline-offset: 1px; }
   @media (prefers-reduced-motion: no-preference) {
     .show > section { transition: opacity .25s ease-out; }
   }

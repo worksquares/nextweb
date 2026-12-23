@@ -24,14 +24,16 @@ const p = Astro.props;
 
   <section class="part in" aria-labelledby="h-job">
     <h2 id="h-job">{p.says[0]} <span>{p.says[1]}</span></h2>
-    <dl class="more rows">
-      <div><dt>What comes in</dt><dd>{p.comes}</dd></div>
-      <div><dt>What it does alone</dt><dd><ul>{p.alone.map((t) => <li><i class="sq"></i>{t}</li>)}</ul></dd></div>
-      <div><dt>Where you decide</dt><dd><ul>{p.yours.map((t) => <li><i class="sq you"></i>{t}</li>)}</ul></dd></div>
-      <div><dt>What it never does</dt><dd><ul>{p.never.map((t) => <li><i class="sq no"></i>{t}</li>)}</ul></dd></div>
-      <div><dt>What we need from you</dt><dd><ul class="plain">{p.needs.map((t) => <li>{t}</li>)}</ul></dd></div>
-      <div><dt>When it is wrong</dt><dd>{p.wrong}</dd></div>
-    </dl>
+    <p class="under"><b>What comes in.</b> {p.comes}</p>
+    <div class="more three">
+      <div><h3>What it does alone</h3><ul>{p.alone.map((t) => <li><i class="sq"></i>{t}</li>)}</ul></div>
+      <div><h3>Where you decide</h3><ul>{p.yours.map((t) => <li><i class="sq you"></i>{t}</li>)}</ul></div>
+      <div><h3>What it never does</h3><ul>{p.never.map((t) => <li><i class="sq no"></i>{t}</li>)}</ul></div>
+    </div>
+    <div class="two">
+      <div><h3>What we need from you</h3><ul class="plain">{p.needs.map((t) => <li>{t}</li>)}</ul></div>
+      <div><h3>When it is wrong</h3><p>{p.wrong}</p></div>
+    </div>
   </section>
 
   <section class="part mist" aria-labelledby="h-cost">
@@ -51,7 +53,14 @@ const p = Astro.props;
 </Base>
 
 <style>
-  ul { display: grid; gap: .625rem; }
-  li { display: grid; grid-template-columns: .75rem minmax(0, 1fr); gap: .875rem; align-items: baseline; }
+  .under b { font-weight: 500; color: var(--ink); }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem clamp(1.5rem, 3vw, 3rem); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem clamp(1.5rem, 5vw, 5rem); margin-top: clamp(2.5rem, 4vw, 3.75rem); }
+  .three > div, .two > div { padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  ul { display: grid; gap: .75rem; margin-top: 1rem; }
+  li { display: grid; grid-template-columns: .75rem minmax(0, 1fr); gap: .875rem; align-items: baseline; color: var(--ink-2); }
   .plain li { display: block; }
+  .two p { max-width: 36em; margin-top: 1rem; color: var(--ink-2); }
+  @media (max-width: 61.99rem) { .three { grid-template-columns: minmax(0, 1fr); gap: 2rem; } }
+  @media (max-width: 47.99rem) { .two { grid-template-columns: minmax(0, 1fr); gap: 2rem; } }
 </style>

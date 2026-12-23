@@ -1,39 +1,65 @@
 ---
 /**
  * A reply to a customer in which every sentence shows where it comes from. The sentences are radio buttons: choose one, and
- * its source opens below. The last one is what the agent could not find out by itself.
+ * its source opens below. The last one is what the agent could not find out by itself. When a person has decided, what
+ * follows takes the place of the buttons.
  */
-const parts = [
-  { id: 'when', says: 'Your pump 2214 was delivered in March 2018.', from: 'Delivery note 4471', text: '“Pump 2214, 1 piece, 12 March 2018, to the maintenance desk.”' },
-  { id: 'why', says: 'Pumps of that year have an older shaft seal, and it wears when the water is hot.', from: 'Manual 2214, page 31', text: '“Until 2019: seal S-2. Not for water above 70 °C for longer than one hour.”' },
-  { id: 'what', says: 'The newer seal S-4 fits without any change to the pump.', from: 'Service note 12', text: '“S-4 replaces S-2 in all pumps of the types 2210 to 2218. No other part is needed.”' },
-  { id: 'price', says: 'It costs ₹ 1,240, and we have it in stock.', from: 'Price list of 1 December, and the stock', text: '“S-4: ₹ 1,240.” In stock this morning: 14.' },
-  { id: 'open', says: 'Shall we send it to the address in Erode?', from: 'Not found', text: 'There are two addresses for this customer. The agent does not guess: it asks.', you: true },
-];
-const ends = [
-  { id: 'erode', label: 'Send it, to Erode', then: 'Sent at 08:55 under your name. The seal goes out tomorrow, and both emails are filed under the customer.' },
-  { id: 'plant', label: 'To the other address', then: 'Sent at 08:55. The agent makes a note: seals for this customer go to the other address.' },
-  { id: 'self', label: 'I’ll answer myself', then: 'Nothing is sent. The draft stays on file, with its four sources.' },
-];
+type Case = { asks: string; by: string; at: [string, string]; parts: { says: string; from: string; text: string; you?: boolean }[]; ends: { label: string; then: string }[] };
+const cases: Record<'seal' | 'order', Case> = {
+  seal: {
+    asks: 'Our pump 2214 loses pressure after about an hour. We have changed the oil, but it makes no difference. What can we do?', by: 'Meena, maintenance', at: ['08:52', '08:53'],
+    parts: [
+      { says: 'Your pump 2214 was delivered in March 2018.', from: 'Delivery note 4471', text: '“Pump 2214, 1 piece, 12 March 2018, to the maintenance desk.”' },
+      { says: 'Pumps of that year have an older shaft seal, and it wears when the water is hot.', from: 'Manual 2214, page 31', text: '“Until 2019: seal S-2. Not for water above 70 °C for longer than one hour.”' },
+      { says: 'The newer seal S-4 fits without any change to the pump.', from: 'Service note 12', text: '“S-4 replaces S-2 in all pumps of the types 2210 to 2218. No other part is needed.”' },
+      { says: 'It costs ₹ 1,240, and we have it in stock.', from: 'Price list of 1 December, and the stock', text: '“S-4: ₹ 1,240.” In stock this morning: 14.' },
+      { says: 'Shall we send it to the address in Erode?', from: 'Not found', text: 'There are two addresses for this customer. The agent does not guess: it asks.', you: true },
+    ],
+    ends: [
+      { label: 'Send it, to Erode', then: 'Sent at 08:55 under your name. The seal goes out tomorrow, and both emails are filed under the customer.' },
+      { label: 'To the other address', then: 'Sent at 08:55. The agent makes a note: seals for this customer go to the other address.' },
+      { label: 'I’ll answer myself', then: 'Nothing is sent. The draft stays on file, with its four sources.' },
+    ],
+  },
+  order: {
+    asks: 'You said our eight valves would be here on Tuesday. It is Wednesday. Where are they?', by: 'Ravi, purchasing', at: ['09:20', '09:21'],
+    parts: [
+      { says: 'Your order 5097 left us on Monday at 16:20.', from: 'Delivery note 4985', text: '“Order 5097, valves V-40, 6 pieces, collected on 14 December, 16:20.”' },
+      { says: 'The carrier has it in Salem and will deliver it tomorrow morning.', from: 'The carrier’s tracking, 09:20', text: '“In the depot in Salem. Delivery on Thursday before 12:00.”' },
+      { says: 'It contains six of your eight valves: two did not pass our pressure test.', from: 'Test record of 14 December', text: '“V-40, numbers 117 and 121: leak at 9 bar. Rejected.”' },
+      { says: 'The other two will leave on Friday.', from: 'Production plan', text: '“V-40, 2 pieces for order 5097: ready on Friday, 18 December.”' },
+      { says: 'Because of the delay we send them at our cost.', from: 'Nobody has decided that yet', text: 'The agent proposes it, because you did the same in October. It is your money, so it asks.', you: true },
+    ],
+    ends: [
+      { label: 'Yes, send it', then: 'Sent at 09:24 under your name. Dispatch has a note: the two valves go out free of charge.' },
+      { label: 'Send it without that', then: 'The last sentence is gone, and the reply was sent at 09:24.' },
+      { label: 'I’ll call them', then: 'Nothing is sent. The draft and its four sources stay open beside you while you talk.' },
+    ],
+  },
+};
+interface Props { about?: keyof typeof cases }
+const { asks, by, at, parts, ends } = cases[Astro.props.about ?? 'seal'];
 const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll(' °', '\u00a0°');
 ---
 <form class="win reply">
-  {parts.map((p, i) => <input type="radio" name="sentence" id={`says-${p.id}`} checked={i === 1} aria-label={nb(p.says)} />)}
-  {ends.map((e) => <input type="radio" name="end" id={`end-${e.id}`} aria-label={e.label} />)}
+  {parts.map((p, i) => <input type="radio" name="sentence" id={`says-${i}`} checked={i === 1} aria-label={nb(p.says)} />)}
+  {ends.map((e, i) => <input type="radio" name="end" id={`end-${i}`} aria-label={e.label} />)}
   <div class="letter from">
-    <p class="head"><b>The question</b> 08:52, by email</p>
-    <p>Our pump 2214 loses pressure after about an hour. We have changed the oil, but it makes no difference. What can we do?</p>
-    <p>Meena, maintenance</p>
+    <p class="head"><b>The question</b> {at[0]}, by email</p>
+    <p>{asks}</p>
+    <p>{by}</p>
   </div>
   <div class="letter to">
-    <p class="head"><b>The reply, ready at 08:53</b> <span class="you wait"><i class="sq"></i>Waits for you</span><span class="done"><i class="sq"></i>Done</span></p>
+    <p class="head"><b>The reply, ready at {at[1]}</b> <span class="you wait"><i class="sq"></i>Waiting for you</span><span class="done"><i class="sq"></i>Done</span></p>
     <p>Thank you for writing.</p>
-    <p class="says">{parts.map((p) => <><label for={`says-${p.id}`} class:list={[p.you && 'you']}>{nb(p.says)}</label>{' '}</>)}</p>
-    <div class="source">
+    <p class="says">{parts.map((p, i) => <><label for={`says-${i}`} class:list={[p.you && 'you']}>{nb(p.says)}</label>{' '}</>)}</p>
+    <div class="source" aria-live="polite">
       {parts.map((p) => <p class:list={[p.you && 'you']}><i class:list={['sq', p.you && 'you']}></i><span><b>{p.from}.</b> {nb(p.text)}</span></p>)}
     </div>
-    <p class="answers">{ends.map((e) => <label class="press" for={`end-${e.id}`}>{e.label}</label>)}</p>
-    <div class="then" aria-live="polite">{ends.map((e) => <p><i class="sq"></i><span>{e.then}</span></p>)}</div>
+    <div class="choice" aria-live="polite">
+      <p class="answers">{ends.map((e, i) => <label class="press" for={`end-${i}`}>{e.label}</label>)}</p>
+      {ends.map((e) => <p class="then"><i class="sq"></i><span><b>{e.label}.</b> {e.then} <button class="go" type="reset">Undo</button></span></p>)}
+    </div>
   </div>
 </form>
 
@@ -62,15 +88,17 @@ const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll('
   .press { min-height: 2.75rem !important; cursor: pointer; transition: box-shadow .18s ease-out; }
   .press:first-child { background: #fff !important; color: var(--ink) !important; box-shadow: inset 0 0 0 1px rgb(10 20 24 / .22) !important; }
   .press:hover { box-shadow: inset 0 0 0 1px var(--ink) !important; }
-  .then { display: grid; }
-  .then p { grid-area: 1 / 1; display: grid; grid-template-columns: .75rem minmax(0, 1fr); gap: .875rem; align-items: baseline; padding-top: 1rem; visibility: hidden; opacity: 0; }
+  .choice { display: grid; align-items: start; margin-top: 1.125rem; }
+  .choice > * { grid-area: 1 / 1; margin: 0; }
+  .then { display: grid; grid-template-columns: .75rem minmax(0, 1fr); gap: .875rem; align-items: baseline; padding-inline-start: 1rem; border-radius: 3px; visibility: hidden; opacity: 0; }
+  .then .go { display: inline; min-height: 0; margin-inline-start: .25rem; padding: 0; background: none; font: inherit; font-weight: 500; }
   .done { display: none; align-items: center; gap: .5rem; color: var(--petrol); font-weight: 500; }
-  #end-erode:checked ~ .to .then p:nth-child(1), #end-plant:checked ~ .to .then p:nth-child(2), #end-self:checked ~ .to .then p:nth-child(3) { visibility: visible; opacity: 1; }
-  #end-erode:checked ~ .to .press:nth-child(1), #end-plant:checked ~ .to .press:nth-child(2), #end-self:checked ~ .to .press:nth-child(3) { background: var(--ink) !important; color: #fff !important; box-shadow: none !important; }
-  #end-erode:focus-visible ~ .to .press:nth-child(1), #end-plant:focus-visible ~ .to .press:nth-child(2), #end-self:focus-visible ~ .to .press:nth-child(3) { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .reply > input[name='end']:checked ~ .to .answers { visibility: hidden; }
+  #end-0:checked ~ .to .then:nth-of-type(2), #end-1:checked ~ .to .then:nth-of-type(3), #end-2:checked ~ .to .then:nth-of-type(4) { visibility: visible; opacity: 1; }
+  #end-0:focus-visible ~ .to .then:nth-of-type(2), #end-1:focus-visible ~ .to .then:nth-of-type(3), #end-2:focus-visible ~ .to .then:nth-of-type(4) { outline: 2px solid var(--ink); outline-offset: 4px; }
   .reply > input[name='end']:checked ~ .to .wait { display: none; }
   .reply > input[name='end']:checked ~ .to .done { display: inline-flex; }
-  @media (prefers-reduced-motion: no-preference) { .source > p { transition: opacity .25s ease-out; } }
+  @media (prefers-reduced-motion: no-preference) { .source > p, .then { transition: opacity .25s ease-out; } }
   @media (max-width: 61.99rem) { .reply { grid-template-columns: minmax(0, 1fr); } .from { border-inline-end: 0; border-bottom: 1px solid var(--line-2); } }
   @media (max-width: 47.99rem) { .reply { margin-inline: calc(-1 * var(--gutter) + .5rem); } .letter { padding: 1.125rem 1rem 1.25rem; } .says { font-size: 1.125rem; } }
 </style>

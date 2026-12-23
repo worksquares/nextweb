@@ -1,10 +1,21 @@
 ---
-/** The product window of the first screen: an agent works through a day's invoices, reads one, and has stopped at another. */
+/**
+ * The product window of the first screen: an agent works through a day's invoices, reads one, and has stopped at another. The
+ * visitor can answer it: three radio buttons, and what follows stands where the question stood. No script is needed.
+ * The sums: 40 × 1,980 + 80 × 245 + 1,450 = 1,00,250, with 18 % tax 1,18,295; at 1,890 each it is 1,14,047; the difference 4,248.
+ */
 import Logo from './Logo.astro';
 const agents = [['Support mail', 'support-mail'], ['Quotes', 'quotes'], ['Month-end check', 'month-end-check'], ['Weekly report', 'weekly-report']];
+const answers = [
+  { id: 'ordered', label: 'Pay as ordered', then: 'Entered with ₹ 1,14,047 for your next payment run; a credit note for ₹ 4,248 is requested.' },
+  { id: 'billed', label: 'Pay as billed', then: 'Entered with ₹ 1,18,295 for your next payment run; the next one is checked against ₹ 1,980.' },
+  { id: 'purchasing', label: 'Ask purchasing', then: 'They have the invoice and the order. Until they answer, nothing is entered.' },
+];
+const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0');
 const before = [['317', 'Bearings', '62,186'], ['316', 'Transport', '7,350'], ['315', 'Cutting tools', '41,182']];
 ---
-<figure class="win day" aria-label="An example: an agent works through a day’s invoices. It is reading one and has stopped at another, where a price differs">
+<form class="win day" aria-label="An example: an agent works through a day’s invoices. It is reading one and has stopped at another, where the price is different">
+  {answers.map((a) => <input type="radio" name="hero" id={`hero-${a.id}`} aria-label={a.label} />)}
   <div class="side">
     <p class="mine"><Logo as="mark" />Your agents</p>
     <ul>
@@ -14,26 +25,29 @@ const before = [['317', 'Bearings', '62,186'], ['316', 'Transport', '7,350'], ['
     <p class="halt"><i></i>Stop all</p>
   </div>
   <div class="work">
-    <div class="bar"><strong>Invoices, today</strong><span class="you"><i class="sq"></i>1 waits for you</span></div>
+    <div class="bar"><strong>Invoices, today</strong><span class="you wait"><i class="sq"></i>1 waiting for you</span><span class="done"><i class="sq"></i>Nothing waiting</span></div>
     <table>
       <thead><tr><th scope="col">No.</th><th scope="col">For</th><th scope="col" class="n">Amount</th><th scope="col">Order</th><th scope="col">Goods</th><th scope="col">Price</th></tr></thead>
       <tbody>
         <tr class="reading"><th scope="row">319</th><td>Electricity</td><td class="n">₹&nbsp;23,364</td>{['order', 'goods', 'price'].map((w) => <td><i class="sq"></i><span class="vh">{w} being checked</span></td>)}</tr>
-        <tr class="now"><th scope="row">318</th><td>Castings</td><td class="n">₹&nbsp;1,18,295</td><td><i class="sq"></i><span class="vh">agrees</span></td><td><i class="sq"></i><span class="vh">agrees</span></td><td class="you"><i class="sq"></i><span class="vh">differs</span></td></tr>
+        <tr class="now"><th scope="row">318</th><td>Castings</td><td class="n">₹&nbsp;1,18,295</td><td><i class="sq"></i><span class="vh">matches</span></td><td><i class="sq"></i><span class="vh">matches</span></td><td class="you"><i class="sq"></i><span class="vh">different</span></td></tr>
         <tr class="open"><td colspan="6">
           <div class="ask">
-            <p>The housing was ordered at <b>₹&nbsp;1,890</b> but billed at <b>₹&nbsp;1,980</b>. For 40&nbsp;pieces that is ₹&nbsp;3,600 too much, before tax.</p>
-            <p class="answers"><span>Pay as ordered</span><span>Pay as billed</span><span>Ask purchasing</span></p>
+            <div class="say" aria-live="polite">
+              <p class="q">The housing was ordered at <b>₹&nbsp;1,890</b> but billed at <b>₹&nbsp;1,980</b>. For 40&nbsp;pieces that is ₹&nbsp;3,600 too much, before tax.</p>
+              {answers.map((a) => <p class={`then ${a.id}`}><b>{a.label}.</b> {nb(a.then)}</p>)}
+            </div>
+            <p class="answers">{answers.map((a) => <label for={`hero-${a.id}`} class={a.id}>{a.label}</label>)}<button class="go again" type="reset">Undo</button></p>
           </div>
         </td></tr>
-        {before.map(([no, what, sum]) => <tr><th scope="row">{no}</th><td>{what}</td><td class="n">₹&nbsp;{sum}</td>{[1, 2, 3].map(() => <td><i class="sq"></i><span class="vh">agrees</span></td>)}</tr>)}
+        {before.map(([no, what, sum]) => <tr><th scope="row">{no}</th><td>{what}</td><td class="n">₹&nbsp;{sum}</td>{[1, 2, 3].map(() => <td><i class="sq"></i><span class="vh">matches</span></td>)}</tr>)}
       </tbody>
     </table>
   </div>
-</figure>
+</form>
 
 <style>
-  .day { display: grid; grid-template-columns: 11.75rem minmax(0, 1fr); overflow: hidden; }
+  .day { position: relative; display: grid; grid-template-columns: 11.75rem minmax(0, 1fr); overflow: hidden; }
   .side { display: flex; flex-direction: column; padding: 1.125rem .625rem 1rem; background: var(--mist); border-inline-end: 1px solid var(--line-2); }
   .side p { padding-inline: .75rem; }
   .mine { display: flex; align-items: center; gap: .625rem; font-weight: 600; letter-spacing: -.01em; }
@@ -58,7 +72,24 @@ const before = [['317', 'Bearings', '62,186'], ['316', 'Transport', '7,350'], ['
   .sq { vertical-align: -.04em; }
   .now > * { font-weight: 600; color: var(--ink); }
   .open > td { height: auto; padding: 0 .5rem .5rem !important; border-top: 0; white-space: normal; }
-  .open p:first-child { font-size: 1.0625rem; line-height: 1.45; text-wrap: pretty; }
+  .day > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .bar .done { display: none; align-items: center; gap: .5rem; color: var(--petrol); font-weight: 500; }
+  .say { display: grid; font-size: 1.0625rem; line-height: 1.45; text-wrap: pretty; }
+  .say p { grid-area: 1 / 1; }
+  .then { visibility: hidden; opacity: 0; }
+  .answers > label { cursor: pointer; transition: background-color .18s ease-out, box-shadow .18s ease-out; }
+  .answers > label:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+  .answers > label:first-child:hover { background: var(--petrol); }
+  .answers > .again { min-height: 2.5rem; padding-inline: .5rem; background: none; box-shadow: none; visibility: hidden; }
+  .day > input:checked ~ .work :is(.q, .wait) { visibility: hidden; opacity: 0; }
+  .day > input:checked ~ .work .wait { display: none; }
+  .day > input:checked ~ .work .done { display: inline-flex; }
+  .day > input:checked ~ .work .again { visibility: visible; }
+  #hero-ordered:checked ~ .work .then.ordered, #hero-billed:checked ~ .work .then.billed, #hero-purchasing:checked ~ .work .then.purchasing { visibility: visible; opacity: 1; }
+  .day > input:checked ~ .work .answers > label { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px rgb(10 20 24 / .22); }
+  #hero-ordered:checked ~ .work label.ordered, #hero-billed:checked ~ .work label.billed, #hero-purchasing:checked ~ .work label.purchasing { background: var(--ink); color: #fff; box-shadow: none; }
+  #hero-ordered:focus-visible ~ .work label.ordered, #hero-billed:focus-visible ~ .work label.billed, #hero-purchasing:focus-visible ~ .work label.purchasing { outline: 2px solid var(--ink); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) { .say p { transition: opacity .25s ease-out; } }
   .open .ask { font-weight: 400; }
 
   /* the invoice being read: its three squares fill one after the other */

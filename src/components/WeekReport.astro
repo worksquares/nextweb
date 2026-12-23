@@ -4,7 +4,6 @@
  * becomes of it is the visitor's decision, and the sentence in the report changes with it.
  * The figures: 38.2 against 34.9 is 9 per cent more; 81 of 86 is 94 per cent; notes 4902 to 4987 are 86.
  */
-const weeks = [31.5, 33, 30.8, 34.2, 33.6, 35.1, 34.9, 38.2];
 const readers = [
   { id: 'board', label: 'The management', head: 'Orders are up by 9 per cent, thanks to one of them', text: ['Orders came to ₹ 38.2 lakh, up from ₹ 34.9 lakh the week before. One order for 40 pumps makes the difference; without it, the week would have looked like the last one.', '81 of 86 deliveries were on time: 94 per cent.'] },
   { id: 'sales', label: 'The sales meeting', head: 'One order made the week, and three quotes are open', text: ['Orders came to ₹ 38.2 lakh. The 40 pumps for Erode make up ₹ 3.4 lakh of that, and the last 12 leave on 8 January.', 'Three quotes are still waiting for an answer. The oldest is nine days old.'] },
@@ -12,7 +11,7 @@ const readers = [
 ];
 const odd = [
   { id: 'say', label: 'Say it as it is', text: 'Six pumps came back from Erode; the week before it was one. Nobody has written down why.' },
-  { id: 'erode', label: 'Ask Erode first', text: 'Six pumps came back from Erode; the week before it was one. Erode has been asked; the answer will follow on Monday.' },
+  { id: 'erode', label: 'Ask Erode first', text: 'Six pumps came back from Erode; the week before it was one. Erode has been asked; the answer will follow on Wednesday.' },
   { id: 'out', label: 'Leave it out', text: '' },
 ];
 const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll(' lakh', '\u00a0lakh').replaceAll(' January', '\u00a0January');
@@ -28,10 +27,6 @@ const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll('
     </div>
     <p class="odd none"><i class="sq you"></i><span>Six pumps came back from Erode; the week before it was one. <b>I can’t find a reason in any of the systems.</b></span></p>
     {odd.map((o) => o.text && <p class={`odd ${o.id}`}><i class="sq"></i><span>{o.text}</span></p>)}
-    <figure>
-      <svg viewBox="0 0 320 84" role="img" aria-label="Orders of the last eight weeks, in lakh rupees: 31.5, 33.0, 30.8, 34.2, 33.6, 35.1, 34.9 and 38.2">{weeks.map((v, i) => <rect x={i * 40} y={84 - v * 2.2} width="34" height={v * 2.2} rx="1.5" class={i === 7 ? 'now' : undefined} />)}</svg>
-      <figcaption>Orders over the last eight weeks; this week {nb('₹ 38.2 lakh')}</figcaption>
-    </figure>
   </article>
   <div class="beside">
     <p class="t"><b>Where the figures come from</b></p>
@@ -64,11 +59,6 @@ const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll('
   .odd { display: none; grid-template-columns: .75rem minmax(0, 1fr); gap: .75rem; align-items: baseline; max-width: 36em; margin-top: 1rem; font-size: 1.0625rem; line-height: 1.55; }
   .odd.none { display: grid; }
   .odd b { font-weight: 500; color: var(--copper); }
-  figure { margin-top: 1.5rem; }
-  svg { display: block; width: 100%; max-width: 26rem; height: auto; }
-  rect { fill: #c9d3d5; }
-  rect.now { fill: var(--petrol); }
-  figcaption { margin-top: .625rem; color: var(--ink-3); }
   .beside { display: flex; flex-direction: column; gap: 1rem; padding: 1.75rem; background: var(--mist); border-inline-start: 1px solid var(--line-2); }
   .beside li { padding-block: .75rem; border-top: 1px solid var(--line-2); color: var(--ink-2); line-height: 1.45; }
   .beside li b { display: block; color: var(--ink); }

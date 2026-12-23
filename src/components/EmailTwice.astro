@@ -12,7 +12,7 @@ const line: { before?: string; said: string; after?: string; general: Reading; o
 const sign = { yes: 'sq', no: 'sq no', you: 'sq you' };
 ---
 <figure class="mail" aria-labelledby="mail-name">
-  <figcaption id="mail-name"><span>One email, read twice:</span> <span class="g"><i class="sq no"></i>by a general model</span> <span class="o"><i class="sq"></i>by a model trained on this company</span></figcaption>
+  <figcaption id="mail-name">One email, read twice. <span class="g">In grey: a general model.</span> <span class="o">In black: a model trained on this company.</span></figcaption>
   <ol>
     {line.map((p) => (
       <li>
@@ -25,8 +25,7 @@ const sign = { yes: 'sq', no: 'sq no', you: 'sq you' };
 </figure>
 
 <style>
-  figcaption { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; color: var(--ink-3); }
-  figcaption .g, figcaption .o { display: inline-flex; align-items: baseline; gap: .625rem; }
+  figcaption { color: var(--ink-3); font-size: 1.0625rem; }
   figcaption .o { color: var(--ink); font-weight: 500; }
   ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2.5rem, 4.2vw, 3.75rem) 0; margin-top: 2rem; }
   li { display: grid; grid-template-rows: auto auto 1fr; align-content: start; padding-inline-end: 2rem; }
@@ -39,7 +38,6 @@ const sign = { yes: 'sq', no: 'sq no', you: 'sq you' };
   em { color: var(--copper); }
   @media (max-width: 74.99rem) { ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 47.99rem) {
-    figcaption { display: grid; }
     ol { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
     li { padding-inline-end: 0; }
     q { margin-inline-end: 0; padding-bottom: .875rem; font-size: 1.75rem; }

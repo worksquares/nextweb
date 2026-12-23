@@ -3,7 +3,7 @@
 const ways = [
   { to: 'Email', way: 'A mailbox of its own, or one of yours that you forward to it.', you: 'A mailbox, and a list of what may go there.' },
   { to: 'Spreadsheets', way: 'One folder it may read, and one it may write to.', you: 'The two folders. Tidy column names help.' },
-  { to: 'Accounts', way: 'A user of its own with few rights, an interface, or a file that your program imports.', you: 'A user that may enter, but not pay.' },
+  { to: 'Accounts', way: 'A login of its own with few rights, an interface, or a file that your program imports.', you: 'A login that can make entries, but not payments.' },
   { to: 'Orders and stock', way: 'An interface, if there is one; otherwise an export, as often as the job needs it.', you: 'Somebody who knows the program and can answer our questions.' },
   { to: 'Documents', way: 'A folder with manuals, price lists and drawings, as they are.', you: 'The latest version of each, with the old ones marked as old.' },
   { to: 'Phone', way: 'A number that it answers, or calls you put through to it.', you: 'The number, and who takes over when a caller wants a person.' },
@@ -11,7 +11,7 @@ const ways = [
 ---
 <table>
   <thead><tr><th scope="col">Where it works</th><th scope="col">How it gets in</th><th scope="col">What you prepare</th></tr></thead>
-  <tbody>{ways.map((w) => <tr><th scope="row">{w.to}</th><td data-is="How it gets in">{w.way}</td><td data-is="What you prepare">{w.you}</td></tr>)}</tbody>
+  <tbody>{ways.map((w) => <tr><th scope="row">{w.to}</th><td>{w.way}</td><td>{w.you}</td></tr>)}</tbody>
 </table>
 
 <style>
@@ -28,7 +28,7 @@ const ways = [
     tr { padding-block: 1.125rem; border-top: 1px solid var(--line); }
     tr:last-child { border-bottom: 1px solid var(--line); }
     th, td, tbody tr:last-child > * { padding: 0; border: 0; }
-    td { margin-top: .625rem; }
-    td::before { content: attr(data-is); display: block; color: var(--ink-3); }
+    td { margin-top: .375rem; }
+    td:last-child::before { content: 'You prepare: '; }
   }
 </style>

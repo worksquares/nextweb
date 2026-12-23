@@ -67,10 +67,9 @@ Before candidate build, it captures the running container's immutable image ID a
 
 | What | Where | Note |
 |---|---|---|
-| Mail settings | `/opt/digisquares-web/form.env`, mode `600`, owned by root | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_TLS_NAME` (only if the certificate has another name), `MAIL_FROM`, `MAIL_TO`. Names and notes: `deploy/form.env.example`. The file must exist, even empty, or Compose does not start the service. Without `SMTP_HOST` and `MAIL_TO` the enquiries are kept and go out later |
+| Mail | a small job on the server, not in this repository | The site keeps no mail password. The container writes every enquiry into the folder below; the job hands new ones to the mail server's own `sendmail`, for contact@digisquares.com. So `form.env` stays empty (it must exist, or Compose does not start the service), and the service says `keeps only` in its log and `"sends":false` when asked: that is right here. Where there is no such job, `form.env` can hold the settings of a mail server instead (`deploy/form.env.example`) |
 | The enquiries' folder | `/opt/digisquares-web/enquiries` → `/var/lib/enquiries` | Outside the container, in the backup. It holds names and addresses: readable by root and the service only |
 | Port in | `127.0.0.1:4200` → `80` | The only one. The form's service listens on `127.0.0.1:3000` inside the container and is not published |
-| Way out | to the mail server, `host.docker.internal:587` | Set as `extra_hosts` in the Compose file; the firewall has to let the container's network reach it |
 | The proxy in front | ends TLS, hands on `Host`, and sets `X-Real-IP` or `X-Forwarded-For` | Without one of the two, all visitors share one limit for the form. It must let `Range` requests through and must not hold back large answers: the films are up to 5.5 MB |
 | Room | about 70 MB more than before, in the image | The films of the cloth |
 
@@ -89,11 +88,11 @@ curl -fsS -o /dev/null -r 0-99 -w '%{http_code} %{content_type}\n' "http://127.0
 
 ## The contact form
 
-The image holds a small service behind `/api/contact` (`form/`). It writes every enquiry to `enquiries/enquiries.jsonl` before it answers, sends it by email, and tries again until the mail server has taken it; `enquiries/sent.jsonl` lists the numbers of those that went out. Without mail settings it keeps them and sends them after the next start that has some. The folder belongs in the backup.
+The image holds a small service behind `/api/contact` (`form/`). It writes every enquiry to `enquiries/enquiries.jsonl` before it answers; on our server a job carries it from there into the mailbox (see above). With mail settings of its own the service sends it itself, tries again until the mail server has taken it, and lists the numbers of those that went out in `enquiries/sent.jsonl`. The folder belongs in the backup.
 
 ```bash
 sudo docker logs --tail 20 digisquares-web | grep '^form:'
-sudo docker exec digisquares-web wget -q -O - http://127.0.0.1:3000/health   # {"ok":true,"sends":true,"waiting":0}
+sudo docker exec digisquares-web wget -q -O - http://127.0.0.1:3000/health   # {"ok":true,"sends":false,...}
 ```
 
 ## The old addresses

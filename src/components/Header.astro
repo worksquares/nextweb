@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import { NAV } from '../lib/site';
 const here = Astro.url.pathname;
-const now = (href: string) => (here === href ? 'page' as const : undefined);
+const now = (href: string) => (here === href ? 'page' as const : href !== '/' && here.startsWith(href) ? 'true' as const : undefined);
 ---
 <header class="top">
   <a class="brand" href="/" aria-label="Digisquares, home" aria-current={now('/')}><Logo /></a>
