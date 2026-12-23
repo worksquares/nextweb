@@ -1,3 +1,4 @@
 User-agent: *
-Disallow: 
-Sitemap: https://www.digisquares.com/sitemap.xml
+Disallow:
+
+Sitemap: https://digisquares.com/sitemap.xml

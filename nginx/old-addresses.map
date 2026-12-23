@@ -1,0 +1,182 @@
+# Addresses of the site before its redesign, and the page each of them leads to now (301).
+#
+# One line covers every way to write an address: nginx compares without regard to capitals, and site.conf takes the
+# slash or index.html off the end first. scripts/check-old-addresses.mjs asks for all of them.
+
+# Products and platform
+"/product"                                  "/";
+"/product/AppStudio"                        "/ai-agents/";
+"/product/AgentStudio"                      "/ai-agents/";
+"/product/Aistudio"                         "/custom-ai-training/";
+"/appstudio"                                "/ai-agents/";
+"/agentstudio"                              "/ai-agents/";
+"/aistudio"                                 "/custom-ai-training/";
+"/workflow"                                 "/ai-agents/";
+"/application"                              "/ai-agents/";
+"/framework"                                "/ai-agents/";
+"/integration"                              "/ai-agents/";
+"/localization"                             "/custom-ai-training/";
+"/platform"                                 "/ai-agents/";
+"/platform/DigisquaresPlatform"             "/ai-agents/";
+"/platform/mobiledevelopment"               "/ai-agents/";
+"/platform/webdevelopment"                  "/ai-agents/";
+"/platform/workflowdevelopment"             "/ai-agents/";
+"/nextweb/ai-studio"                        "/custom-ai-training/";
+"/nextweb/agent-studio"                     "/ai-agents/";
+
+# Solutions
+"/solutions"                                "/ai-agents/";
+"/solutions/ProcessAutomation"              "/ai-agents/";
+"/solutions/CustomerExperience"             "/ai-agents/";
+"/solutions/LegacyModernization"            "/ai-agents/";
+"/solutions/Integrations"                   "/ai-agents/";
+"/solutions/integration"                    "/ai-agents/";
+"/appmoderization"                          "/ai-agents/";
+"/appmoderization/appchecklist"             "/ai-agents/";
+
+# Industries: what they told about was AI Studio, models for one trade
+"/industry"                                 "/custom-ai-training/";
+"/industry/Banking"                         "/custom-ai-training/";
+"/industry/Education"                       "/custom-ai-training/";
+"/industry/FinancialServices"               "/custom-ai-training/";
+"/industry/Government"                      "/custom-ai-training/";
+"/industry/Manufacturing"                   "/custom-ai-training/";
+"/industry/Medical"                         "/custom-ai-training/";
+"/industry/Technologies"                    "/custom-ai-training/";
+"/industry/TeleCommunication"               "/custom-ai-training/";
+
+# Prices, partners, contact
+"/pricing"                                  "/contact/";
+"/pricing/AgentStudio"                      "/contact/";
+"/pricing/AppStudio"                        "/contact/";
+"/pricing/PricingPage"                      "/contact/";
+"/pricing/PricingPageMonthly"               "/contact/";
+"/pricing/PricingPageYearly"                "/contact/";
+"/partners"                                 "/contact/";
+"/partners/BecomePartner"                   "/contact/";
+"/partners/ContactUs"                       "/contact/";
+"/partners/PartnerProgram"                  "/contact/";
+"/contact/ContactUs"                        "/contact/";
+
+# The company and its jobs
+"/career"                                   "/company/";
+"/career/JobApply"                          "/company/";
+"/career/JobSelect"                         "/company/";
+"/career/JobSelection"                      "/company/";
+"/career/JuniorDeveloper"                   "/company/";
+"/career/SearchJobsCareer"                  "/company/";
+"/career/TalentCommunity"                   "/company/";
+"/career/WebDeveloper"                      "/company/";
+"/careers"                                  "/company/";
+"/careers/JobSelection"                     "/company/";
+"/more/Careers"                             "/company/";
+"/CodeofEthics"                             "/company/";
+"/Diversity"                                "/company/";
+"/GlobalImpact"                             "/company/";
+
+# Legal (other spellings of the five pages themselves: site.conf)
+"/legal"                                    "/legal/Terms/";
+"/legal/Sitemap"                            "/";
+"/more/Privacy"                             "/legal/Privacy/";
+"/statements"                               "/legal/Terms/";
+"/statements/Terms"                         "/legal/Terms/";
+"/statements/PrivacyStatement"              "/legal/Privacy/";
+"/statements/RefundPolicy"                  "/legal/RefundPolicy/";
+"/statements/CookiePolicy"                  "/legal/CookiePolicy/";
+"/statements/GDPR"                          "/legal/GDPR/";
+"/statements/Sitemap"                       "/";
+
+# Articles about AI at work: agents
+"/blog/AIAgentsinAppStudio"                 "/ai-agents/";
+"/blog/AIPoweredAutomation"                 "/ai-agents/";
+"/blog/AIToolsforRealWorld"                 "/ai-agents/";
+"/blog/AIinAgentStudio"                     "/ai-agents/";
+"/blog/AIinServiceManagement"               "/ai-agents/";
+"/blog/AIonCustomerExperience"              "/ai-agents/";
+"/blog/AgentStudioAISolutions"              "/ai-agents/";
+"/blog/AutomationInITSMandCustomerService"  "/ai-agents/";
+"/blog/CustomerSatisfactionwithAgentStudio" "/ai-agents/";
+"/blog/EnterpriseLowcode"                   "/ai-agents/";
+"/blog/IntelligentAutomationInITSM"         "/ai-agents/";
+"/blog/LowcodeAutomation"                   "/ai-agents/";
+"/blog/NonprofitsUsingAI"                   "/ai-agents/";
+"/blog/TransformingYourBusiness"            "/ai-agents/";
+"/blog/WorkflowswithAppStudio"              "/ai-agents/";
+
+# Articles about models and how they learn: custom AI training
+"/blog/AIStudioSyntheticData"               "/custom-ai-training/";
+"/blog/AIinKnowledgeManagement"             "/custom-ai-training/";
+"/blog/CloudEnabledAI"                      "/custom-ai-training/";
+"/blog/Deployingscale"                      "/custom-ai-training/";
+"/blog/DigisquaresAIplatform"               "/custom-ai-training/";
+"/blog/FineTuningwithAIStudio"              "/custom-ai-training/";
+"/blog/LowcodeatAI"                         "/custom-ai-training/";
+"/blog/MachineLearningBasicswithAI"         "/custom-ai-training/";
+"/blog/PersonalizeAIModels"                 "/custom-ai-training/";
+"/blog/ResponsibleAIModels"                 "/custom-ai-training/";
+"/blog/Revolutionizing"                     "/custom-ai-training/";
+
+# Articles about other things: the home page
+"/blog"                                     "/";
+"/more/Blog"                                "/";
+"/blog/AIinDataCloud"                       "/";
+"/blog/APIEnabledEcosystem"                 "/";
+"/blog/AcceleratingCustomer"                "/";
+"/blog/AppStudioSecurityFeatures"           "/";
+"/blog/BeingaProgrammer"                    "/";
+"/blog/BoostingCybersecurity"               "/";
+"/blog/Buildingblocks"                      "/";
+"/blog/BusinesswithAppStudio"               "/";
+"/blog/CloudComputing"                      "/";
+"/blog/CloudSecurityRisks"                  "/";
+"/blog/ComprehensiveDbSecurity"             "/";
+"/blog/CybersecurityinDigitalEra"           "/";
+"/blog/DatabaseSoftware"                    "/";
+"/blog/DigitalTrendsIoT"                    "/";
+"/blog/Digitalizationchains"                "/";
+"/blog/DragandDropPlatforms"                "/";
+"/blog/DrivingDigitalTransformation"        "/";
+"/blog/FromIdeatoApp"                       "/";
+"/blog/FutureofAppDevelopment"              "/";
+"/blog/GDPRCompliance"                      "/";
+"/blog/ImprovingSAASCybersecurity"          "/";
+"/blog/InnovationTrendsforBusiness"         "/";
+"/blog/KeyParamCloudMigration"              "/";
+"/blog/Lowcode"                             "/";
+"/blog/LowcodeEnable"                       "/";
+"/blog/LowcodeEnabler"                      "/";
+"/blog/LowcodeinBanking"                    "/";
+"/blog/ManagedDatabases"                    "/";
+"/blog/MultiCloudGovernance"                "/";
+"/blog/Planningyourcode"                    "/";
+"/blog/RealTimeDB"                          "/";
+"/blog/ReinventingDataWarehouse"            "/";
+"/blog/SaasforGovt"                         "/";
+"/blog/SecurityPrivacyofBlockchain"         "/";
+"/blog/SocialEngineering"                   "/";
+"/blog/SolvingBusinessProblems"             "/";
+"/blog/SpeedupWebsite"                      "/";
+"/blog/StrengthenDataPrivacy"               "/";
+"/blog/TeamCollaborationwithAppStudio"      "/";
+"/blog/TechnologyLeaders"                   "/";
+"/blog/TopDatabaseSecurityThreats"          "/";
+"/blog/WaysforBusinessGrowth"               "/";
+"/blog/WorkdaysinITSecurity"                "/";
+
+# The rest
+"/book/FormEbook"                           "/";
+"/CloudComputing"                           "/";
+"/explore"                                  "/";
+"/headseo"                                  "/";
+"/ManagedDatabases"                         "/";
+"/more"                                     "/";
+"/more/Books"                               "/";
+"/nextweb"                                  "/";
+"/nextweb/CloudComputing"                   "/";
+"/nextweb/Home"                             "/";
+"/page404/PageError"                        "/";
+"/resources"                                "/";
+"/resources/FAQ"                            "/";
+"/resources/Podcast"                        "/";
+"/resources/PodcastSearch"                  "/";
+"/SaasforGovt"                              "/";
