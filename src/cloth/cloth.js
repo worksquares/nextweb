@@ -15,7 +15,7 @@ const all = [];
  */
 async function endless(film, src, type) {
   const Source = window.ManagedMediaSource ?? window.MediaSource;
-  if (!type.includes('webm') || !Source?.isTypeSupported(type)) return false;
+  if (!Source?.isTypeSupported(type)) return false;
   const source = new Source(), url = URL.createObjectURL(source), opened = new Promise((done) => source.addEventListener('sourceopen', done, { once: true }));
   film.loop = false; film.src = url; await opened; URL.revokeObjectURL(url);
   const track = source.addSourceBuffer(type); source.duration = Infinity;

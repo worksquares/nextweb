@@ -318,8 +318,9 @@ void main(){
     float y = across * ${f1(m.threads * Math.PI)} + wob * ${f1(m.wobble)}, s = sin(y);
     key += textureLod(K, look(normalize(n + (v_own.x > .5 ? v_T : v_B) * (s * ${f1(m.ridge)} + slub * ${f1(m.slub)}))), 0.).rgb * (1. - ${f1(m.groove)} * (1. - s * s)) * see; }
   // two neighbours lie over this square, on the side of the sun: what they cover is dark, their edges throw a short shade
-  const float edge = ${f1(1 - 2 * g.pitch / g.size)}, line = ${f1(1 - g.joint)}; vec2 open = smoothstep(vec2(edge - .03), vec2(edge + .03), uv), lit = max(mix(smoothstep(v_edge - .05, v_edge + .12, uv) * open, vec2(1.), v_gone), line);
-  vec2 air = max(mix((vec2(.42, .6) + vec2(.58, .4) * smoothstep(vec2(edge - .06), vec2(edge + .5), uv)) * (.22 + .78 * open), vec2(1.), v_gone), line);
+  const float edge = ${f1(1 - 2 * g.pitch / g.size)}, line = ${f1(1 - g.joint)}; vec2 bare = smoothstep(vec2(edge - .05), vec2(edge - .01), uv); // what a neighbour should cover and doesn't has light like the rest
+  vec2 lit = max(mix(vec2(1.), mix(smoothstep(v_edge - .05, v_edge + .12, uv), vec2(1.), v_gone), bare), line);
+  vec2 air = max(mix(vec2(1.), mix(vec2(.42, .6) + vec2(.58, .4) * smoothstep(vec2(edge - .06), vec2(edge + .5), uv), vec2(1.), v_gone), bare), line);
   o = vec4((key * (lit.x * lit.y * mix(v_sun, 1., .7 * min(v_gone.x, v_gone.y))) + rest * (air.x * air.y * 1.18)) * v_own.y, 1.);
 }`
   return [vert, frag]

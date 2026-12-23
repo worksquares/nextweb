@@ -8,6 +8,8 @@ interface Props { title: string; description: string; share?: string; hidden?: b
 const { title, description, share, hidden = false } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const { address } = COMPANY;
+/** The address stands where people look for it, and only there: in the text of these two pages, and so in their data too. */
+const withAddress = /^\/(company|contact)\//.test(Astro.url.pathname);
 const company = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -18,14 +20,14 @@ const company = {
   logo: 'https://digisquares.com/assets/logo/Logo.svg',
   email: COMPANY.email,
   foundingDate: COMPANY.founded,
-  address: {
+  address: withAddress ? {
     '@type': 'PostalAddress',
     streetAddress: address.street,
     addressLocality: address.city,
     postalCode: address.postcode,
     addressRegion: address.region,
     addressCountry: 'IN',
-  },
+  } : undefined,
   brand: { '@type': 'Brand', name: 'DataSquares', url: DATASQUARES },
 };
 ---
