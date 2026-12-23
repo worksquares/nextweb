@@ -1,0 +1,17 @@
+{
+  "name": "digisquares-form",
+  "version": "1.0.0",
+  "description": "The small service behind the contact form of digisquares.com: it keeps every enquiry, then sends it by email",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node start.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "nodemailer": "11.1.0"
+  }
+}
