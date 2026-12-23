@@ -7,38 +7,38 @@
 import { hash2 } from '../cloth/weave.js';
 const steps = [
   { title: 'Choose the case', text: 'One job out of everything your house does, and one sentence that says when the result is good. We write it down together.', label: 'Your house is full of examples. These belong to the case.' },
-  { title: 'Prepare the data', text: 'We collect the examples, take out what is private or wrong, and put some aside. The model will not see those before the test.', label: 'Some are taken out. Some are put aside for the test.' },
+  { title: 'Prepare the data', text: 'We collect the examples, take out what is private or wrong, and put some aside. The model will not see those before the test.', label: 'Some are taken out. The frame holds those for the test.' },
   { title: 'Train', text: 'The model learns from the rest. Which one we take, and how large it is, follows from the case and from where it has to run.', label: 'The rest are woven into one model.' },
   { title: 'Test', text: 'It answers the cases that were put aside. Your own people say right or wrong. A good model also knows when to ask.', label: 'Right, wrong, or asked a person.' },
-  { title: 'Put it to work', text: 'First beside your people, who see each answer before it counts. Then as far as you let it.', label: 'New cases come in. Your people look at the answers.' },
+  { title: 'Put it to work', text: 'First beside your people, who see each answer before it counts. Then as far as you let it.', label: 'New cases come in on the left. Your people see every answer.' },
   { title: 'Keep it right', text: 'Prices, products and words change. What it got wrong is put right by your people and goes into the next training.', label: 'What was wrong is learned, and new cases with it.' },
 ];
-const W = 720, H = 500, S = 16, P = 19;
+const W = 720, H = 480, S = 23, P = 26;
 const COUNT = 118, CASE = 92, OUT = 8, TEST = 12; // 92 belong to the case: 8 are taken out, 12 are put aside, 72 are woven
 const r = (i: number, k: number) => hash2(i, k, 4711);
 // loose: each square in a cell of its own, somewhere in it, so that none hides another
 const cells = Array.from({ length: 13 * 10 }, (_, i) => i).sort((a, b) => r(a, 1) - r(b, 1));
-const loose = (i: number) => { const c = cells[i], x = c % 13, y = Math.floor(c / 13); return [18 + x * 53.5 + r(i, 2) * 26, 16 + y * 48 + r(i, 3) * 18]; };
+const loose = (i: number) => { const c = cells[i], x = c % 13, y = Math.floor(c / 13); return [14 + x * 53.4 + r(i, 2) * 25, 12 + y * 46.2 + r(i, 3) * 16]; };
 type Place = [x: number, y: number];
-const woven = (i: number, x0 = 188, y0 = 146): Place => [x0 + (i % 9) * P, y0 + Math.floor(i / 9) * P];
-const box = (i: number): Place => [548 + (i % 4) * 27, 60 + Math.floor(i / 4) * 27];
+const woven = (i: number): Place => [164 + (i % 9) * P, 128 + Math.floor(i / 9) * P];
+const box = (i: number): Place => [532 + (i % 4) * 38, 46 + Math.floor(i / 4) * 38];
 const WRONG = 7, ASKS = [2, 9];
 const squares = Array.from({ length: COUNT }, (_, i) => {
   const at: Place[] = [], role = i < 72 ? 'learn' : i < 72 + TEST ? 'test' : i < CASE ? 'out' : 'other';
   const l = loose(i) as Place;
   at.push(l);
   if (role === 'learn') {
-    at.push([96 + (i % 12) * 31 + (r(i, 4) - .5) * 9, 92 + Math.floor(i / 12) * 48 + (r(i, 5) - .5) * 12]);
+    at.push([26 + (i % 12) * 38 + (r(i, 4) - .5) * 9, 62 + Math.floor(i / 12) * 62 + (r(i, 5) - .5) * 16]);
     at.push(woven(i), woven(i), woven(i), woven(i));
   } else if (role === 'test') {
     const k = i - 72;
     at.push(box(k), box(k), box(k), box(k), k === WRONG ? woven(72) : box(k));
   } else if (role === 'out') {
-    const k = i - 72 - TEST, p: Place = [548 + (k % 4) * 27 + (r(i, 6) - .5) * 9, 352 + Math.floor(k / 4) * 31 + (r(i, 7) - .5) * 9];
+    const k = i - 72 - TEST, p: Place = [532 + (k % 4) * 38 + (r(i, 6) - .5) * 9, 336 + Math.floor(k / 4) * 44 + (r(i, 7) - .5) * 12];
     at.push(p, p, p, p, p);
   } else {
     // later they are the new cases: a row that comes in from the left, passes the model, and leaves it on the right
-    const k = i - CASE, row: Place = [[24, 64, 104, 392, 432, 472][k % 6] ?? 0, 214];
+    const k = i - CASE, row: Place = [[14, 60, 106, 432, 478, 524][k % 6] ?? 0, 219];
     at.push(l, l, l, k < 6 ? row : l, k < 6 ? (k < 3 ? woven(73 + k) : row) : l);
   }
   const kind = role === 'test' ? (i - 72 === WRONG ? 'wrong' : ASKS.includes(i - 72) ? 'asks' : 'right') : role === 'other' && i - CASE < 6 ? `new n${i - CASE}` : '';
@@ -53,7 +53,7 @@ const squares = Array.from({ length: COUNT }, (_, i) => {
   </ol>
   <figure class="draw" aria-label="A drawing: every square is one example. They are loose at first, and at the end they are woven">
     <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
-      <path class="aside" d="M532 44h129v98H532z" />
+      <path class="aside" d="M516 30h169v131H516z" />
       {squares.map((q) => <rect class={q.class} style={q.style} width={S} height={S} rx="2" />)}
     </svg>
     <figcaption>{steps.map((s, i) => <span class={`c${i + 1}`}>{s.label}</span>)}</figcaption>
@@ -94,12 +94,12 @@ const squares = Array.from({ length: COUNT }, (_, i) => {
   .way > input:not(#way-1):checked ~ .draw .out { stroke-dasharray: 3 3; opacity: .7; }
   .way > input:not(#way-1):checked ~ .draw .aside { opacity: 1; }
   :is(#way-3, #way-4, #way-5, #way-6):checked ~ .draw .learn { fill: var(--petrol); stroke: var(--petrol); }
-  :is(#way-3, #way-4, #way-5, #way-6):checked ~ .draw .out { opacity: 0; }
+  .way > input:is(#way-3, #way-4, #way-5, #way-6):checked ~ .draw .out { opacity: 0; }
   :is(#way-4, #way-5, #way-6):checked ~ .draw .right { fill: var(--petrol); stroke: var(--petrol); }
   :is(#way-4, #way-5, #way-6):checked ~ .draw .asks { fill: var(--copper); stroke: var(--copper); }
   :is(#way-4, #way-5):checked ~ .draw .wrong { stroke: var(--ink); stroke-width: 2.5; }
   #way-6:checked ~ .draw .wrong { fill: var(--petrol); stroke: var(--petrol); }
-  :is(#way-5, #way-6):checked ~ .draw .new { opacity: 1; }
+  .way > input:is(#way-5, #way-6):checked ~ .draw .new { opacity: 1; }
   :is(#way-5, #way-6):checked ~ .draw :is(.n3, .n5) { fill: var(--petrol); stroke: var(--petrol); }
   :is(#way-5, #way-6):checked ~ .draw .n4 { fill: var(--copper); stroke: var(--copper); }
   #way-6:checked ~ .draw :is(.n0, .n1, .n2) { fill: var(--petrol); stroke: var(--petrol); }
