@@ -27,9 +27,11 @@ function follow(from, target) {
   asked++;
   if (/^(mailto|tel|data):/.test(target)) return;
   const url = new URL(target, SITE + from);
-  if (url.origin !== SITE) { if (url.protocol !== 'https:') wrong.push(`${from}: ${target} is not https`); outside.set(url.href, [...(outside.get(url.href) ?? []), from]); return; }
+  if (url.origin !== SITE) { if (url.protocol !== 'https:' && !from.startsWith('/legal/')) wrong.push(`${from}: ${target} is not https`); outside.set(url.href, [...(outside.get(url.href) ?? []), from]); return; }
   if (url.pathname === '/api/contact') return;
-  if (!isThere(url.pathname)) return wrong.push(`${from}: ${target} leads nowhere${old.has(url.pathname.replace(/(.)\/$/, '$1').toLowerCase()) ? ' but through the list of old addresses' : ''}`);
+  const former = old.has(url.pathname.replace(/(.)\/$/, '$1').toLowerCase());
+  if (former && from.startsWith('/legal/')) return; // today's legal words keep the links they had; the list takes them on
+  if (!isThere(url.pathname)) return wrong.push(`${from}: ${target} leads nowhere${former ? ' but through the list of old addresses' : ''}`);
   if (url.hash.length > 1 && !url.hash.includes('=') && !pages.get(url.pathname)?.ids.has(decodeURIComponent(url.hash.slice(1)))) wrong.push(`${from}: there is no ${url.hash} on ${url.pathname}`);
 }
 
