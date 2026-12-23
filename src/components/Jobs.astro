@@ -8,16 +8,16 @@ const jobs: { id: string; name: string; asks: string; to?: string; steps: Step[]
   { id: 'invoice', name: 'An incoming invoice', asks: 'From the mailbox into the accounts.', to: 'invoices', steps: [
     ['Reads the invoice', 'as it came: an email, a scan or a photograph.'],
     ['Finds the order', 'and the goods receipt.'],
-    ['Compares', 'pieces, prices and tax, line by line.'],
+    ['Compares', 'quantities, prices and tax, line by line.'],
     ['You decide', 'when a price is different: pay as ordered, pay as billed, or ask purchasing.', true],
     ['Enters it', 'in the accounts, with the invoice attached.'],
   ] },
   { id: 'support', name: 'A support email', asks: '“Pump 2214 loses pressure after an hour.”', to: 'support-mail', steps: [
     ['Reads the question', 'and finds the pump: delivered in 2018.'],
-    ['Looks in your manual', 'and finds page 31: until 2019 this type had another seal.'],
+    ['Looks in your manual', 'and finds page 31: until 2019 this type had a different seal.'],
     ['Writes the reply', 'with the page, the part number and the price of the seal.'],
-    ['You decide', 'if it goes out like that. In the first weeks a person reads every reply.', true],
-    ['Files it', 'with the customer, so that the next question starts there.'],
+    ['You decide', 'whether it goes out as it is. In the first weeks a person reads every reply.', true],
+    ['Files it', 'under the customer, so the next question starts there.'],
   ] },
   { id: 'quote', name: 'A quote', asks: '“Please quote 40 pumps, bronze impeller, delivery to Erode.”', to: 'quotes', steps: [
     ['Reads the enquiry', 'and finds the customer and their terms.'],
