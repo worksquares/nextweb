@@ -1,0 +1,30 @@
+---
+import JobPage from '../../components/JobPage.astro';
+import QuoteDesk from '../../components/QuoteDesk.astro';
+---
+<JobPage
+  title="An agent for quotes | Digisquares"
+  description="It turns an enquiry into a quote: today’s prices, what is in stock, the terms of this customer. You decide the discount and the delivery."
+  h1="The quote is ready while they still remember asking"
+  lead="An enquiry often waits because three things have to be looked up in three places. The agent looks them up and prepares the quote. The two things that need a feeling for the customer stay with you."
+  piece="quotes" alt="The golden cloth running diagonally through the picture, its lower edge still loose."
+  note="A made-up enquiry; the sums are right, in whole rupees. Set the discount and the delivery, and see what follows."
+  says={['It does the looking up,', 'you do the deciding.']}
+  comes="An enquiry as customers write it: “40 nos of 2214-B, same price as last time, before Pongal”."
+  alone={['Understands which parts are meant, and how many.', 'Takes the prices from today’s list, and the terms of this customer.', 'Asks the stock what is there and when the rest comes.', 'Writes the quote in your own layout.']}
+  yours={['The discount, with the last one beside it.', 'How it is delivered: at once, or in parts.', 'Everything below the limit you have set.']}
+  never={['Send a quote that nobody has seen.', 'Go below your lowest price without a yes.', 'Guess a part. If two fit, it asks.']}
+  needs={['Your price list, and the rules behind it.', 'A look into the stock, or an export of it.', 'Enquiries of the last months with the quotes that were made from them.']}
+  wrong="You read the quote before it goes out, so a mistake stays in the house. The agent keeps what you changed, and the next quote for this customer starts there."
+  one="quote" many="Quotes"
+  questions={[
+    { q: 'Our prices are a matter of negotiation.', a: 'Then it prepares the talk instead of the result: what this customer paid, what others pay for the same amount, and where your limit is.' },
+    { q: 'Customers send lists with a hundred lines.', a: 'It reads them all, and marks the lines it is not sure of. You look at those, not at the hundred.' },
+    { q: 'Does it work with our CRM?', a: 'If the program has an interface or can read in a file, yes. We look at it with you first.' },
+    { q: 'What if a price in the list is wrong?', a: 'The quote will be wrong with it. But the agent notices when a price is far from the last one, and says so.' },
+  ]}
+  talk="How long does a customer wait for a price?"
+  next={{ href: '/ai-agents/month-end-check/', label: 'The next job: the month-end check' }}
+>
+  <QuoteDesk />
+</JobPage>

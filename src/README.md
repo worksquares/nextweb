@@ -23,6 +23,7 @@
 | `components/Logo.astro`, `logo/` | the logo, from these files everywhere, the icons too; 32 px high, the mark also at 16, 24 and 48 |
 | `components/Opening.astro` | the opening of an inner page: words, a band of cloth, the example on it |
 | `components/Cloth.astro` | one piece of the cloth: still first, then its film. `name` is the piece |
+| `components/JobPage.astro` | a job of an agent, always told in the same order; the page brings its words and its example |
 | `components/Steps.astro`, `Questions.astro`, `Talk.astro`, `Plain.astro`, `ContactForm.astro` | the four steps, questions and answers, the end of a page, a page with little to say, the form |
 | `styles/site.css` | type, colours, and the few classes for all: `.in` (the measure), `.part`, `.mist`, `.more` (the distance under a heading), `.rows` (facts between hairlines), `.win` (a product window), `.ask` (what waits for a person), `.sq` (the sign), `.btn`, `.go`, `.ways`, `.note`, `.vh` |
 
@@ -33,4 +34,4 @@
 - `h1` once, weight 500; text 16 px and more; radius 4 px, windows 8 px; 4.5 to 1 for every word.
 - Everything works without a script: choices are radio buttons, answers are `<details>`. The only script is the cloth's.
 - Every figure that is made up is called an example on the page. Sums must be right.
-- A new piece of cloth: add it to `scripts/cloth/pieces.js`; its stills go to `images/cloth`, its films to `films`.
+- A new piece of cloth: add it to `scripts/cloth/pieces.js`; its stills go to `images/cloth`, its films to `films`. The still is the film's first picture. A film is one loop of 14 seconds, 60 pictures a second; every picture is the average of a dozen drawings and more (`frame()` in `scripts/cloth/weave.js`).

@@ -1,13 +1,12 @@
 ---
 /**
- * A piece of the cloth: a still which is there at once, and the movement over it. src/cloth/cloth.js decides how it moves:
- * drawn live, or as a film. `name` is the piece: its stills lie in src/images/cloth as <name>-<cut>-<width>, its films in
- * src/films as <name>-<cut>-<kind>. `cover` is what stands on the cloth and hides it: there nothing is drawn. `film` pieces
- * never run live, so that there is never more than one living cloth on a page.
+ * A piece of the cloth: a still which is there at once, and its film over it (src/cloth/cloth.js). `name` is the piece: its
+ * stills lie in src/images/cloth as <name>-<cut>-<width>, its films in src/films as <name>-<cut>-<kind>. A cut is the
+ * picture for one width of window; where a piece has no middle one, the wide one serves. `first`: it is on the first screen.
  */
 import tiny from '../images/cloth/tiny.json';
-interface Props { name: string; alt: string; first?: boolean; cover?: string; film?: boolean }
-const { name, alt, first = false, cover, film = false } = Astro.props;
+interface Props { name: string; alt: string; first?: boolean }
+const { name, alt, first = false } = Astro.props;
 const files = import.meta.glob<string>('../images/cloth/*.{avif,webp}', { eager: true, query: '?url', import: 'default' });
 const films = import.meta.glob<string>('../films/*.{webm,mp4}', { eager: true, query: '?url', import: 'default' });
 const CUTS = { hand: '(max-width: 47.99rem)', middle: '(max-width: 74.99rem)', wide: '' } as const;
@@ -26,7 +25,7 @@ const last = set('wide', 'webp').split(', ').at(-1)!.split(' ')[0];
 const from = (i: number) => (i ? `(min-width: ${cuts[i - 1] === 'hand' ? 48 : 75}rem)` : '');
 ---
 {first && cuts.map((cut, i) => <link rel="preload" as="image" type="image/avif" imagesrcset={set(cut, 'avif')} imagesizes="100vw" media={[from(i), CUTS[cut]].filter(Boolean).join(' and ')} fetchpriority="high" />)}
-<div class:list={['cloth', name]} style={looks} data-cloth={name} data-only={film ? 'film' : undefined} data-cover={cover} data-film={reels}>
+<div class:list={['cloth', name]} style={looks} data-cloth={name} data-film={reels}>
   <picture>
     {cuts.map((cut) => ['avif', 'webp'].map((type) => <source media={CUTS[cut] || undefined} type={`image/${type}`} srcset={set(cut, type)} sizes="100vw" />))}
     <img src={last} alt={alt} loading={first ? undefined : 'lazy'} decoding={first ? 'sync' : 'async'} fetchpriority={first ? 'high' : undefined} />
@@ -38,10 +37,10 @@ const from = (i: number) => (i ? `(min-width: ${cuts[i - 1] === 'hand' ? 48 : 75
 <style is:global>
   /* the first look: 40 points wide, inside the page, there before the picture is */
   .cloth { position: absolute; inset: 0; background: var(--wide) center / cover no-repeat; overflow: hidden; }
-  .cloth img, .cloth video, .cloth canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  /* film and living cloth come up over the still at the same pose, so nobody sees the change; unseen isn't zero, or the browser would stop drawing it */
-  .cloth video, .cloth canvas { opacity: .001; transition: opacity .5s linear; }
-  .cloth video.on, .cloth canvas.on { opacity: 1; }
+  .cloth img, .cloth video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* the film begins with the still's own moment, so nobody sees it come */
+  .cloth video { opacity: 0; transition: opacity .3s linear; }
+  .cloth video.on { opacity: 1; }
   /* at the lower edge of the piece, or of the window where that is higher */
   .hold { position: absolute; left: var(--gutter); top: min(100% - 4.25rem, 100svh - 4.25rem); z-index: 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: var(--r); background: #fff; box-shadow: 0 0 0 1px rgb(10 20 24 / .12), 0 6px 14px -4px rgb(3 22 28 / .35); color: var(--ink); cursor: pointer; transition: background-color .18s ease-out; }
   .hold[hidden] { display: none; }

@@ -1,0 +1,30 @@
+---
+import JobPage from '../../components/JobPage.astro';
+import SourcedReply from '../../components/SourcedReply.astro';
+---
+<JobPage
+  title="An agent for support mail | Digisquares"
+  description="It reads the customer’s question, finds the answer in your own manuals and records, and writes the reply. Every sentence shows its source, and you send it."
+  h1="Answers that show their source"
+  lead="Your customers ask what stands in your manuals. The agent finds the page, looks up what the customer has, and writes the reply. Every sentence can say where it comes from."
+  piece="support" alt="The cloth from near by, half in golden light and half in petrol shade."
+  note="A made-up question and its reply. Press a sentence to see its source, and then decide."
+  says={['The question comes in, the reply lies ready.', 'What it could not find out, it asks you.']}
+  comes="Emails, and the messages from the form on your website. Also with pictures, and in the languages your customers write in."
+  alone={['Finds the customer, what they bought and when.', 'Looks for the answer in manuals, service notes and price lists.', 'Writes the reply in your tone, and keeps the source of every sentence.', 'Files question and reply with the customer.']}
+  yours={['Whether the reply goes out. At the start for every one, later for those you name.', 'What the papers don’t say: a favour, a complaint, an exception.']}
+  never={['Invent an answer. Without a source it says so.', 'Promise money, a date or a repair that nobody has agreed to.']}
+  needs={['Your manuals, service notes and price lists, the newest versions.', 'Some hundred old questions with the answers you were content with.', 'One person who knows the products and reads along at the start.']}
+  wrong="A wrong sentence has a source too, and so one finds out why: an old manual, two versions, a missing note. You correct the paper once, and from then on every reply is right in that point."
+  one="reply" many="Questions"
+  questions={[
+    { q: 'Does it tell customers that it is a machine?', a: 'You decide what stands under the email. We advise to say it when nobody has read the reply before it went out.' },
+    { q: 'What if a customer is angry?', a: 'Then it writes nothing. It puts the message on your table, with everything it has found about the case.' },
+    { q: 'Our manuals contradict each other.', a: 'They do in most houses. The agent shows both places and asks which one counts. That alone is worth something.' },
+    { q: 'Can it answer in Tamil or in German?', a: 'Yes, in the languages you test with us. Your own people read the replies first.' },
+  ]}
+  talk="Which question comes again every week?"
+  next={{ href: '/ai-agents/quotes/', label: 'The next job: quotes' }}
+>
+  <SourcedReply />
+</JobPage>

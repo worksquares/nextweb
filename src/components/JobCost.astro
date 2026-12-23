@@ -1,0 +1,31 @@
+---
+/**
+ * What a job costs today: the visitor's own three figures, and what comes out of them. Nothing is sent and nothing is kept.
+ * Without a script the sum stands there in words. No saving is promised, because nobody can know it before the test.
+ */
+interface Props { one: string; many: string }
+const { one, many } = Astro.props;
+---
+<div class="cost" data-cost>
+  <div class="ask3">
+    <p><label for="c-many">{many} a month</label><input id="c-many" inputmode="numeric" autocomplete="off" /></p>
+    <p><label for="c-min">Minutes for one {one}</label><input id="c-min" inputmode="decimal" autocomplete="off" /></p>
+    <p><label for="c-hour">What an hour costs you</label><input id="c-hour" inputmode="decimal" autocomplete="off" /></p>
+  </div>
+  <p class="out" aria-live="polite" data-out>Pieces times minutes, divided by 60: that is the hours in a month. Times the cost of an hour: that is the money.</p>
+</div>
+<p class="note">Your figures stay in this page. Take the cost of an hour in any currency; what comes out is in the same one. We don’t promise how much of it an agent saves you: the test shows it.</p>
+<script>import '../lib/cost.js';</script>
+
+<style>
+  .cost { display: grid; grid-template-columns: minmax(0, 37fr) minmax(0, 24fr); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); align-items: end; }
+  .ask3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: end; }
+  label { display: block; margin-bottom: .5rem; font-weight: 500; line-height: 1.3; }
+  input { width: 100%; min-height: 3.5rem; padding: .375rem .875rem; border: 1px solid #7d898e; border-radius: var(--r); background: #fff; color: inherit; font: inherit; font-size: 1.375rem; font-feature-settings: 'tnum'; transition: border-color .18s ease-out; }
+  input:hover { border-color: var(--ink); }
+  input:focus-visible { border-color: var(--ink); outline: 2px solid var(--ink); outline-offset: 0; border-radius: var(--r); }
+  .out { min-height: 3.5rem; color: var(--ink-2); line-height: 1.45; }
+  .out :global(b) { display: block; color: var(--ink); font-size: clamp(1.75rem, 2.6vw, 2.25rem); font-weight: 500; line-height: 1.2; letter-spacing: -.028em; }
+  @media (max-width: 74.99rem) { .cost { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 47.99rem) { .ask3 { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -20,18 +20,23 @@ const now = (href: string) => (here === href ? 'page' as const : undefined);
 </header>
 
 <style>
-  .top { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; gap: clamp(1.5rem, 3.6vw, 3.25rem); height: 5rem; padding-inline: var(--gutter); }
+  .top { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; gap: clamp(1.25rem, 2.8vw, 3.25rem); height: 5rem; padding-inline: var(--gutter); }
   .brand { flex: none; }
   .brand :global(svg) { display: block; width: auto; }
-  .links { display: flex; gap: clamp(1.125rem, 2.2vw, 2rem); margin-inline-end: auto; }
+  .links { display: flex; gap: clamp(1rem, 1.75vw, 2rem); margin-inline-end: auto; }
   .links a { font-size: 1rem; text-decoration: none; white-space: nowrap; }
   .links a:hover, .links a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .45em; }
   .top .btn { min-height: 2.75rem; padding-inline: 1.125rem; font-size: 1rem; }
   .menu { display: none; }
-  @media (max-width: 47.99rem) {
-    .top { height: 4.25rem; justify-content: space-between; }
-    .links, .top > .btn { display: none; }
-    .menu { display: block; }
+  /* below a desk's width the entries go behind one word: there the cloth needs the room */
+  @media (max-width: 74.99rem) {
+    .top { justify-content: space-between; }
+    .links { display: none; }
+    .menu { display: block; order: 1; margin-inline-start: auto; }
+    .top > .btn { order: 2; }
+    summary { padding-inline: 1.125rem !important; background: #fff; border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line); }
+  }
+  @media (max-width: 74.99rem) {
     summary { display: flex; align-items: center; min-height: 2.75rem; margin-inline-end: -.75rem; padding-inline: .75rem; font-weight: 500; list-style: none; cursor: pointer; }
     summary::-webkit-details-marker { display: none; }
     .menu nav { position: absolute; inset: 4.25rem 0 auto; display: grid; padding: .5rem var(--gutter) 1.5rem; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px -20px rgb(3 22 28 / .3); }

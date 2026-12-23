@@ -1,0 +1,96 @@
+---
+/**
+ * A quote that is nearly finished: the visitor sets the discount and the delivery, and the sheet and the agent's remark
+ * change with them. Radio buttons and CSS. 40 × 8,900 = 3,56,000. Less 4 %: 3,41,760, tax 61,517, together 4,03,277.
+ * Less 7 %: 3,31,080, tax 59,594, together 3,90,674. Without a discount: tax 64,080, together 4,20,080. Whole rupees.
+ */
+const cuts = [
+  { id: 'none', label: 'None', off: '', less: '', net: '3,56,000', tax: '64,080', sum: '4,20,080', each: '₹ 8,900 each: today’s list. In October this customer paid ₹ 8,450.', sign: '' },
+  { id: 'four', label: '4 per cent', off: '4 %', less: '14,240', net: '3,41,760', tax: '61,517', sum: '4,03,277', each: '₹ 8,544 each. This customer had 4 per cent the last time, too.', sign: '' },
+  { id: 'seven', label: '7 per cent', off: '7 %', less: '24,920', net: '3,31,080', tax: '59,594', sum: '3,90,674', each: '₹ 8,277 each. That is below your limit of ₹ 8,300, so the sales manager has to agree first.', sign: 'you' },
+];
+const ways = [
+  { id: 'parts', label: 'In two parts', text: '28 pumps leave tomorrow, 12 on 8 January.' },
+  { id: 'once', label: 'All at once', text: 'All 40 pumps leave on 8 January.' },
+];
+const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll(' %', '\u00a0%');
+---
+<form class="win quote">
+  {cuts.map((c) => <input type="radio" name="cut" id={`cut-${c.id}`} checked={c.id === 'four'} aria-label={`Discount: ${c.label}`} />)}
+  {ways.map((w) => <input type="radio" name="way" id={`way-${w.id}`} checked={w.id === 'parts'} aria-label={`Delivery: ${w.label}`} />)}
+  <div class="desk">
+    <p class="mail"><b>The enquiry</b> “Please quote 40 pumps 2214-B, delivery to Erode, before Pongal.”</p>
+    <ul>
+      <li><i class="sq"></i><p><b>Price:</b> {nb('₹ 8,900')}, from today’s list.</p></li>
+      <li><i class="sq"></i><p><b>Stock:</b> 28 are here, 12 come on 7 January.</p></li>
+      <li><i class="sq"></i><p><b>Customer:</b> number 1187, pays in 30 days.</p></li>
+    </ul>
+    <div class="ask">
+      <p class="q"><b>You decide the discount.</b></p>
+      <p class="answers">{cuts.map((c) => <label for={`cut-${c.id}`} class={c.id}>{c.label}</label>)}</p>
+      <div class="remark">{cuts.map((c) => <p class:list={[c.id, c.sign]}>{nb(c.each)}</p>)}</div>
+      <p class="q"><b>And the delivery.</b></p>
+      <p class="answers">{ways.map((w) => <label for={`way-${w.id}`} class={w.id}>{w.label}</label>)}</p>
+    </div>
+  </div>
+  <div class="sheet">
+    <div class="paper">
+      <p class="top"><b>Quote 2031</b> <span>For customer 1187, Erode</span></p>
+      {cuts.map((c) => (
+        <table class={c.id}>
+          <caption class="vh">With a discount of: {c.label}</caption>
+          <tbody>
+            <tr><th scope="row">Pump 2214, bronze impeller</th><td class="n">40 × 8,900</td><td class="n">3,56,000</td></tr>
+            {c.off && <tr><th scope="row">Discount</th><td class="n">{nb(c.off)}</td><td class="n">−&nbsp;{c.less}</td></tr>}
+            <tr class="soft"><th scope="row" colspan="2">Net</th><td class="n">{c.net}</td></tr>
+            <tr class="soft last"><th scope="row" colspan="2">Tax, 18&nbsp;%</th><td class="n">{c.tax}</td></tr>
+            <tr class="sum"><th scope="row" colspan="2">Together</th><td class="n">₹&nbsp;{c.sum}</td></tr>
+          </tbody>
+        </table>
+      ))}
+      <div class="when">{ways.map((w) => <p class={w.id}><b>Delivery:</b> {w.text}</p>)}</div>
+    </div>
+  </div>
+</form>
+
+<style>
+  .quote { position: relative; display: grid; grid-template-columns: minmax(0, 30fr) minmax(0, 33fr); overflow: hidden; }
+  .quote > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .desk { padding: 1.75rem; }
+  .mail { font-size: 1.0625rem; line-height: 1.5; color: var(--ink-2); }
+  .mail b { display: block; margin-bottom: .125rem; color: var(--ink); }
+  ul { margin-top: 1rem; }
+  li { display: grid; grid-template-columns: .75rem minmax(0, 1fr); gap: .875rem; align-items: baseline; padding-block: .4375rem; color: var(--ink-2); }
+  li b { color: var(--ink); }
+  .ask { margin: 1rem -.75rem -.75rem; padding: 1.125rem 1rem 1.125rem; }
+  .ask b { color: var(--copper); }
+  .ask .answers { margin-top: .625rem; }
+  .ask .remark + .q { margin-top: .875rem; }
+  .answers > label { min-height: 2.75rem; cursor: pointer; transition: box-shadow .18s ease-out; }
+  .answers > label:first-child { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px rgb(10 20 24 / .22); }
+  .answers > label:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+  .remark { display: grid; margin-top: .75rem; }
+  .remark p { grid-area: 1 / 1; min-height: 3em; visibility: hidden; opacity: 0; }
+  .remark .you { color: var(--copper); }
+  .sheet { display: flex; align-items: center; padding: 1.75rem; background: var(--mist); border-inline-start: 1px solid var(--line-2); }
+  .paper { flex: 1; background: #fff; border-radius: 3px; box-shadow: 0 0 0 1px var(--line-2), 0 1px 3px rgb(3 22 28 / .07); padding: 1.5rem 1.5rem 1.375rem; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; padding-bottom: 1rem; color: var(--ink-3); }
+  .top b { color: var(--ink); font-size: 1.125rem; }
+  .paper { display: grid; align-content: start; }
+  .paper table { grid-row: 2; grid-column: 1; align-self: end; visibility: hidden; opacity: 0; }
+  th, td { padding: .75rem 0 .75rem .75rem !important; border-top: 1px solid var(--line-2); vertical-align: top; }
+  tr > :first-child { padding-inline-start: 0 !important; }
+  tbody .n:nth-child(2) { color: var(--ink-3); white-space: nowrap; }
+  .soft > * { padding-block: .3125rem !important; border-top: 0; color: var(--ink-2); }
+  tr:not(.soft) + .soft > * { padding-top: .75rem !important; border-top: 1px solid var(--line); }
+  .sum > * { border-top: 0; font-weight: 600 !important; font-size: 1.125rem; }
+  .when { display: grid; margin-top: .5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--ink-2); }
+  .when p { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
+  .when b { color: var(--ink); }
+  #cut-none:checked ~ div .none:is(p, table), #cut-four:checked ~ div .four:is(p, table), #cut-seven:checked ~ div .seven:is(p, table), #way-parts:checked ~ div p.parts, #way-once:checked ~ div p.once { visibility: visible; opacity: 1; }
+  #cut-none:checked ~ div label.none, #cut-four:checked ~ div label.four, #cut-seven:checked ~ div label.seven, #way-parts:checked ~ div label.parts, #way-once:checked ~ div label.once { background: var(--ink); color: #fff; box-shadow: none; }
+  #cut-none:focus-visible ~ div label.none, #cut-four:focus-visible ~ div label.four, #cut-seven:focus-visible ~ div label.seven, #way-parts:focus-visible ~ div label.parts, #way-once:focus-visible ~ div label.once { outline: 2px solid var(--ink); outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) { .remark p, .paper table, .when p { transition: opacity .25s ease-out; } }
+  @media (max-width: 61.99rem) { .quote { grid-template-columns: minmax(0, 1fr); } .sheet { border-inline-start: 0; border-top: 1px solid var(--line-2); } }
+  @media (max-width: 47.99rem) { .quote { margin-inline: calc(-1 * var(--gutter) + .5rem); } .desk { padding: 1.25rem 1rem; } .ask { margin-inline: -.5rem; padding-inline: .75rem; } .sheet { padding: .5rem; } .paper { padding: 1.125rem .875rem; } }
+</style>

@@ -1,0 +1,110 @@
+---
+/**
+ * Five invoices of one morning, what the agent found at each, and what follows from each decision. Radio buttons choose
+ * the paper and the answer; no script is needed.
+ * The sums: 340 × 155 = 52,700 + 9,486 = 62,186 · 40 × 1,980 + 80 × 245 + 1,450 = 1,00,250 + 18,045 = 1,18,295 ·
+ * 6 × 4,000 = 24,000 + 4,320 = 28,320 · 7,000 + 350 (5 %) = 7,350 · 700 × 50 = 35,000 + 6,300 = 41,300.
+ */
+type Sign = '' | 'you' | 'no';
+const papers: { id: string; no: string; from: string; sum: string; sign: Sign; state: string; lines: [string, string, string][]; net: string; tax: [string, string]; found: [Sign, string, string][]; end: string; ask?: [label: string, then: string][] }[] = [
+  { id: 'agrees', no: '317', from: 'Bearings', sum: '62,186', sign: '', state: 'Entered', lines: [['Bearing 6205', '340 × 155', '52,700']], net: '52,700', tax: ['18 %', '9,486'],
+    found: [['', 'Order 5108:', '340 pieces at ₹ 155.'], ['', 'Goods:', '340 pieces came in on Friday.'], ['', 'Tax and account:', 'as on file.']],
+    end: 'Everything agrees. It is entered and will be paid on the usual day. Nobody had to look at it.' },
+  { id: 'price', no: '318', from: 'Castings', sum: '1,18,295', sign: 'you', state: 'Asks you', lines: [['Pump housing 2214', '40 × 1,980', '79,200'], ['Flange, drawing 9', '80 × 245', '19,600'], ['Transport', '', '1,450']], net: '1,00,250', tax: ['18 %', '18,045'],
+    found: [['', 'Goods:', 'all came in on Monday.'], ['you', 'Order 5120:', 'the housing was ordered at ₹ 1,890, not at ₹ 1,980.']],
+    end: 'That is ₹ 3,600 too much, before tax.', ask: [['Pay as ordered', '₹ 1,14,047 is paid on the usual day. The supplier is asked for a credit note of ₹ 4,248, tax included.'], ['Pay as billed', '₹ 1,18,295 is paid. The next invoice is checked against ₹ 1,980.']] },
+  { id: 'no-order', no: '320', from: 'Office chairs', sum: '28,320', sign: 'you', state: 'Asks you', lines: [['Office chair', '6 × 4,000', '24,000']], net: '24,000', tax: ['18 %', '4,320'],
+    found: [['no', 'Order:', 'there is none.'], ['', 'A trace:', 'on 2 December the front desk asked for six chairs, by email.'], ['no', 'Goods:', 'nobody has confirmed them yet.']],
+    end: 'Somebody ordered them without writing an order.', ask: [['Ask the front desk', 'They get one question: did the six chairs come? Until they answer, nothing is paid.'], ['Send it back', 'The supplier gets a polite reply: which order is this for?']] },
+  { id: 'twice', no: '321', from: 'Transport', sum: '7,350', sign: 'no', state: 'Held back', lines: [['Coimbatore to Erode', '1', '7,000']], net: '7,000', tax: ['5 %', '350'],
+    found: [['', 'Order and goods:', 'both agree.'], ['no', 'The same trip', 'is already in the accounts, as number 316: same day, same sum.']],
+    end: 'It is held back and not entered a second time.', ask: [['Ask the carrier', 'They get both numbers and the question. Nothing is paid until they answer.'], ['They drove twice', 'Then it is entered, with your name and your reason beside it.']] },
+  { id: 'account', no: '322', from: 'Packing', sum: '41,300', sign: 'no', state: 'Stopped', lines: [['Cartons, printed', '700 × 50', '35,000']], net: '35,000', tax: ['18 %', '6,300'],
+    found: [['', 'Order and goods:', 'both agree.'], ['no', 'Bank account:', 'it is not the one on file for this supplier.']],
+    end: 'It stops here: an agent never enters a new account. Call the supplier, on the number you know and not on the one on the invoice.', ask: [['They confirm it', 'Then you enter the new account yourself, and the agent goes on from there.'], ['They know nothing of it', 'Nothing is paid. The invoice is kept as it came, for whoever looks into it.']] },
+];
+const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0');
+---
+<form class="win tray">
+  {papers.map((p, i) => <input type="radio" name="paper" id={`paper-${p.id}`} checked={i === 1} aria-label={`Invoice ${p.no}, ${p.from}, ${p.state}`} />)}
+  <div class="pile">
+    <p>This morning, 5 invoices</p>
+    {papers.map((p) => <label for={`paper-${p.id}`}><span class="no">{p.no}</span><span class="from">{p.from}</span><span class:list={['state', p.sign]}><i class:list={['sq', p.sign]}></i>{p.state}</span></label>)}
+  </div>
+  <div class="open">
+    {papers.map((p) => (
+      <section aria-label={`Invoice ${p.no}`}>
+        <table class="paper">
+          <caption><b>Invoice {p.no}</b> {p.from}</caption>
+          <tbody>{p.lines.map(([what, how, sum]) => <tr><th scope="row">{what}</th><td class="n">{how}</td><td class="n">{sum}</td></tr>)}</tbody>
+          <tfoot>
+            <tr><th scope="row" colspan="2">Tax, {p.tax[0].replace(' ', '\u00a0')}</th><td class="n">{p.tax[1]}</td></tr>
+            <tr class="sum"><th scope="row" colspan="2">To pay</th><td class="n">₹&nbsp;{p.sum}</td></tr>
+          </tfoot>
+        </table>
+        <div class="found">
+          <ul>{p.found.map(([sign, what, more]) => <li><i class:list={['sq', sign]}></i><p><b>{what}</b> {nb(more)}</p></li>)}</ul>
+          <div class:list={['end', p.sign]}>
+            <p>{nb(p.end)}</p>
+            {p.ask && <>
+              {p.ask.map(([label], i) => <input type="radio" name={`answer-${p.id}`} id={`answer-${p.id}-${i}`} aria-label={label} />)}
+              <p class="choose">{p.ask.map(([label], i) => <label class="press" for={`answer-${p.id}-${i}`}>{label}</label>)}</p>
+              <div class="then" aria-live="polite">{p.ask.map(([, then]) => <p><i class="sq"></i><span>{nb(then)}</span></p>)}</div>
+            </>}
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+</form>
+
+<style>
+  .tray { position: relative; display: grid; grid-template-columns: minmax(0, 23fr) minmax(0, 40fr); overflow: hidden; }
+  .tray > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .pile { padding: 1.25rem .75rem; background: var(--mist); border-inline-end: 1px solid var(--line-2); }
+  .pile p { padding: .25rem .875rem .875rem; font-weight: 600; }
+  .pile label { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: center; gap: .5rem; min-height: 3.25rem; padding-inline: .875rem; border-radius: var(--r); color: var(--ink-2); cursor: pointer; transition: color .18s ease-out; }
+  .pile label:hover { color: var(--ink); }
+  .no { color: var(--ink-3); font-feature-settings: 'tnum'; }
+  .from { font-size: 1.0625rem; }
+  .state { display: inline-flex; align-items: center; gap: .5rem; }
+  .state.you { color: var(--copper); }
+  .open { display: grid; }
+  .open > section { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 20fr) minmax(0, 21fr); gap: 1.75rem; padding: 1.75rem; visibility: hidden; opacity: 0; }
+  .paper { align-self: start; border-radius: 3px; box-shadow: 0 0 0 1px var(--line), 0 1px 3px rgb(3 22 28 / .07); }
+  caption { padding: 1rem 1.125rem .875rem; text-align: start; color: var(--ink-3); }
+  caption b { margin-inline-end: .5rem; color: var(--ink); }
+  .paper th, .paper td { padding: .75rem 0 .75rem .75rem !important; border-top: 1px solid var(--line-2); vertical-align: top; }
+  .paper tr > :first-child { padding-inline-start: 1.125rem !important; }
+  .paper tr > :last-child { padding-inline-end: 1.125rem !important; }
+  tbody .n:nth-child(2), tfoot th { color: var(--ink-3); white-space: nowrap; }
+  .sum > * { color: var(--ink); font-weight: 600 !important; font-size: 1.0625rem; }
+  .found { display: flex; flex-direction: column; }
+  .found li { display: grid; grid-template-columns: .75rem minmax(0, 1fr); gap: .875rem; align-items: baseline; padding-block: .625rem; color: var(--ink-2); }
+  .found li b { color: var(--ink); }
+  .end { margin: auto -.25rem 0; padding: 1rem; background: var(--mist); border-radius: 4px; font-size: 1.0625rem; line-height: 1.45; }
+  .end { position: relative; }
+  .end input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .choose { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .875rem; }
+  .press { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 1rem; border-radius: var(--r); background: #fff; box-shadow: inset 0 0 0 1px rgb(10 20 24 / .22); font-size: 1rem; font-weight: 500; cursor: pointer; transition: box-shadow .18s ease-out; }
+  .press:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+  .then { display: grid; }
+  .then p { grid-area: 1 / 1; display: grid; grid-template-columns: .75rem minmax(0, 1fr); gap: .75rem; align-items: baseline; padding-top: .875rem; font-size: 1rem; visibility: hidden; opacity: 0; }
+  input:nth-of-type(1):checked ~ .then p:nth-child(1), input:nth-of-type(2):checked ~ .then p:nth-child(2) { visibility: visible; opacity: 1; }
+  input:nth-of-type(1):checked ~ .choose .press:nth-child(1), input:nth-of-type(2):checked ~ .choose .press:nth-child(2) { background: var(--ink); color: #fff; box-shadow: none; }
+  input:nth-of-type(1):focus-visible ~ .choose .press:nth-child(1), input:nth-of-type(2):focus-visible ~ .choose .press:nth-child(2) { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .end.you { background: var(--glow); color: var(--ink); }
+  .end.no { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+  .tray > input:nth-of-type(1):checked ~ .open > :nth-child(1), .tray > input:nth-of-type(2):checked ~ .open > :nth-child(2), .tray > input:nth-of-type(3):checked ~ .open > :nth-child(3), .tray > input:nth-of-type(4):checked ~ .open > :nth-child(4), .tray > input:nth-of-type(5):checked ~ .open > :nth-child(5) { visibility: visible; opacity: 1; }
+  .tray > input:nth-of-type(1):checked ~ .pile label:nth-of-type(1), .tray > input:nth-of-type(2):checked ~ .pile label:nth-of-type(2), .tray > input:nth-of-type(3):checked ~ .pile label:nth-of-type(3), .tray > input:nth-of-type(4):checked ~ .pile label:nth-of-type(4), .tray > input:nth-of-type(5):checked ~ .pile label:nth-of-type(5) { background: #fff; box-shadow: 0 0 0 1px var(--line-2), 0 1px 2px rgb(3 22 28 / .06); color: var(--ink); font-weight: 500; }
+  .tray > input:nth-of-type(1):focus-visible ~ .pile label:nth-of-type(1), .tray > input:nth-of-type(2):focus-visible ~ .pile label:nth-of-type(2), .tray > input:nth-of-type(3):focus-visible ~ .pile label:nth-of-type(3), .tray > input:nth-of-type(4):focus-visible ~ .pile label:nth-of-type(4), .tray > input:nth-of-type(5):focus-visible ~ .pile label:nth-of-type(5) { outline: 2px solid var(--ink); outline-offset: 1px; }
+  @media (prefers-reduced-motion: no-preference) { .open > section { transition: opacity .25s ease-out; } }
+  @media (max-width: 74.99rem) { .tray { grid-template-columns: minmax(0, 1fr); } .pile { border-inline-end: 0; border-bottom: 1px solid var(--line-2); } }
+  @media (max-width: 47.99rem) {
+    .tray { margin-inline: calc(-1 * var(--gutter) + .5rem); }
+    .pile { padding: 1rem .5rem; }
+    .pile label { min-height: 2.875rem; }
+    .open > section { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1rem; padding: 1rem .75rem; }
+    .end { margin: .75rem 0 0; }
+  }
+</style>
