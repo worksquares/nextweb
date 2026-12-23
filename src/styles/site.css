@@ -18,7 +18,9 @@
   --wide: 81rem;
   --r: 4px;
   --shadow: 0 0 0 1px rgb(3 22 28 / .05), 2px 3px 5px rgb(3 22 28 / .12), 8px 14px 24px -6px rgb(3 22 28 / .26), 22px 40px 60px -14px rgb(3 22 28 / .42), 34px 80px 100px -44px rgb(3 22 28 / .55);
-  --shadow-page: 0 0 0 1px rgb(3 22 28 / .08), 0 2px 4px rgb(3 22 28 / .04), 0 18px 36px -12px rgb(3 22 28 / .12), 0 48px 72px -32px rgb(3 22 28 / .16);
+  /* windows further down a page: two layers, because a wide soft shadow is worked out while the page is being scrolled */
+  --shadow-page: 0 0 0 1px rgb(3 22 28 / .08), 0 16px 32px -12px rgb(3 22 28 / .2);
+  --shadow-end: 0 0 0 1px rgb(3 22 28 / .06), 8px 16px 24px -8px rgb(3 22 28 / .5);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { color-scheme: light; -webkit-text-size-adjust: 100%; }

@@ -40,6 +40,11 @@ async function endless(film, src, type) {
 
 let held = calm.matches || saves(); // one button holds every cloth of the page
 
+// To set up one more film costs the graphics chip a moment, and a page that is being scrolled would halt for it. So a new film
+// waits until the page has come to rest; its still is there meanwhile.
+let scrolling = 0;
+addEventListener('scroll', () => { clearTimeout(scrolling); scrolling = setTimeout(() => { scrolling = 0; for (const c of all) c.look(); }, 150); }, { passive: true });
+
 class Cloth {
   constructor(box) {
     this.box = box; this.name = box.dataset.cloth; this.still = box.querySelector('img'); this.seen = false; this.failed = new Set();
@@ -58,7 +63,7 @@ class Cloth {
 
   look() {
     if (!this.seen || document.hidden || held) { this.film?.pause(); return; }
-    if (this.film) this.play(); else this.begin();
+    if (this.film) this.play(); else if (!scrolling) this.begin();
   }
   async begin() {
     if (this.begun) return; this.begun = true;
