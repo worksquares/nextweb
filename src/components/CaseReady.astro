@@ -2,7 +2,7 @@
 /** Is your case ready? Seven questions, five honest answers. Which one is shown is worked out by CSS; nothing is sent or kept. */
 import { READY } from '../lib/ready';
 const first = [
-  { id: 'often', text: 'Choose a job that comes up every day. One that comes up now and then doesn’t pay for the work.' },
+  { id: 'often', text: 'Choose a job that comes up every day. One that comes up now and then won’t pay for the work.' },
   { id: 'agree', text: 'Write down what is right. As long as two people answer differently, a model learns both.' },
   { id: 'kept', text: 'Keep both from today: what comes in, and what your people make of it. That is what a model learns from.' },
   { id: 'seen', text: 'Decide who looks at the results before they count.' },
@@ -24,7 +24,7 @@ const first = [
   <div class="says">
     <div class="stay" aria-live="polite">
       <p class="dots" aria-hidden="true">{READY.map((q) => <i class={`sq no d-${q.id}`}></i>)}</p>
-      <p class="wait">The answer stands here as soon as all seven are chosen. It may well be “not yet”.</p>
+      <p class="wait">The answer appears here when you have answered all seven. It may well be “not yet”.</p>
 
       <div class="answer a-general">
         <h3>A general model with your documents is enough</h3>
@@ -33,7 +33,7 @@ const first = [
       </div>
       <div class="answer a-trained">
         <h3>Training a model pays</h3>
-        <p>Your people know something that stands in no document. There are examples of it, and everybody agrees what is right. That can be learned.</p>
+        <p>Your people know something that is not written down. There are examples of it, and everybody agrees on what is right. That can be learned.</p>
         <p><a class="go" href="/custom-ai-training/#way">How a case becomes a trained model</a></p>
       </div>
       <div class="answer a-agent">

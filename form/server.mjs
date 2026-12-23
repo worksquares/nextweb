@@ -27,6 +27,7 @@ export function readEnquiry(form) {
     email: line(form.get('email')),
     company: line(form.get('company')),
     about: line(form.get('about')),
+    programs: line(form.get('programs')),
     message: lines(form.get('message')),
   };
   if (!ABOUT.includes(enquiry.about)) enquiry.about = 'Something else';
@@ -34,6 +35,7 @@ export function readEnquiry(form) {
   if (!enquiry.name || enquiry.name.length > 120) wrong.push('name');
   if (enquiry.email.length > 200 || !EMAIL.test(enquiry.email)) wrong.push('email');
   if (!enquiry.company || enquiry.company.length > 160) wrong.push('company');
+  if (enquiry.programs.length > 300) wrong.push('programs');
   if (!enquiry.message || enquiry.message.length > 10_000) wrong.push('message');
   return { enquiry, wrong };
 }

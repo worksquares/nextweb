@@ -4,9 +4,8 @@
  * are taken out, some are put aside, the rest are woven; then the ones put aside say how good it is. Each step has its own
  * place for each square, worked out here once; radio buttons choose the step, and CSS moves the squares. No script.
  */
-import { hash2 } from '../cloth/weave.js';
 const steps = [
-  { title: 'Choose the case', text: 'One job out of everything your house does, and one sentence that says when the result is good. We write it down together.', label: 'Your house is full of examples. These belong to the case.' },
+  { title: 'Choose the case', text: 'One job out of everything your company does, and one sentence that says when the result is good. We write it down together.', label: 'Your company is full of examples. These belong to the case.' },
   { title: 'Prepare the data', text: 'We collect the examples, take out what is private or wrong, and put some aside. The model will not see those before the test.', label: 'Some are taken out. The frame holds those for the test.' },
   { title: 'Train', text: 'The model learns from the rest. Which one we take, and how large it is, follows from the case and from where it has to run.', label: 'The rest are woven into one model.' },
   { title: 'Test', text: 'It answers the cases that were put aside. Your own people say right or wrong. A good model also knows when to ask.', label: 'Right, wrong, or asked a person.' },
@@ -15,7 +14,7 @@ const steps = [
 ];
 const W = 720, H = 480, S = 23, P = 26;
 const COUNT = 118, CASE = 92, OUT = 8, TEST = 12; // 92 belong to the case: 8 are taken out, 12 are put aside, 72 are woven
-const r = (i: number, k: number) => hash2(i, k, 4711);
+const r = (i: number, k: number) => { const x = Math.sin(i * 127.1 + k * 311.7 + 74.7) * 43758.5453; return x - Math.floor(x); }; // chance, but always the same
 // loose: each square in a cell of its own, somewhere in it, so that none hides another
 const cells = Array.from({ length: 13 * 10 }, (_, i) => i).sort((a, b) => r(a, 1) - r(b, 1));
 const loose = (i: number) => { const c = cells[i], x = c % 13, y = Math.floor(c / 13); return [14 + x * 53.4 + r(i, 2) * 25, 12 + y * 46.2 + r(i, 3) * 16]; };

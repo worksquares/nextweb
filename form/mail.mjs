@@ -11,6 +11,7 @@ const text = (enquiry) => [
   `Email:    ${enquiry.email}`,
   `Company:  ${enquiry.company}`,
   `About:    ${enquiry.about}`,
+  ...(enquiry.programs ? [`Programs: ${enquiry.programs}`] : []),
   '',
   enquiry.message,
   '',

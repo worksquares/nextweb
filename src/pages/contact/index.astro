@@ -4,37 +4,80 @@ import Cloth from '../../components/Cloth.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import { COMPANY } from '../../lib/site';
 const { address, phones } = COMPANY;
+/** What happens after somebody has written. The person who answers can stand here too: a name, a photograph, two sentences. */
+const after = [
+  { is: 'A person reads it', text: 'No machine answers you, and your address goes on no mailing list.' },
+  { is: 'You get two or three questions, or an honest no', text: 'If it is not a job for a machine, or not one for us, we tell you why. That costs you nothing.' },
+  { is: 'Then we look at a sample', text: 'First we agree on a safe way to send it. After that you know what we would build, and what it would cost.' },
+];
 ---
 <Base title="Contact | Digisquares" description="Tell us which job takes your people too long. Two or three sentences are enough. A person reads them and writes back to you.">
   <section class="in talk" aria-labelledby="title">
-    <div>
+    <div class="head">
       <h1 id="title">Which job takes your people too long?</h1>
       <p class="lead">Two or three sentences are enough. A person reads them and writes back to you.</p>
-      <dl>
-        <div><dt>Email</dt><dd><a class="go" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></dd></div>
-        <div><dt>Phone</dt><dd>{phones.map((n) => <a class="go" href={`tel:${n.dial}`}>{n.show}</a>)}</dd></div>
-        <div><dt>Address</dt><dd><address>{COMPANY.legalName}<br />{address.street}<br />{address.city} {address.postcode}<br />{address.region}, {address.country}</address></dd></div>
-      </dl>
     </div>
-    <div>
+    <div class="write">
+      <p class="carried" hidden>Your seven answers are at the end of the message below. Write a sentence or two above them, and change what you like.</p>
       <ContactForm />
       <p class="note">Please don’t send confidential documents here. Tell us that you have some, and we agree on a safe way first.</p>
     </div>
+    <div class="after" id="after">
+      <h2>What happens after you write</h2>
+      <ol>{after.map((s) => <li><h3>{s.is}</h3><p>{s.text}</p></li>)}</ol>
+      <p><a class="go" href="/how-we-work/">The whole way, step by step</a></p>
+    </div>
   </section>
-  <div class="gap"><Cloth name="contact" film alt="A golden cloth with one gap in it. The square that belongs there finds its place." /></div>
+
+  <section class="mist reach" aria-label="How to reach us">
+    <dl class="in">
+      <div><dt>Email</dt><dd><a class="go" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></dd></div>
+      <div><dt>Phone</dt><dd>{phones.map((n) => <a class="go" href={`tel:${n.dial}`}>{n.show}</a>)}</dd></div>
+      <div><dt>Address</dt><dd><address>{COMPANY.legalName}<br />{address.street}<br />{address.city} {address.postcode}<br />{address.region}, {address.country}</address></dd></div>
+    </dl>
+  </section>
+  <div class="gap"><Cloth name="contact" film alt="A golden cloth. One square leaves its place, and finds it again." /></div>
 </Base>
 
+<script>
+  // The seven answers from "Is your case ready?" come behind the # of the address. Here they are written into the message, where the visitor sees them and can change them.
+  import { CARRY, READY } from '../../lib/ready';
+  const message = document.querySelector<HTMLTextAreaElement>('#f-message')!, digits = location.hash.slice(1 + CARRY.length);
+  if (location.hash.startsWith('#' + CARRY) && /^[12]{7}$/.test(digits) && !message.value) {
+    message.value = '\n\nMy answers to your seven questions:\n' + READY.map((q, i) => `${q.ask} ${q.say[+digits[i] - 1]}.`).join('\n');
+    message.rows = 12;
+    message.focus({ preventScroll: true });
+    message.setSelectionRange(0, 0);
+    document.querySelector<HTMLElement>('.carried')!.hidden = false;
+    history.replaceState(null, '', location.pathname);
+  }
+</script>
+
 <style>
-  .talk { display: grid; grid-template-columns: minmax(0, 26fr) minmax(0, 34fr); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: start; padding-top: clamp(8.5rem, 12.5vw, 12rem); padding-bottom: clamp(4.5rem, 8vw, 7rem); }
+  .talk { display: grid; grid-template-columns: minmax(0, 26fr) minmax(0, 34fr); grid-template-rows: auto 1fr; grid-template-areas: 'head write' 'after write'; gap: clamp(3rem, 5vw, 4.75rem) clamp(2rem, 6vw, 6rem); align-items: start; padding-top: clamp(8.5rem, 12.5vw, 12rem); padding-bottom: clamp(4.5rem, 8vw, 7rem); }
+  .head { grid-area: head; }
+  .write { grid-area: write; }
+  .after { grid-area: after; }
   h1 { max-width: 8em; font-size: clamp(2.5rem, 3.9vw, 4.25rem); }
   .lead { max-width: 22em; margin-top: 1.5rem; color: var(--ink-2); font-size: 1.25rem; line-height: 1.45; }
-  dl { margin-top: clamp(2.5rem, 4vw, 4rem); }
-  dl div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--line); }
-  dl div:last-child { border-bottom: 1px solid var(--line); }
-  dt { color: var(--ink-3); }
-  dd > a + a { margin-inline-start: 1.25rem; }
-  address { line-height: 1.6; }
+  .carried { margin-bottom: 1.25rem; padding: .875rem 1.125rem; border-radius: var(--r); background: var(--glow); }
+  h2 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -.02em; }
+  /* one thread through the three steps */
+  ol { margin-top: 1.25rem; }
+  li { position: relative; padding: 0 0 1.5rem 1.75rem; }
+  li::before { content: ''; position: absolute; left: .3125rem; top: .5rem; bottom: -.5rem; width: 1.5px; background: var(--petrol); }
+  li:last-child::before { display: none; }
+  li::after { content: ''; position: absolute; left: 0; top: .4375rem; width: .75rem; height: .75rem; border-radius: 1.5px; background: var(--petrol); }
+  li h3 { font-size: 1.125rem; line-height: 1.4; letter-spacing: -.01em; }
+  li p { max-width: 27em; margin-top: .25rem; color: var(--ink-2); }
+
+  .reach dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 2rem 3rem; padding-block: clamp(3rem, 5vw, 4.5rem); }
+  dt { margin-bottom: .5rem; color: var(--ink-3); }
+  dd { font-size: 1.125rem; }
+  dd > a { display: table; }
+  dd > a + a { margin-top: .5rem; }
+  address { line-height: 1.55; }
   .gap { position: relative; aspect-ratio: 3; min-height: 18rem; overflow: hidden; }
-  @media (max-width: 74.99rem) { .talk { grid-template-columns: minmax(0, 1fr); } h1 { max-width: 12em; } }
-  @media (max-width: 47.99rem) { .talk { padding-top: 6.5rem; } dd > a + a { display: block; width: fit-content; margin: .5rem 0 0; } .gap { aspect-ratio: 1.4; min-height: 0; } }
+  @media (max-width: 74.99rem) { .talk { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: 'head' 'write' 'after'; gap: 3rem; } h1 { max-width: 12em; } }
+  @media (max-width: 47.99rem) { .talk { padding-top: 6.5rem; gap: 2.5rem; } .reach dl { grid-template-columns: minmax(0, 1fr); } .gap { aspect-ratio: 1.4; min-height: 0; } }
 </style>

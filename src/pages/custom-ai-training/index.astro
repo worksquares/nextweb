@@ -7,9 +7,9 @@ import TestSheet from '../../components/TestSheet.astro';
 import Questions from '../../components/Questions.astro';
 import Talk from '../../components/Talk.astro';
 const kinds = [
-  { is: 'Your papers', text: 'Delivery notes, certificates, orders written by hand: which kind it is, what stands in it, and what is missing.', to: '/custom-ai-training/documents/', more: 'A model that reads documents' },
-  { is: 'Your words', text: 'Part numbers, short forms, Tamil and English in one sentence, and the way you write to a customer.', to: '/custom-ai-training/language/', more: 'A model that speaks as your house does' },
-  { is: 'Your own building', text: 'A small model for one job. It runs on a machine of yours, and it needs no internet.', to: '/custom-ai-training/in-house/', more: 'A model that stays in the house' },
+  { is: 'Your papers', text: 'Delivery notes, certificates, orders written by hand: which kind it is, what it says, and what is missing.', to: '/custom-ai-training/documents/', more: 'A model that reads documents' },
+  { is: 'Your words', text: 'Part numbers, short forms, Tamil and English in one sentence, and the way you write to a customer.', to: '/custom-ai-training/language/', more: 'A model that knows your words' },
+  { is: 'Your own building', text: 'A small model for one job. It runs on a machine of yours, and it needs no internet.', to: '/custom-ai-training/in-house/', more: 'A model that runs in your building' },
 ];
 const questions = [
   { q: 'Where does our data go?', a: 'Where you say: into your own building, your own cloud account, or to a provider in the country you choose. You know the place before the first file moves.', to: { href: '/your-data/', label: 'What happens to your data' } },
@@ -35,7 +35,7 @@ const questions = [
 
   <section class="part in test" id="test-sheet" aria-labelledby="h-test">
     <div class="beside">
-      <h2 id="h-test">What you hold after the test. <span>One sheet, made up here, so that you know what to expect.</span></h2>
+      <h2 id="h-test">What you get after the test. <span>One sheet, made up here, so that you know what to expect.</span></h2>
       <p>We agree on the goal before the training begins. Afterwards your own people say what was right, and the decision is yours.</p>
       <p>Twelve cases fit on this page. A real test has as many as you need to trust it.</p>
     </div>
@@ -72,7 +72,7 @@ const questions = [
     <div class="more"><Questions list={questions} /></div>
   </section>
 
-  <Talk title="What do your people know that stands in no document?" />
+  <Talk title="What do your people know that nobody has written down?" />
 </Base>
 
 <style>

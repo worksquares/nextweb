@@ -23,17 +23,17 @@ const ways: { name: string; no?: Partial<Record<Job, string>>; yes?: Partial<Rec
   },
   {
     name: 'A general model with your documents',
-    no: { orders: 'It reads the order, but it does nothing with it.', parts: 'The names stand in no document.' },
-    yes: { manuals: 'The answer stands in the manual.' },
-    right: 'the answer stands in a document and only has to be found.',
-    wrong: 'it stands nowhere, because your people have it in their heads.',
+    no: { orders: 'It reads the order, but it does nothing with it.', parts: 'The names are in no document.' },
+    yes: { manuals: 'The answer is in the manual.' },
+    right: 'the answer is in a document and only has to be found.',
+    wrong: 'it is written nowhere, because your people carry it in their heads.',
     needs: 'the documents, in their newest version.', change: 'you put in the new document.',
   },
   {
     name: 'A trained model',
     no: { orders: 'It would read better, but the typing stays with you.' },
     yes: { parts: 'Your people know it, and it learns it from them.' },
-    right: 'your people know it from many cases, and nobody can say the rule.',
+    right: 'your people know it from many cases, and nobody can put the rule into words.',
     wrong: 'there are few examples, or your people don’t agree.',
     needs: 'papers of the past, and what your people made of them.', change: 'it is trained again, with new examples.',
   },
@@ -42,7 +42,7 @@ const ways: { name: string; no?: Partial<Record<Job, string>>; yes?: Partial<Rec
     yes: { orders: 'It reads, looks up, fills in, and asks you.' },
     right: 'the job is several steps in several programs.',
     wrong: 'a mistake can’t be taken back, and nobody would see it.',
-    needs: 'a way into your programs, with few rights, and a person it may ask.', change: 'you change what it may do.',
+    needs: 'a way into your programs, with limited rights, and a person it may ask.', change: 'you change what it may do.',
   },
 ];
 ---
