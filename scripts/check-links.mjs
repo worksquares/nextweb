@@ -14,7 +14,9 @@ import { readMap } from './stand-in.mjs';
 const DIST = process.argv[2] ?? fileURLToPath(new URL('../dist', import.meta.url)), SITE = 'https://digisquares.com';
 const walk = (dir) => readdirSync(dir).flatMap((name) => { const path = join(dir, name); return statSync(path).isDirectory() ? walk(path) : [path]; });
 const decode = (text) => text.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'");
-const files = walk(DIST), pages = new Map(), wrong = [], outside = new Map(), old = new Set(readMap().map((r) => r.from.toLowerCase()));
+// The proof files of the search engines are not pages. The legal texts stand word for word as they were agreed, with their links.
+const PROOF = /^(google[0-9a-f]+|BingSiteAuth)\./, AGREED = /^\/legal\//;
+const files = walk(DIST).filter((f) => !PROOF.test(relative(DIST, f))), pages = new Map(), wrong = [], outside = new Map(), old = new Set(readMap().map((r) => r.from.toLowerCase()));
 for (const file of files.filter((f) => f.endsWith('.html'))) {
   const at = '/' + relative(DIST, file).replaceAll('\\', '/').replace(/(^|\/)index\.html$/, '$1');
   const html = readFileSync(file, 'utf8');
@@ -27,8 +29,9 @@ function follow(from, target) {
   asked++;
   if (/^(mailto|tel|data):/.test(target)) return;
   const url = new URL(target, SITE + from);
-  if (url.origin !== SITE) { if (url.protocol !== 'https:') wrong.push(`${from}: ${target} is not https`); outside.set(url.href, [...(outside.get(url.href) ?? []), from]); return; }
+  if (url.origin !== SITE) { if (url.protocol !== 'https:' && !AGREED.test(from)) wrong.push(`${from}: ${target} is not https`); outside.set(url.href, [...(outside.get(url.href) ?? []), from]); return; }
   if (url.pathname === '/api/contact') return;
+  if (!isThere(url.pathname) && AGREED.test(from) && old.has(url.pathname.replace(/(.)\/$/, '$1').toLowerCase())) return;
   if (!isThere(url.pathname)) return wrong.push(`${from}: ${target} leads nowhere${old.has(url.pathname.replace(/(.)\/$/, '$1').toLowerCase()) ? ' but through the list of old addresses' : ''}`);
   if (url.hash.length > 1 && !url.hash.includes('=') && !pages.get(url.pathname)?.ids.has(decodeURIComponent(url.hash.slice(1)))) wrong.push(`${from}: there is no ${url.hash} on ${url.pathname}`);
 }
