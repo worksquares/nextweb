@@ -1,0 +1,34 @@
+---
+/** How an agent gets into the systems a company has, and what is to be prepared for it. */
+const ways = [
+  { to: 'Email', way: 'A mailbox of its own, or one of yours that you forward to it.', you: 'A mailbox, and a list of what may go there.' },
+  { to: 'Spreadsheets', way: 'One folder that it may read, and one that it may write into.', you: 'The two folders. Tidy column names help.' },
+  { to: 'Accounts', way: 'A user of its own with few rights, an interface, or a file that your program reads in.', you: 'A user who may enter, but not pay.' },
+  { to: 'Orders and stock', way: 'An interface if there is one; otherwise an export, as often as the job needs it.', you: 'Somebody who knows the program and can answer our questions.' },
+  { to: 'Documents', way: 'A folder with manuals, price lists and drawings, as they are.', you: 'The newest version of each, and the old ones marked as old.' },
+  { to: 'Phone', way: 'A number that it answers, or calls that you put through to it.', you: 'The number, and who takes over when somebody wants a person.' },
+];
+---
+<table>
+  <thead><tr><th scope="col">Where it works</th><th scope="col">How it gets in</th><th scope="col">What you prepare</th></tr></thead>
+  <tbody>{ways.map((w) => <tr><th scope="row">{w.to}</th><td data-is="How it gets in">{w.way}</td><td data-is="What you prepare">{w.you}</td></tr>)}</tbody>
+</table>
+
+<style>
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 1.125rem 2rem 1.125rem 0; border-top: 1px solid var(--line); text-align: start; vertical-align: baseline; font-weight: 400; }
+  tr > :last-child { padding-inline-end: 0; }
+  thead th { padding-block: 0 .75rem; border-top: 0; color: var(--ink-3); }
+  tbody th { width: 21%; font-size: clamp(1.1875rem, 1.6vw, 1.375rem); font-weight: 500; line-height: 1.3; letter-spacing: -.018em; }
+  tbody td { width: 40%; color: var(--ink-2); }
+  tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
+  @media (max-width: 47.99rem) {
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    table, tbody, tr, tbody th, tbody td { display: block; width: auto; }
+    tr { padding-block: 1.125rem; border-top: 1px solid var(--line); }
+    tr:last-child { border-bottom: 1px solid var(--line); }
+    th, td, tbody tr:last-child > * { padding: 0; border: 0; }
+    td { margin-top: .625rem; }
+    td::before { content: attr(data-is); display: block; color: var(--ink-3); }
+  }
+</style>

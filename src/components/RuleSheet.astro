@@ -1,0 +1,54 @@
+---
+/** What an agent may do, as the visitor sets it: for each step alone, only with a yes, or never; the sentence beside it says what that means on a working day. */
+const ways = ['Alone', 'With my yes', 'Never'];
+const signs = ['', 'you', 'no'];
+const rules = [
+  { id: 'enter', step: 'Enter an invoice that agrees with its order', at: 0, means: ['It enters them as they come in. You find each one in the record.', 'It prepares them, and you press one button for each.', 'It checks them, and leaves the entering to you.'] },
+  { id: 'reply', step: 'Answer a customer’s question', at: 1, means: ['It answers at once, if it has found a source. If not, it asks you.', 'The reply lies ready with its sources. You read it and send it.', 'It finds the pages in the manual for you, and writes nothing.'] },
+  { id: 'discount', step: 'Give a discount', at: 1, means: ['Up to the limit you set. Above it, it asks.', 'It proposes what the customer had the last time. You decide.', 'It quotes the list price, always.'] },
+  { id: 'account', step: 'Enter a new bank account', at: 2, means: ['', '', 'This one is not for you to change: no agent of ours does it, because this is how money is stolen.'] },
+];
+---
+<form class="win sheet">
+  <div class="bar"><strong>What this agent may do</strong><span>Set it as you would. You can change it later, at any time.</span></div>
+  <ul>
+    {rules.map((r) => (
+      <li>
+        {ways.map((w, i) => (r.means[i] ? <input type="radio" name={`may-${r.id}`} id={`may-${r.id}-${i}`} checked={i === r.at} aria-label={`${r.step}: ${w}`} /> : <i hidden></i>))}
+        <p class="step">{r.step}</p>
+        <p class="set">{ways.map((w, i) => (r.means[i] ? <label for={`may-${r.id}-${i}`}><i class:list={['sq', signs[i]]}></i>{w}</label> : <span class="shut"><i class:list={['sq', signs[i]]}></i>{w}</span>))}</p>
+        <div class="means">{r.means.map((m) => <p>{m}</p>)}</div>
+      </li>
+    ))}
+  </ul>
+</form>
+
+<style>
+  .sheet { overflow: hidden; box-shadow: var(--shadow-page); }
+  .bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1.5rem; padding: 1.25rem 1.75rem; border-bottom: 1px solid var(--line-2); color: var(--ink-3); }
+  .bar strong { color: var(--ink); font-size: 1.125rem; letter-spacing: -.012em; }
+  li { position: relative; display: grid; grid-template-columns: minmax(0, 17fr) auto minmax(0, 22fr); gap: .5rem 2rem; align-items: center; padding: 1rem 1.75rem; border-top: 1px solid var(--line-2); }
+  li:first-child { border-top: 0; }
+  input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .step { font-size: 1.0625rem; font-weight: 600; line-height: 1.35; }
+  .set { display: flex; padding: .1875rem; background: var(--mist); border-radius: 6px; }
+  .set > * { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.625rem; padding-inline: .875rem; border-radius: var(--r); color: var(--ink-3); white-space: nowrap; }
+  label { cursor: pointer; }
+  label:hover { color: var(--ink); }
+  .shut { opacity: .45; }
+  .set .sq { opacity: .4; }
+  .means { display: grid; color: var(--ink-2); line-height: 1.45; }
+  .means p { grid-area: 1 / 1; align-self: center; visibility: hidden; opacity: 0; }
+  li > :nth-child(1):checked ~ .means p:nth-child(1), li > :nth-child(2):checked ~ .means p:nth-child(2), li > :nth-child(3):checked ~ .means p:nth-child(3) { visibility: visible; opacity: 1; }
+  li > :nth-child(1):checked ~ .set > :nth-child(1), li > :nth-child(2):checked ~ .set > :nth-child(2), li > :nth-child(3):checked ~ .set > :nth-child(3) { background: #fff; box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(3 22 28 / .08); color: var(--ink); font-weight: 500; }
+  li > :nth-child(1):checked ~ .set > :nth-child(1) .sq, li > :nth-child(2):checked ~ .set > :nth-child(2) .sq, li > :nth-child(3):checked ~ .set > :nth-child(3) .sq { opacity: 1; }
+  li > :nth-child(1):focus-visible ~ .set > :nth-child(1), li > :nth-child(2):focus-visible ~ .set > :nth-child(2), li > :nth-child(3):focus-visible ~ .set > :nth-child(3) { outline: 2px solid var(--ink); outline-offset: 1px; }
+  @media (prefers-reduced-motion: no-preference) { .means p { transition: opacity .2s ease-out; } }
+  @media (max-width: 74.99rem) { li { grid-template-columns: minmax(0, 1fr) auto; } .means { grid-column: 1 / -1; } }
+  @media (max-width: 47.99rem) {
+    .sheet { margin-inline: calc(-1 * var(--gutter) + .5rem); }
+    .bar, li { padding-inline: 1rem; }
+    li { grid-template-columns: minmax(0, 1fr); padding-block: 1.125rem; }
+    .set > * { flex: 1 1 auto; justify-content: center; gap: .375rem; padding-inline: .375rem; }
+  }
+</style>

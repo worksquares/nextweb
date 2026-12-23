@@ -1,0 +1,76 @@
+---
+/**
+ * A reply to a customer in which every sentence shows where it comes from. The sentences are radio buttons: choose one, and
+ * its source opens below. The last one is what the agent could not find out by itself.
+ */
+const parts = [
+  { id: 'when', says: 'Your pump 2214 was delivered in March 2018.', from: 'Delivery note 4471', text: '“Pump 2214, 1 piece, 12 March 2018, to the maintenance desk.”' },
+  { id: 'why', says: 'Pumps of that year have an older shaft seal, and it wears when the water is hot.', from: 'Manual 2214, page 31', text: '“Until 2019: seal S-2. Not for water above 70 °C for longer than one hour.”' },
+  { id: 'what', says: 'The newer seal S-4 fits without any change to the pump.', from: 'Service note 12', text: '“S-4 replaces S-2 in all pumps of the types 2210 to 2218. No other part is needed.”' },
+  { id: 'price', says: 'It costs ₹ 1,240, and we have it here.', from: 'Price list of 1 December, and the stock', text: '“S-4: 1,240.” In stock this morning: 14 pieces.' },
+  { id: 'open', says: 'Shall we send it to the address in Erode?', from: 'Not found', text: 'There are two addresses for this customer. The agent does not guess: it asks.', you: true },
+];
+const ends = [
+  { id: 'erode', label: 'Send it, to Erode', then: 'Sent at 08:55 with your name under it. The seal leaves tomorrow, and both emails are filed with the customer.' },
+  { id: 'plant', label: 'To the other address', then: 'Sent at 08:55. The agent notes: seals for this customer go to the other address.' },
+  { id: 'self', label: 'I answer myself', then: 'Nothing is sent. The draft stays in the file, with its four sources beside it.' },
+];
+const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll(' °', '\u00a0°');
+---
+<form class="win reply">
+  {parts.map((p, i) => <input type="radio" name="sentence" id={`says-${p.id}`} checked={i === 1} aria-label={nb(p.says)} />)}
+  {ends.map((e) => <input type="radio" name="end" id={`end-${e.id}`} aria-label={e.label} />)}
+  <div class="letter from">
+    <p class="head"><b>The question</b> 08:52, by email</p>
+    <p>Our pump 2214 loses pressure after about an hour. We have changed the oil, and it is still the same. What can we do?</p>
+    <p>Meena, maintenance</p>
+  </div>
+  <div class="letter to">
+    <p class="head"><b>The reply, ready at 08:53</b> <span class="you wait"><i class="sq"></i>Waits for you</span><span class="done"><i class="sq"></i>Done</span></p>
+    <p>Thank you for writing.</p>
+    <p class="says">{parts.map((p) => <><label for={`says-${p.id}`} class:list={[p.you && 'you']}>{nb(p.says)}</label>{' '}</>)}</p>
+    <div class="source">
+      {parts.map((p) => <p class:list={[p.you && 'you']}><i class:list={['sq', p.you && 'you']}></i><span><b>{p.from}.</b> {nb(p.text)}</span></p>)}
+    </div>
+    <p class="answers">{ends.map((e) => <label class="press" for={`end-${e.id}`}>{e.label}</label>)}</p>
+    <div class="then" aria-live="polite">{ends.map((e) => <p><i class="sq"></i><span>{e.then}</span></p>)}</div>
+  </div>
+</form>
+
+<style>
+  .reply { position: relative; display: grid; grid-template-columns: minmax(0, 20fr) minmax(0, 40fr); overflow: hidden; }
+  .reply > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .letter { padding: 1.5rem 1.75rem 1.75rem; font-size: 1.0625rem; line-height: 1.5; }
+  .from { background: var(--mist); border-inline-end: 1px solid var(--line-2); }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; margin-bottom: 1.25rem; color: var(--ink-3); font-size: 1rem; }
+  .head b { color: var(--ink); }
+  .head .you { display: inline-flex; align-items: center; gap: .5rem; font-weight: 500; }
+  .from p + p { margin-top: 1rem; }
+  .from .head + p { margin-top: 0; }
+  .says { margin-top: .875rem; font-size: 1.1875rem; line-height: 1.75; }
+  .says label { padding: .1875rem .125rem; border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; box-shadow: 0 1px 0 var(--line); cursor: pointer; transition: background-color .18s ease-out, box-shadow .18s ease-out; }
+  .says label:hover { box-shadow: 0 1px 0 var(--ink); }
+  .says label.you { color: var(--copper); }
+  .source { display: grid; margin-top: 1.25rem; }
+  .source > p { grid-area: 1 / 1; display: grid; grid-template-columns: .75rem minmax(0, 1fr); gap: .875rem; align-items: baseline; padding: 1rem; background: var(--mist); border-radius: 4px; color: var(--ink-2); visibility: hidden; opacity: 0; }
+  .source > p.you { background: var(--glow); }
+  .source b { color: var(--ink); }
+  .reply > input:nth-of-type(1):checked ~ .to .source > :nth-child(1), .reply > input:nth-of-type(2):checked ~ .to .source > :nth-child(2), .reply > input:nth-of-type(3):checked ~ .to .source > :nth-child(3), .reply > input:nth-of-type(4):checked ~ .to .source > :nth-child(4), .reply > input:nth-of-type(5):checked ~ .to .source > :nth-child(5) { visibility: visible; opacity: 1; }
+  .reply > input:nth-of-type(1):checked ~ .to .says label:nth-of-type(1), .reply > input:nth-of-type(2):checked ~ .to .says label:nth-of-type(2), .reply > input:nth-of-type(3):checked ~ .to .says label:nth-of-type(3), .reply > input:nth-of-type(4):checked ~ .to .says label:nth-of-type(4) { background: rgb(10 58 69 / .09); box-shadow: 0 2px 0 var(--petrol); }
+  .reply > input:nth-of-type(5):checked ~ .to .says label:nth-of-type(5) { background: var(--glow); box-shadow: 0 2px 0 var(--copper); }
+  .reply > input:nth-of-type(1):focus-visible ~ .to .says label:nth-of-type(1), .reply > input:nth-of-type(2):focus-visible ~ .to .says label:nth-of-type(2), .reply > input:nth-of-type(3):focus-visible ~ .to .says label:nth-of-type(3), .reply > input:nth-of-type(4):focus-visible ~ .to .says label:nth-of-type(4), .reply > input:nth-of-type(5):focus-visible ~ .to .says label:nth-of-type(5) { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .press { min-height: 2.75rem !important; cursor: pointer; transition: box-shadow .18s ease-out; }
+  .press:first-child { background: #fff !important; color: var(--ink) !important; box-shadow: inset 0 0 0 1px rgb(10 20 24 / .22) !important; }
+  .press:hover { box-shadow: inset 0 0 0 1px var(--ink) !important; }
+  .then { display: grid; }
+  .then p { grid-area: 1 / 1; display: grid; grid-template-columns: .75rem minmax(0, 1fr); gap: .875rem; align-items: baseline; padding-top: 1rem; visibility: hidden; opacity: 0; }
+  .done { display: none; align-items: center; gap: .5rem; color: var(--petrol); font-weight: 500; }
+  #end-erode:checked ~ .to .then p:nth-child(1), #end-plant:checked ~ .to .then p:nth-child(2), #end-self:checked ~ .to .then p:nth-child(3) { visibility: visible; opacity: 1; }
+  #end-erode:checked ~ .to .press:nth-child(1), #end-plant:checked ~ .to .press:nth-child(2), #end-self:checked ~ .to .press:nth-child(3) { background: var(--ink) !important; color: #fff !important; box-shadow: none !important; }
+  #end-erode:focus-visible ~ .to .press:nth-child(1), #end-plant:focus-visible ~ .to .press:nth-child(2), #end-self:focus-visible ~ .to .press:nth-child(3) { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .reply > input[name='end']:checked ~ .to .wait { display: none; }
+  .reply > input[name='end']:checked ~ .to .done { display: inline-flex; }
+  @media (prefers-reduced-motion: no-preference) { .source > p { transition: opacity .25s ease-out; } }
+  @media (max-width: 61.99rem) { .reply { grid-template-columns: minmax(0, 1fr); } .from { border-inline-end: 0; border-bottom: 1px solid var(--line-2); } }
+  @media (max-width: 47.99rem) { .reply { margin-inline: calc(-1 * var(--gutter) + .5rem); } .letter { padding: 1.125rem 1rem 1.25rem; } .says { font-size: 1.125rem; } }
+</style>

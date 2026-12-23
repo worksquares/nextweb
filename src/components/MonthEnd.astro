@@ -1,0 +1,79 @@
+---
+/**
+ * The month's end: 418 payments, 412 agree, six are open, each with the agent's best guess. The visitor accepts them one by
+ * one; the browser counts what is left (a CSS counter), and when nothing is left the month can be closed.
+ */
+const open = [
+  { id: 'part', when: '3 Nov', what: '₹ 45,000 received', guess: 'Half of invoice 5088, which is ₹ 90,000. The other half is still open.', act: 'Book as a part payment' },
+  { id: 'digits', when: '9 Nov', what: '₹ 7,350 paid', guess: 'The ledger says ₹ 7,530. Two digits have changed places.', act: 'Correct the ledger' },
+  { id: 'charges', when: '14 Nov', what: '₹ 354 taken by the bank', guess: 'Bank charges: ₹ 300 and 18 % tax. They are not in the ledger yet.', act: 'Enter the charges' },
+  { id: 'twice', when: '18 Nov', what: '₹ 11,800 paid twice', guess: 'Same supplier, same invoice, one day apart. The second one was too much.', act: 'Ask for it back' },
+  { id: 'cheque', when: '26 Nov', what: '₹ 2,36,000 in the ledger only', guess: 'A cheque that nobody has cashed yet. It will come in December.', act: 'Leave it open, with a note' },
+  { id: 'rate', when: '27 Nov', what: '$ 1,200 received', guess: 'Booked at ₹ 84.10, the bank paid ₹ 83.90 for a dollar: a difference of ₹ 240.', act: 'Book the difference' },
+];
+const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll('$ ', '$\u00a0').replaceAll(' %', '\u00a0%');
+---
+<form class="win month">
+  <div class="bar">
+    <strong>November, bank and ledger</strong>
+    <span class="agree"><i class="sq"></i>412 of 418 payments agree</span>
+  </div>
+  <ul>
+    {open.map((o) => (
+      <li>
+        <input type="checkbox" id={`open-${o.id}`} />
+        <time>{o.when}</time>
+        <p class="what">{nb(o.what)}</p>
+        <p class="guess">{nb(o.guess)}</p>
+        <label for={`open-${o.id}`}><span class="todo">{o.act}</span><span class="did"><i class="sq"></i>Done</span></label>
+      </li>
+    ))}
+  </ul>
+  <p class="left" aria-live="polite"><span class="some"><i class="sq you"></i><b class="count"></b> open. You decide on each of them.</span><span class="none"><i class="sq"></i><b>Everything agrees.</b> The month can be closed, and the note for the file is written: what was open, what was decided, and by whom.</span></p>
+  <p class="again"><button class="go" type="reset">Open them again</button></p>
+</form>
+
+<style>
+  .month { overflow: hidden; counter-reset: open; }
+  .bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1.5rem; padding: 1.25rem 1.75rem; border-bottom: 1px solid var(--line-2); }
+  .bar strong { font-size: 1.125rem; letter-spacing: -.012em; }
+  .agree { display: inline-flex; align-items: center; gap: .5rem; color: var(--petrol); }
+  li { position: relative; display: grid; grid-template-columns: 4.5rem minmax(0, 15fr) minmax(0, 27fr) 14.5rem; gap: 0 1.25rem; align-items: center; min-height: 4.25rem; padding: .625rem 1.75rem; border-top: 1px solid var(--line-2); transition: background-color .25s ease-out; }
+  li:first-child { border-top: 0; }
+  input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  input:not(:checked) { counter-increment: open; }
+  time { color: var(--ink-3); font-feature-settings: 'tnum'; }
+  .what { font-size: 1.0625rem; font-weight: 600; }
+  .guess { color: var(--ink-2); line-height: 1.45; }
+  label { display: grid; justify-self: end; cursor: pointer; }
+  label > span { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding-inline: 1rem; border-radius: var(--r); font-weight: 500; white-space: nowrap; }
+  .todo { background: #fff; box-shadow: inset 0 0 0 1px rgb(10 20 24 / .22); transition: box-shadow .18s ease-out; }
+  .todo:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+  .did { justify-content: flex-end; padding-inline: 0; color: var(--petrol); visibility: hidden; }
+  input:checked ~ label .todo { visibility: hidden; }
+  input:checked ~ label .did { visibility: visible; }
+  input:checked ~ .guess, input:checked ~ .what { color: var(--ink-3); }
+  input:focus-visible ~ label .todo, input:focus-visible ~ label .did { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .left { display: grid; padding: 1.125rem 1.75rem; background: var(--glow); font-size: 1.0625rem; transition: background-color .25s ease-out; }
+  .left > span { grid-area: 1 / 1; display: grid; grid-template-columns: .75rem minmax(0, 1fr); column-gap: .75rem; align-items: baseline; }
+  .some { display: flex !important; gap: .4rem; color: var(--copper); }
+  .some .sq { margin-inline-end: .35rem; }
+  .count::before { content: counter(open); }
+  .none { display: none !important; }
+  .again { display: none; padding: 0 1.75rem 1.25rem; background: var(--mist); }
+  .month:not(:has(input:not(:checked))) .left { background: var(--mist); }
+  .month:not(:has(input:not(:checked))) .some { display: none !important; }
+  .month:not(:has(input:not(:checked))) .none { display: block !important; }
+  .none .sq { margin-inline-end: .75rem; }
+  .month:has(input:checked) .again { display: block; }
+  .month:has(input:checked):has(input:not(:checked)) .again { background: var(--glow); }
+  @media (max-width: 74.99rem) { li { grid-template-columns: 4rem minmax(0, 1fr) auto; padding-block: 1rem; } .guess { grid-column: 2; } label { grid-column: 3; grid-row: 1 / span 2; } }
+  @media (max-width: 47.99rem) {
+    .month { margin-inline: calc(-1 * var(--gutter) + .5rem); }
+    .bar, li, .left { padding-inline: 1rem; }
+    li { grid-template-columns: 3.5rem minmax(0, 1fr); gap: .25rem .75rem; }
+    label { grid-column: 2; grid-row: auto; justify-self: start; margin-top: .5rem; }
+    .did { justify-content: flex-start; }
+    .again { padding-inline: 1rem; }
+  }
+</style>

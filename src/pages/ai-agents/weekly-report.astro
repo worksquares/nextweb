@@ -1,0 +1,30 @@
+---
+import JobPage from '../../components/JobPage.astro';
+import WeekReport from '../../components/WeekReport.astro';
+---
+<JobPage
+  title="An agent for the weekly report | Digisquares"
+  description="It collects the figures of the week, writes what changed and why, and names the source of each one. What it can’t explain, it says."
+  h1="A report that says what it doesn’t know"
+  lead="Every week somebody collects the same figures and writes the same sentences. The agent does it, for each reader in the right words. And where it finds no reason, it does not make one up."
+  piece="report" alt="Long golden waves, one behind the other."
+  note="A made-up week; the figures agree with each other. Choose the reader, and decide what becomes of the six pumps."
+  says={['One week, one set of figures,', 'and for each reader the page they need.']}
+  comes="The figures where they stand: orders, deliveries, stock, returns. And the notes your people write in the week."
+  alone={['Collects the figures at a fixed hour, and notes where each one comes from.', 'Compares with the week before, and with what was planned.', 'Writes the report, once for each kind of reader.', 'Says what it could not explain.']}
+  yours={['What the report says about a thing nobody can explain yet.', 'Who gets it, and when.']}
+  never={['Invent a reason.', 'Leave out a bad figure without being told to.', 'Send figures to somebody who may not see them.']}
+  needs={['Access to read the systems the figures stand in.', 'A few old reports that you liked.', 'Who reads it, and what they do with it.']}
+  wrong="Each figure has its source beside it, so a mistake is soon found: the figure is wrong, or the source is. You correct it there, and the next report is right."
+  one="report" many="Reports"
+  questions={[
+    { q: 'We have a tool for dashboards.', a: 'Keep it. A dashboard shows the figures to whoever looks. A report says what changed, to people who don’t look.' },
+    { q: 'Can it answer questions about the report?', a: 'Yes, from the same sources: “Which five deliveries were late?” It shows the notes it took the answer from.' },
+    { q: 'Isn’t this what DataSquares does?', a: 'In part. DataSquares is for a company that wants all its figures in one place. If you need one report from three systems, an agent is enough.' },
+    { q: 'What if a system does not answer on Friday?', a: 'Then the report says so, at the top, and shows what is there. It never fills the gap with last week’s figure.' },
+  ]}
+  talk="Who writes your report, and how long does it take?"
+  next={{ href: '/ai-agents/invoices/', label: 'The first job: invoices' }}
+>
+  <WeekReport />
+</JobPage>

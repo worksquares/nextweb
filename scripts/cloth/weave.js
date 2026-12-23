@@ -1,7 +1,7 @@
-// The cloth: thousands of squares of silk on a slow wave, drawn live. No library.
-// At the start the graphics card adds up, once, how this silk reflects three large soft lights, for every angle, into
-// small tables; from then on a square only looks up its light by its angle. So it has the look of a rendered picture
-// at a few milliseconds a frame. The stills and the films of the site are drawn by this same file.
+// The cloth: tens of thousands of small squares of silk on a slow swell, drawn for film. No library.
+// First the graphics card adds up, once, how this silk reflects three large soft lights, for every angle, into small tables;
+// then each square looks up its light by its angle. A picture of the film is the average of many drawings, spread over the
+// time the shutter is open and over fractions of a point: so nothing flickers and nothing jerks.
 
 const rad = (d) => d * Math.PI / 180, TAU = Math.PI * 2
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
@@ -19,10 +19,11 @@ export const SCENE = {
   // everything that moves comes back to where it was after this many seconds: the film of it has no seam, and film and live cloth show the same moment
   loop: 14,
   // the waves that travel, heavy, from the loose edge into the cloth: each runs one whole length in a loop
-  waves: [{ amp: 4, len: 7.7, dir: 24, ph: 1, turns: -1 }, { amp: 13, len: 13.5, dir: -8, ph: 0.4, turns: -1 }],
-  grid: { turn: 45, pitch: 0.31, size: 0.43, lap: [5.5, 4], jitter: 1.5, shade: 0.06, a: [-24, 24], c: [-24, 24], lining: 0.075 },
+  waves: [{ amp: 4.5, len: 8.5, dir: 52, ph: 1, turns: -1 }, { amp: 12, len: 16, dir: -8, ph: 0.4, turns: -1 }],
+  // size: how much a square is larger than its place; joint: how dark the line between two squares is
+  grid: { turn: 45, pitch: 0.125, size: 0.146, lap: [2.2, 1.6], jitter: 1, shade: 0.05, joint: 0.6, a: [-24, 24], c: [-24, 24], lining: 0.03 },
   // the wave loosens the edge a little as it passes; and one after the other small groups of squares lift, drift and find their place
-  lift: { amount: 0.2, start: 100, group: 1.1, rise: 0.15, stay: 0.24, fall: 0.5 },
+  lift: { amount: 0.16, start: 100, own: 0.42, float: 0.2, group: 0, rise: 0.15, stay: 0.24, fall: 0.5 },
   lights: [
     { az: 86, el: 21, w: 46, h: 24, color: [1, 0.61, 0.31], power: 34, soft: 0.7 },
     { az: 96, el: 52, w: 60, h: 24, color: [0.42, 1, 0.84], power: 1.5, soft: 0.8 },
@@ -37,7 +38,7 @@ export const SCENE = {
 }
 export const LOOSE = {
   scale: 14, width: 1.9, freq: 0.13, rough: 0.9, grain: 0.16, whole: 0.4, fade: 0.9, fadePow: 1.4, ease: 0.8, pow: 1.6, wind: [0.15, 0.55, -0.35], swell: 0.6, normal: 0.05,
-  spread: 0.1, axis: [0.7, 0, -0.7], open: 25, curl: 2, spin: 25, spinPow: 1.7, part: 1.45, partPow: 1.28, shrink: 0.27, lining: -0.06,
+  spread: 0.1, axis: [0.7, 0, -0.7], open: 25, curl: 2, spin: 25, spinPow: 1.7, part: 1.45, partPow: 1.28, shrink: 0.12, lining: -0.5,
 }
 const CAMERA = { pos: [0, 17, 20], look: [0, 0, 0], fov: 27, lens: 0.34, focus: [0, -1.61, -1.9], focusNormal: [-0.123, 0.992, 0.013], shift: [0, 0] }
 /** The cuts of the picture: how much of the cloth is seen (units across), where its middle lies, and where the cloth ends, in parts of the frame. */
@@ -119,10 +120,11 @@ export function net(S) {
       for (let j = 0; j < NC; j++) for (let i = 0; i < NA; i++) {
         const k = (j * NA + i) * 4, X = data[k], Y = data[k + 1]; let h = -1
         for (let q = 0; q < far.length; q++) {
-          const fi = i + ew * far[q] / da, jj = Math.round(j + ec * far[q] / dc); if (fi < 0 || fi >= NA - 1 || jj < 0 || jj >= NC) break
-          if (!there[jj * NA + (fi | 0)]) break
-          const ii = fi | 0, u = fi - ii, p = (jj * NA + ii) * 4, d = (mix(data[p], data[p + 4], u) - X) / ew
-          if (d > 0.2) { const g = (mix(data[p + 1], data[p + 5], u) - Y) / d; if (g > h) h = g }
+          const fi = i + ew * far[q] / da, fj = j + ec * far[q] / dc; if (fi < 0 || fi >= NA - 1 || fj < 0 || fj >= NC - 1) break
+          const ii = fi | 0, jj = fj | 0, u = fi - ii, v = fj - jj, p = (jj * NA + ii) * 4, o = p + NA * 4
+          if (!there[jj * NA + ii] || !there[(jj + 1) * NA + ii]) break
+          const at = (z) => mix(mix(data[p + z], data[p + 4 + z], u), mix(data[o + z], data[o + 4 + z], u), v), d = (at(0) - X) / ew
+          if (d > 0.2) { const g = (at(1) - Y) / d; if (g > h) h = g }
         }
         data[k + 3] = 1 - step3(t0, t1, h)
       }
@@ -156,7 +158,7 @@ export function squares(S, cut, cam, K) {
     const a = p * (i * cp - j * sp), c = p * (i * sp + j * cp)
     if (a < g.a[0] || a > g.a[1] || c < g.c[0] || c > g.c[1]) continue
     const [sx, sy] = project(K.point(a, c))
-    if (sx < -0.3 || sx > 1.12 || sy < -0.35 || sy > 1.2) continue
+    if (sx < -0.4 || sx > 1.4 || sy < -0.6 || sy > 1.6) continue
     const q = loose(a, c, sx, sy) + (hash2(i, j, 1) - 0.5) * l.grain
     if (q > 0) {
       if (hash2(i, j, 2) > Math.exp(-Math.pow(Math.max(0, q - l.whole) / l.fade, l.fadePow)) || q > 4) continue
@@ -247,7 +249,7 @@ function squareShaders(S, cut, cam, K) {
   const sw = S.waves[1], v0 = cam.F.map((x) => -x), h0 = norm([v0[0] + sun.d[0], v0[1] + sun.d[1], v0[2] + sun.d[2]])
   const vert = HEAD + `
 layout(location=0) in vec4 a0; layout(location=1) in vec4 a1; layout(location=2) in vec4 a2; layout(location=3) in vec4 a3; layout(location=4) in vec4 a4;
-uniform sampler2D knots; uniform float time; uniform int lining;
+uniform sampler2D knots; uniform float time; uniform vec2 nudge; uniform int lining;
 out vec2 v_uv; out vec3 v_off; flat out vec3 v_N, v_T, v_B; flat out vec4 v_own; flat out vec2 v_gone, v_edge; out float v_sun;
 const vec3 W = ${v3(K.W)}, C = ${v3(K.C)}, UP = vec3(0., 1., 0.);
 vec4 knot(vec2 ac){ vec2 p = clamp((ac - vec2(${f1(K.a0)}, ${f1(K.c0)})) / vec2(${f1(K.da)}, ${f1(K.dc)}), vec2(0.), vec2(${f1(K.NA - 1.001)}, ${f1(K.NC - 1.001)})); ivec2 i = ivec2(p); vec2 f = p - vec2(i);
@@ -265,7 +267,7 @@ void main(){
   float own = 2. * PI * (time / ${f1(S.loop)} + a4.z);
   float wave = 2. * PI * ((ac.x * ${f1(Math.cos(rad(sw.dir)))} + ac.y * ${f1(Math.sin(rad(sw.dir)))}) / ${f1(sw.len)} + ${f1(sw.turns)} * time / ${f1(S.loop)}) + ${f1(sw.ph + rad(S.lift.start))};
   float now = fract(time / ${f1(S.loop)} - a2.w), up_ = smoothstep(0., ${f1(S.lift.rise)}, now) * (1. - smoothstep(${f1(S.lift.stay)}, ${f1(S.lift.fall)}, now));
-  float rise = ${f1(S.lift.amount)} * sin(wave), fly = ${f1(S.lift.group)} * up_ * a3.w;
+  float pace = a2.z < .55 ? 1. : 2., rise = ${f1(S.lift.amount)} * sin(wave) + ${f1(S.lift.own)} * (.5 + .5 * sin(pace * 2. * PI * time / ${f1(S.loop)} + 6.2832 * a1.w)) - ${f1(S.lift.own * 0.5)}, fly = ${f1(S.lift.group)} * up_ * a3.w;
   q = max(0., a0.z + rise * near(a0.z) + fly * (free(a0.z) + a4.w));
   if (lining == 1) { P -= N0 * ${f1(g.lining)}; size = ${f1(g.pitch * 0.62)} * (1. - smoothstep(0., .12, q)); }
   else {
@@ -278,15 +280,16 @@ void main(){
     if (q > 0.) {
       float up = pow(q, ${f1(l.pow)});
       P += ${v3(l.wind)} * up * (1. + a2.x * ${f1(l.swell)}) + N0 * ${f1(l.normal)} * pow(q, 1.25) * (1. + a2.y * ${f1(l.swell)}) - W * ${f1(l.part)} * pow(q, ${f1(l.partPow)}) * (1. + a2.y * .25);
-      P += (a1.xyz - .5) * vec3(2., 1.6, 2.) * ${f1(l.spread)} * pow(q, 1.3) + vec3(sin(own), sin(own + 1.), cos(own)) * .11 * min(q, 1.3);
+      P += (a1.xyz - .5) * vec3(2., 1.6, 2.) * ${f1(l.spread)} * pow(q, 1.3) + vec3(sin(own), sin(own * 2. + 1.), cos(own + a1.y * 6.)) * ${f1(S.lift.float)} * min(q, 1.6);
       t = ${f1(rad(l.open))} * q / (q + ${f1(l.ease)}) * (1. + a2.y * .4) + ${f1(rad(l.curl))} * up * (1. + a2.x * .5); const vec3 X = ${v3(norm(l.axis))}; tv = turn(tv, X, t); bv = turn(bv, X, t);
-      t = ${f1(rad(l.spin))} * pow(q, ${f1(l.spinPow)}) * (.4 + a2.z) * (1. + .22 * sin(own + 2.)); tv = turn(tv, a3.xyz, t); bv = turn(bv, a3.xyz, t); N = normalize(cross(tv, bv));
-      size *= 1. - ${f1(l.shrink)} * smoothstep(0., .4, q);
+      t = ${f1(rad(l.spin))} * pow(q, ${f1(l.spinPow)}) * (.4 + a2.z) * (1. + .22 * sin(own + 2.)); t += a0.z > 1.05 ? (a2.w < .5 ? own : -own) : 0.; tv = turn(tv, a3.xyz, t); bv = turn(bv, a3.xyz, t); N = normalize(cross(tv, bv)); // those far out turn round slowly, once in a loop
+      size *= (1. - ${f1(l.shrink)} * smoothstep(0., .4, q)) * (1. + 1.1 * smoothstep(.7, 2., q) * a1.x * a1.x);
     }
   }
   P += (tv * corner.x + bv * corner.y) * size + (lining == 1 ? vec3(0.) : N * .01);
   vec3 d = P - ${v3(cam.pos)}; float z = dot(d, ${v3(cam.F)});
   gl_Position = vec4(dot(d, ${v3(cam.R)}) / ${f1(cam.tan * cam.aspect)} - ${f1(cam.shift[0])} * z, dot(d, ${v3(cam.U)}) / ${f1(cam.tan)} - ${f1(cam.shift[1])} * z, z * ${f1((60 + 8) / (60 - 8))} - ${f1(2 * 60 * 8 / (60 - 8))}, z);
+  gl_Position.xy += nudge * gl_Position.w;
   // the rest is the same for the whole square: its axes as the eye sees them, the turn of its thread, its two joints
   vec3 l = vec3(dot(tv, ${v3(sun.d)}), dot(bv, ${v3(sun.d)}), max(dot(N, ${v3(sun.d)}), .12));
   v_edge = vec2(${f1(1 - 2 * g.pitch / g.size)}) + vec2(${f1(Math.sin(rad(g.lap[0])) * g.pitch / (g.size / 2))}, ${f1(Math.sin(rad(g.lap[1])) * g.pitch / (g.size / 2))}) * clamp(-l.xy / l.z, 0., 4.);
@@ -315,8 +318,8 @@ void main(){
     float y = across * ${f1(m.threads * Math.PI)} + wob * ${f1(m.wobble)}, s = sin(y);
     key += textureLod(K, look(normalize(n + (v_own.x > .5 ? v_T : v_B) * (s * ${f1(m.ridge)} + slub * ${f1(m.slub)}))), 0.).rgb * (1. - ${f1(m.groove)} * (1. - s * s)) * see; }
   // two neighbours lie over this square, on the side of the sun: what they cover is dark, their edges throw a short shade
-  vec2 open = smoothstep(vec2(-.47), vec2(-.42), uv), lit = mix(smoothstep(v_edge - .05, v_edge + .09, uv) * open, vec2(1.), v_gone);
-  vec2 air = mix((vec2(.42, .6) + vec2(.58, .4) * smoothstep(vec2(-.5), vec2(.08), uv)) * (.22 + .78 * open), vec2(1.), v_gone);
+  const float edge = ${f1(1 - 2 * g.pitch / g.size)}, line = ${f1(1 - g.joint)}; vec2 open = smoothstep(vec2(edge - .03), vec2(edge + .03), uv), lit = max(mix(smoothstep(v_edge - .05, v_edge + .12, uv) * open, vec2(1.), v_gone), line);
+  vec2 air = max(mix((vec2(.42, .6) + vec2(.58, .4) * smoothstep(vec2(edge - .06), vec2(edge + .5), uv)) * (.22 + .78 * open), vec2(1.), v_gone), line);
   o = vec4((key * (lit.x * lit.y * mix(v_sun, 1., .7 * min(v_gone.x, v_gone.y))) + rest * (air.x * air.y * 1.18)) * v_own.y, 1.);
 }`
   return [vert, frag]
@@ -324,23 +327,27 @@ void main(){
 
 function eyeShader(S, cam, K) { // the lens and the film: soft where the cloth leaves the plane of sharpness, then exposure, curve, colour, grain, paper
   const g = S.grade
-  return HEAD + `in vec2 uv; out vec4 o; uniform sampler2D scene, blur; uniform vec2 px; uniform float ss, unit, grain;
+  return HEAD + `in vec2 uv; out vec4 o; uniform sampler2D scene, blur; uniform vec2 px; uniform float ss, unit, grain; uniform vec4 hide;
 float hable(float v){ return (v * (.22 * v + .03) + .002) / (v * (.22 * v + .3) + .06) - .01 / .3; }
 vec3 film(vec3 x){ float y0 = dot(x, vec3(.2126, .7152, .0722)), t = y0 / (y0 + .25); x *= mix(${v3(g.low)}, ${v3(g.high)}, t); x = .18 * pow(max(x, 0.) / .18, vec3(${f1(g.contrast)}));
   x = vec3(hable(x.r), hable(x.g), hable(x.b)) / hable(${f1(g.white)}); float y = dot(x, vec3(.2126, .7152, .0722)); return mix(vec3(y), x, ${f1(g.saturation)}); }
 float h1(vec2 p){ p = fract(p * vec2(.1031, .1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 void main(){
   if (textureLod(scene, uv, 4.).a < .001) { o = vec4(1.); return; }
-  float r = texture(blur, uv).r * unit; vec4 c;                       // the radius in points of the drawn scene
+  float r = texture(blur, uv).r * unit; if (hide.z > 0.) { vec2 h = smoothstep(vec2(0.), vec2(.045), min(uv - hide.xy, hide.zw - uv)); r = max(r, h.x * h.y * unit * .02); } vec4 c;                       // the radius in points of the drawn scene
   if (r < .55 * ss) { vec2 d = px * .25 * ss; c = (textureLod(scene, uv + d, 0.) + textureLod(scene, uv - d, 0.) + textureLod(scene, uv + vec2(d.x, -d.y), 0.) + textureLod(scene, uv + vec2(-d.x, d.y), 0.)) * .25; }
-  else { c = vec4(0.); float lod = max(0., log2(r * .66)), a = h1(gl_FragCoord.xy) * .6; for (int i = 0; i < 8; i++) { float f = (float(i) + .5) / 8., q = float(i) * 2.399963 + a; c += textureLod(scene, uv + px * r * sqrt(f) * vec2(cos(q), sin(q)), lod); } c *= .125; }
+  else { c = vec4(0.); float lod = max(0., log2(r * .66)), a = grain * 6.2832; for (int i = 0; i < 8; i++) { float f = (float(i) + .5) / 8., q = float(i) * 2.399963 + a; c += textureLod(scene, uv + px * r * sqrt(f) * vec2(cos(q), sin(q)), lod); } c *= .125; }
   vec3 x = c.a > .002 ? clamp(film(c.rgb / c.a * ${f1(g.exposure)}), 0., 1.) : vec3(0.);
-  float y = dot(x, vec3(.2126, .7152, .0722)), n = h1(gl_FragCoord.xy + grain * 61.7) + h1(gl_FragCoord.yx + grain * 17.3 + 9.) - 1.;
+  float y = dot(x, vec3(.2126, .7152, .0722)), n = 0.;
   x = clamp(x + n * ${f1(g.grain * 1.1)} * (.35 + 1.3 * sqrt(y) * (1. - .6 * y)), 0., 1.);
   x = mix(vec3(1.), x, min(c.a, 1.));
   o = vec4(mix(x * 12.92, 1.055 * pow(x, vec3(1. / 2.4)) - .055, step(.0031308, x)), 1.);
 }`
 }
+// the average, onto eight bits: between two steps the points take turns, so that a soft shade shows no bands
+const PAPER = HEAD + `out vec4 o; uniform sampler2D sum; uniform int down;
+void main(){ ivec2 p = ivec2(gl_FragCoord.xy); if (down > 0) p.y = down - 1 - p.y; vec3 x = texelFetch(sum, p, 0).rgb;
+  float d = fract(52.9829189 * fract(dot(vec2(p), vec2(.06711056, .00583715)))) - .5; o = vec4(x + d / 255. * step(x, vec3(.997)), 1.); }`
 function blurShaders(S, cam, K) { // how far each part of the cloth is out of focus, drawn small from the net itself
   const w = S.cloth
   return [HEAD + `uniform sampler2D knots; uniform vec2 skip; out float v; const vec3 W = ${v3(K.W)}, C = ${v3(K.C)};
@@ -358,14 +365,14 @@ export async function weave(canvas, piece = 'wide', { S = SCENE, sharp = 1.5, sa
   if (!gl.getExtension('EXT_color_buffer_float')) return { why: 'no deep colour' }
   const info = gl.getExtension('WEBGL_debug_renderer_info'), card = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : ''
   if (/swiftshader|llvmpipe|software|basic render/i.test(card)) return { why: 'no graphics card, only the processor' }
-  gl.getExtension('OES_texture_float_linear')
+  gl.getExtension('OES_texture_float_linear'); const blend = gl.getExtension('EXT_float_blend')
   const cut = CUTS[piece] || piece, cam = cameraOf(cut.camera, cut.aspect), K = net(S)
   K.at(0)
   const Q = squares(S, cut, cam, K)
   const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s }
   const program = (v, f) => { const p = gl.createProgram(), a = make(gl.VERTEX_SHADER, v), b = make(gl.FRAGMENT_SHADER, f); gl.attachShader(p, a); gl.attachShader(p, b); gl.linkProgram(p); p.parts = [a, b]; return p }
   const together = gl.getExtension('KHR_parallel_shader_compile')
-  const list = { table: program(FULL, tableShader(S, cam)), soft: program(FULL, softShader(S, cam)), square: program(...squareShaders(S, cut, cam, K)), blur: program(...blurShaders(S, cam, K)), eye: program(FULL, eyeShader(S, cam, K)) }
+  const list = { table: program(FULL, tableShader(S, cam)), soft: program(FULL, softShader(S, cam)), square: program(...squareShaders(S, cut, cam, K)), blur: program(...blurShaders(S, cam, K)), eye: program(FULL, eyeShader(S, cam, K)), paper: program(FULL, PAPER) }
   if (together) while (!gl.isContextLost() && Object.values(list).some((p) => !gl.getProgramParameter(p, together.COMPLETION_STATUS_KHR))) await pause(20)
   for (const [n, p] of Object.entries(list)) if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return { why: `shader ${n}: ${gl.getProgramInfoLog(p)}` }
   const U = {}; for (const [n, p] of Object.entries(list)) { U[n] = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const u = gl.getActiveUniform(p, i).name; U[n][u] = gl.getUniformLocation(p, u) } }
@@ -415,35 +422,40 @@ export async function weave(canvas, piece = 'wide', { S = SCENE, sharp = 1.5, sa
   function resize(w, h) { // w x h: points of the canvas; the scene is drawn larger by `sharp`
     const sw = Math.round(w * sharp), sh = Math.round(h * sharp)
     if (size && size.w === w && size.h === h && size.sw === sw) return
-    if (size) { gl.deleteTexture(size.tex); gl.deleteRenderbuffer(size.c); gl.deleteRenderbuffer(size.d); gl.deleteFramebuffer(size.ms); gl.deleteFramebuffer(size.one) }
+    if (size) { gl.deleteTexture(size.tex); gl.deleteRenderbuffer(size.c); gl.deleteRenderbuffer(size.d); gl.deleteFramebuffer(size.ms); gl.deleteFramebuffer(size.one); gl.deleteTexture(size.sum); gl.deleteFramebuffer(size.sumT); gl.deleteTexture(size.out); gl.deleteFramebuffer(size.outT) }
     canvas.width = w; canvas.height = h
     const n = Math.min(samples, gl.getInternalformatParameter(gl.RENDERBUFFER, gl.RGBA16F, gl.SAMPLES)[0] || 0), c = gl.createRenderbuffer(), d = gl.createRenderbuffer(), ms = gl.createFramebuffer()
     gl.bindFramebuffer(gl.FRAMEBUFFER, ms); gl.bindRenderbuffer(gl.RENDERBUFFER, c); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, n, gl.RGBA16F, sw, sh); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, c)
     gl.bindRenderbuffer(gl.RENDERBUFFER, d); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, n, gl.DEPTH_COMPONENT24, sw, sh); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, d)
     const tex = half(sw, sh); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAX_LEVEL, 4)
-    size = { w, h, sw, sh, c, d, ms, tex, one: target(tex) }
+    const sum = texture(w, h, blend ? gl.RGBA32F : gl.RGBA16F, gl.RGBA, blend ? gl.FLOAT : gl.HALF_FLOAT, null, gl.NEAREST), out = texture(w, h, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, null, gl.NEAREST)
+    size = { w, h, sw, sh, c, d, ms, tex, one: target(tex), sum, sumT: target(sum), out, outT: target(out) }
   }
-  function frame(time) {
-    gl.bindTexture(gl.TEXTURE_2D, knots); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, K.NA, K.NC, gl.RGBA, gl.FLOAT, K.at(time))
+  const halton = (i, b) => { let f = 1, x = 0; while (i > 0) { f /= b; x += f * (i % b); i = Math.floor(i / b) } return x }
+  /** One picture: the average of n drawings while the shutter is open (seconds, around `time`), each a fraction of a point aside. */
+  function frame(time, n = 1, shutter = 0) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, size.sumT); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT)
+    for (let i = 0; i < n; i++) draw(time + shutter * ((i + 0.5) / n - 0.5), n === 1 ? [0, 0] : [(halton(i + 1, 2) * 2 - 1) / size.w, (halton(i + 1, 3) * 2 - 1) / size.h], i / n, 1 / n, i % 4 !== 0)
+    for (const to of [size.outT, null]) { gl.bindFramebuffer(gl.FRAMEBUFFER, to); gl.viewport(0, 0, size.w, size.h); gl.useProgram(list.paper); gl.bindVertexArray(none); bind('paper', 'sum', 0, size.sum); gl.uniform1i(U.paper.down, to ? size.h : 0); gl.drawArrays(gl.TRIANGLES, 0, 3) }
+  }
+  /** The last picture as bytes, RGBA, from the top left. */
+  function bytes(into = new Uint8Array(size.w * size.h * 4)) { gl.bindFramebuffer(gl.FRAMEBUFFER, size.outT); gl.readPixels(0, 0, size.w, size.h, gl.RGBA, gl.UNSIGNED_BYTE, into); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return into }
+  function draw(time, nudge, turned, part, still) {
+    if (!still) { gl.bindTexture(gl.TEXTURE_2D, knots); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, K.NA, K.NC, gl.RGBA, gl.FLOAT, K.at(time)) }
     // how soft, where
     gl.bindFramebuffer(gl.FRAMEBUFFER, farT); gl.viewport(0, 0, BW, BH); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(list.blur); bind('blur', 'knots', 0, knots); gl.bindVertexArray(mesh); gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0)
     // the squares, and close under them the lining
     gl.bindFramebuffer(gl.FRAMEBUFFER, size.ms); gl.viewport(0, 0, size.sw, size.sh); gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
-    // what the product window covers is not drawn: there the depth starts at the very front
-    const cover = hole && [Math.ceil(hole[0] * size.w) + 24, Math.ceil(hole[1] * size.h) + 24, Math.floor(hole[2] * size.w) - 24, Math.floor(hole[3] * size.h) - 24], k = size.sw / size.w
-    if (cover) { gl.enable(gl.SCISSOR_TEST); gl.scissor(cover[0] * k, size.sh - cover[3] * k, (cover[2] - cover[0]) * k, (cover[3] - cover[1]) * k); gl.clearDepth(0); gl.clear(gl.DEPTH_BUFFER_BIT); gl.clearDepth(1); gl.disable(gl.SCISSOR_TEST) }
     gl.useProgram(list.square); bind('square', 'knots', 0, knots); bind3('square', 'K', 1, key); bind3('square', 'KS', 3, keyS); bind3('square', 'AS', 4, restS); bind('square', 'dust', 5, dust)
-    gl.uniform1f(U.square.time, time); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buf)
+    gl.uniform1f(U.square.time, time); gl.uniform2f(U.square.nudge, ...nudge); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buf)
     gl.uniform1i(U.square.lining, 0); point(0); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, Q.count)
     gl.uniform1i(U.square.lining, 1); point(Q.count); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, Q.lining)
     gl.disable(gl.DEPTH_TEST); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, size.ms); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, size.one); gl.blitFramebuffer(0, 0, size.sw, size.sh, 0, 0, size.sw, size.sh, gl.COLOR_BUFFER_BIT, gl.NEAREST)
     gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER, [gl.COLOR_ATTACHMENT0, gl.DEPTH_ATTACHMENT])
-    // through the lens onto the paper
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, size.w, size.h); gl.useProgram(list.eye); gl.bindVertexArray(none); bind('eye', 'scene', 0, size.tex); gl.generateMipmap(gl.TEXTURE_2D); bind('eye', 'blur', 1, far)
-    gl.uniform2f(U.eye.px, 1 / size.sw, 1 / size.sh); gl.uniform1f(U.eye.ss, size.sw / size.w); gl.uniform1f(U.eye.unit, size.sh); gl.uniform1f(U.eye.grain, (drawn++ % 64) / 64)
-    if (!cover) return gl.drawArrays(gl.TRIANGLES, 0, 3)
-    const [x0, y0, x1, y1] = [cover[0] + 12, cover[1] + 12, cover[2] - 12, cover[3] - 12], { w, h } = size
-    gl.enable(gl.SCISSOR_TEST); for (const [x, y, u, v] of [[0, 0, w, y0], [0, y1, w, h], [0, y0, x0, y1], [x1, y0, w, y1]]) { gl.scissor(x, h - v, u - x, v - y); gl.drawArrays(gl.TRIANGLES, 0, 3) } gl.disable(gl.SCISSOR_TEST)
+    // through the lens onto the paper, where the drawings add up
+    gl.bindFramebuffer(gl.FRAMEBUFFER, size.sumT); gl.viewport(0, 0, size.w, size.h); gl.useProgram(list.eye); gl.bindVertexArray(none); bind('eye', 'scene', 0, size.tex); gl.generateMipmap(gl.TEXTURE_2D); bind('eye', 'blur', 1, far)
+    gl.uniform2f(U.eye.px, 1 / size.sw, 1 / size.sh); gl.uniform1f(U.eye.ss, size.sw / size.w); gl.uniform1f(U.eye.unit, size.sh); gl.uniform1f(U.eye.grain, turned); gl.uniform4f(U.eye.hide, ...(S.hide || [0, 0, 0, 0]))
+    gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, part); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.BLEND)
   }
-  return { gl, frame, resize, count: Q.count, set hole(v) { hole = v }, get sharp() { return sharp }, set sharp(v) { sharp = v; if (size) { const { w, h } = size; size.sw = -1; resize(w, h) } } }
+  return { gl, frame, resize, bytes, count: Q.count }
 }

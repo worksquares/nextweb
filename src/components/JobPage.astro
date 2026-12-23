@@ -1,0 +1,57 @@
+---
+/**
+ * One job of an agent, always told in the same order: what comes in, what the agent does alone, where the customer decides,
+ * what it never does, what we need, and what happens when it is wrong. The example of the page stands on its cloth; there
+ * the decision can be pressed.
+ */
+import Base from '../layouts/Base.astro';
+import Opening from './Opening.astro';
+import JobCost from './JobCost.astro';
+import Talk from './Talk.astro';
+interface Props {
+  title: string; description: string; h1: string; lead: string; piece: string; alt: string; note: string;
+  says: [string, string]; comes: string; alone: string[]; yours: string[]; never: string[]; needs: string[]; wrong: string;
+  one: string; many: string; questions: { q: string; a: string }[]; talk: string; next: { href: string; label: string };
+}
+const p = Astro.props;
+---
+<Base title={p.title} description={p.description}>
+  <Opening piece={p.piece} title={p.h1} alt={p.alt}>
+    <p slot="lead">{p.lead}</p>
+    <slot />
+    <p class="note">{p.note}</p>
+  </Opening>
+
+  <section class="part in" aria-labelledby="h-job">
+    <h2 id="h-job">{p.says[0]} <span>{p.says[1]}</span></h2>
+    <dl class="more rows">
+      <div><dt>What comes in</dt><dd>{p.comes}</dd></div>
+      <div><dt>What it does alone</dt><dd><ul>{p.alone.map((t) => <li><i class="sq"></i>{t}</li>)}</ul></dd></div>
+      <div><dt>Where you decide</dt><dd><ul>{p.yours.map((t) => <li><i class="sq you"></i>{t}</li>)}</ul></dd></div>
+      <div><dt>What it never does</dt><dd><ul>{p.never.map((t) => <li><i class="sq no"></i>{t}</li>)}</ul></dd></div>
+      <div><dt>What we need from you</dt><dd><ul class="plain">{p.needs.map((t) => <li>{t}</li>)}</ul></dd></div>
+      <div><dt>When it is wrong</dt><dd>{p.wrong}</dd></div>
+    </dl>
+  </section>
+
+  <section class="part mist" aria-labelledby="h-cost">
+    <div class="in">
+      <h2 id="h-cost">What does this job cost you today?</h2>
+      <div class="more"><JobCost one={p.one} many={p.many} /></div>
+    </div>
+  </section>
+
+  <section class="part in" aria-labelledby="h-ask">
+    <h2 id="h-ask">Asked before you ask</h2>
+    <dl class="more rows open">{p.questions.map(({ q, a }) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+    <p class="ways"><a class="go" href={p.next.href}>{p.next.label}</a><a class="go" href="/ai-agents/">All about our agents</a></p>
+  </section>
+
+  <Talk title={p.talk} />
+</Base>
+
+<style>
+  ul { display: grid; gap: .625rem; }
+  li { display: grid; grid-template-columns: .75rem minmax(0, 1fr); gap: .875rem; align-items: baseline; }
+  .plain li { display: block; }
+</style>

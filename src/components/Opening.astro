@@ -9,7 +9,7 @@ const { piece, alt, title } = Astro.props;
     <h1 id="title">{title}</h1>
     <div class="lead"><slot name="lead" /></div>
   </div>
-  <div class="band"><Cloth name={piece} first film alt={alt} /></div>
+  <div class="band"><Cloth name={piece} first alt={alt} /></div>
   {Astro.slots.has('default') && <div class="in shows"><slot /></div>}
 </section>
 
