@@ -1,0 +1,103 @@
+---
+/**
+ * How we work: one case in the middle, then outwards, ring by ring, as our mark is built. In every step one square is
+ * red: the customer's decision. Drawn from the ring numbers, on the same squared mat as the first screen.
+ */
+const steps = [
+  {
+    title: 'One case',
+    text: 'You name a job that costs your people too much time. Together we write down what a good result looks like, and how we will measure it.',
+    yours: 'You decide which case.',
+  },
+  {
+    title: 'Your data',
+    text: 'We look at a sample before we promise anything. Then you hear what is missing, whether training is needed at all, and what it will cost.',
+    yours: 'You decide if it is worth it.',
+  },
+  {
+    title: 'The test',
+    text: 'We build it, and we test it on cases from your own files that it has never seen. Your own people judge the answers.',
+    yours: 'You decide if it is good enough.',
+  },
+  {
+    title: 'Daily work',
+    text: 'It starts beside your people: it proposes, they approve. Prices and products change, so we keep watching, and what it gets wrong goes into the next training.',
+    yours: 'You decide how much it may do alone.',
+  },
+];
+
+/** 0 is the middle, 3 the outermost ring. */
+const ringOf = (row: number, col: number) => Math.max(row > 3 ? row - 4 : 3 - row, col > 3 ? col - 4 : 3 - col);
+const squares = (step: number) => {
+  const now: string[] = [], before: string[] = [];
+  for (let row = 0; row < 8; row++) for (let col = 0; col < 8; col++) {
+    const ring = ringOf(row, col);
+    if (ring > step || (row === 3 - step && col === 4 + step)) continue;
+    (ring === step ? now : before).push(`M${col} ${row}h1v1h-1z`);
+  }
+  return { now: now.join(''), before: before.join(''), yours: `M${4 + step} ${3 - step}h1v1h-1z` };
+};
+---
+<ol class="steps">
+  {steps.map((step, i) => {
+    const s = squares(i);
+    return (
+      <li>
+        <div class="field">
+          <svg viewBox="0 0 8 8" aria-hidden="true"><path class="before" d={s.before} /><path class="now" d={s.now} /><path class="yours" d={s.yours} /></svg>
+        </div>
+        <h3><span class="num">{i + 1}</span> {step.title}</h3>
+        <p>{step.text}</p>
+        <p class="you"><i class="sq sq-you" />{step.yours}</p>
+      </li>
+    );
+  })}
+</ol>
+
+<style>
+  .steps { --c: calc((100vw - 2 * var(--gutter)) / 35); display: grid; grid-template-columns: repeat(4, calc(8 * var(--c))); gap: 0 var(--c); }
+  li { display: grid; grid-template-rows: subgrid; grid-row: span 4; }
+
+  .field { position: relative; padding-block: var(--c); margin-bottom: 1.75rem; }
+  /* One squared mat runs behind all four, from edge to edge. */
+  li:first-child .field::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    inset-block: 0;
+    left: calc(-1 * var(--gutter));
+    width: 100vw;
+    background-color: var(--mat);
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: var(--c) var(--c);
+    background-position: left var(--gutter) top 0;
+  }
+  svg { position: relative; width: 100%; aspect-ratio: 1; }
+  .now { fill: var(--ink); }
+  .before { fill: var(--line-8); }
+  .yours { fill: var(--red); }
+
+  h3 { display: flex; gap: .625rem; font-size: 1.625rem; font-stretch: 104%; margin-bottom: .75rem; }
+  h3 .num { color: var(--ink-2); font-weight: 500; }
+  li > p { padding-inline-end: .5rem; }
+  .you { display: flex; gap: .75rem; margin-top: 1.25rem; font-weight: 700; line-height: 1.35; }
+  .you i { margin-top: .2em; }
+
+  @media (max-width: 61.99rem) {
+    .steps { --c: calc((100vw - 2 * var(--gutter) - 2.5rem) / 16); grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
+    li:nth-child(n + 3) { margin-top: 3.5rem; }
+    .field { padding: 0; }
+    li:first-child .field::before { display: none; }
+    .field::before { content: ''; position: absolute; inset: 0; background-color: var(--mat); background-image: linear-gradient(to right, var(--line) 1px, transparent 1px), linear-gradient(to bottom, var(--line) 1px, transparent 1px); background-size: 12.5% 12.5%; }
+    li:first-child .field::before { display: block; left: 0; width: 100%; background-size: 12.5% 12.5%; background-position: 0 0; }
+  }
+  @media (max-width: 47.99rem) {
+    .steps { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+    li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); grid-template-rows: auto; grid-row: auto; column-gap: 1.25rem; }
+    li:nth-child(n + 3) { margin-top: 0; }
+    .field { grid-row: 1 / span 3; margin: 0; width: 6rem; height: 6rem; }
+    li > :not(.field) { grid-column: 2; padding: 0; }
+  }
+</style>

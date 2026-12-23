@@ -1,0 +1,25 @@
+---
+/** What we promise about a customer's data, inside a wall as thick as the outer ring of our mark. */
+const promises = [
+  { say: 'It trains your model and no other.', more: 'We never mix two customers, and we never use your documents to improve something we sell to somebody else.' },
+  { say: 'It stays where you say.', more: 'In your own building, in your own cloud account, or with a provider in the country you choose. You know the place before the first file moves.' },
+  { say: 'We take only what the case needs.', more: 'Names, salaries and everything else the model can do without come out before the training begins.' },
+  { say: 'What we make from it is yours.', more: 'The trained model, the cleaned data and the test cases. You can go on without us.' },
+  { say: 'When the work ends, our copies go.', more: 'We delete them and confirm it in writing.' },
+];
+---
+<div class="wall">
+  <h2 id="promises">What we promise about your data</h2>
+  <dl>
+    {promises.map((p) => <div><dt>{p.say}</dt><dd>{p.more}</dd></div>)}
+  </dl>
+</div>
+
+<style>
+  .wall { border: clamp(.875rem, 3vw, 2.75rem) solid var(--wall); padding: clamp(1.5rem, 5vw, 5rem) clamp(1.25rem, 5vw, 5rem) clamp(1rem, 4vw, 4rem); }
+  dl { margin-top: clamp(2rem, 4vw, 3.5rem); }
+  dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem 3rem; padding-block: clamp(1.25rem, 2vw, 1.75rem); border-top: 1px solid var(--hair); }
+  dt { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+  dd { padding-top: .2em; max-width: 34em; }
+  @media (max-width: 61.99rem) { dl div { grid-template-columns: minmax(0, 1fr); } }
+</style>

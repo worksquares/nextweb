@@ -1,0 +1,6 @@
+---
+import type { Paper } from '../lib/papers';
+interface Props { paper: Paper; class?: string; style?: string }
+const { paper, class: name, style } = Astro.props;
+---
+<svg class:list={['paper', name, { dark: paper.dark }]} viewBox="0 0 60 60" style={style} aria-hidden="true" focusable="false" set:html={paper.art} />

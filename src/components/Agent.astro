@@ -1,0 +1,166 @@
+---
+/**
+ * An agent at work on an incoming invoice. It has stopped where a person decides, and the person is the visitor:
+ * three real answers, and each one goes on in its own way. Radio buttons and CSS; no script is needed.
+ * The sums: 40 × 1,980 + 80 × 245 + 1,450 = 1,00,250; tax 18 % = 18,045; together 1,18,295.
+ * At the ordered price of 1,890: 96,650; tax 17,397; together 1,14,047. The difference is 4,248 with tax, 3,600 without.
+ */
+const lines = [
+  { what: 'Pump housing 2214, cast iron', pieces: '40', price: '1,980', sum: '79,200', wrong: true },
+  { what: 'Flange, drawing\u00a09', pieces: '80', price: '245', sum: '19,600' },
+  { what: 'Transport', pieces: '1', price: '1,450', sum: '1,450' },
+];
+const log = [
+  { at: '09:14', text: 'Read the invoice that came by email: three lines, ₹ 1,18,295 in all.' },
+  { at: '09:14', text: 'Found the order it belongs to, number 5120.' },
+  { at: '09:15', text: 'Checked the goods: 40 housings and 80 flanges came in on Monday.' },
+  { at: '09:15', text: 'Compared the prices. Two lines agree with the order, one does not.' },
+];
+const answers = [
+  {
+    id: 'ordered', label: 'Pay as ordered',
+    then: ['Entered the invoice. ₹ 1,14,047 will be paid on the usual day, ₹ 4,248 is held back.', 'Wrote to the supplier and asked for a credit note of ₹ 4,248, tax included.'],
+  },
+  {
+    id: 'billed', label: 'Pay as billed',
+    then: ['Entered the invoice. ₹ 1,18,295 will be paid on the usual day.', 'Noted ₹ 1,980 as the new price, so that the next invoice is checked against it.'],
+  },
+  {
+    id: 'ask', label: 'Ask purchasing',
+    then: ['Sent the invoice, the order and the difference to the purchasing desk.', 'Until they answer, nothing is entered and nothing is paid.'],
+  },
+];
+/** The rupee sign stays with its figure. */
+const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0');
+---
+<div class="job">
+  <div class="side">
+  <figure class="invoice">
+    <figcaption>
+      <strong>Invoice 318</strong>
+      <span>From a castings supplier<br />To your company</span>
+    </figcaption>
+    <table class="num">
+      <thead>
+        <tr><th scope="col">Item</th><th scope="col">Pieces</th><th scope="col">Price</th><th scope="col">Amount</th></tr>
+      </thead>
+      <tbody>
+        {lines.map((l) => (
+          <tr>
+            <th scope="row">{l.what}</th>
+            <td>{l.pieces}</td>
+            <td>{l.wrong ? <mark>{l.price}<span class="vh"> (not the ordered price)</span></mark> : l.price}</td>
+            <td>{l.sum}</td>
+          </tr>
+        ))}
+      </tbody>
+      <tfoot>
+        <tr><th scope="row" colspan="3">Net</th><td>1,00,250</td></tr>
+        <tr><th scope="row" colspan="3">Tax, 18 %</th><td>18,045</td></tr>
+        <tr class="total"><th scope="row" colspan="3">To pay</th><td>₹&nbsp;1,18,295</td></tr>
+      </tfoot>
+    </table>
+  </figure>
+  <p class="law"><i class="sq sq-you" /><span>On this site, red marks the place where a person decides.</span></p>
+  <p class="small quiet">The invoice is made up. The sums are right.</p>
+  </div>
+
+  <div class="run">
+    <h3>What the agent has done so far</h3>
+    <ol class="log">
+      {log.map((l) => <li><time>{l.at}</time><i class="sq" /><span>{nb(l.text)}</span></li>)}
+    </ol>
+
+    <fieldset class="stop">
+      <legend class="vh">Your decision on invoice 318</legend>
+      <p class="ask">{nb('The housing was ordered at ₹ 1,890 and is billed at ₹ 1,980. That is ₹ 3,600 too much, before tax.')} <span>What should happen?</span></p>
+      <div class="answers">
+        {answers.map((a) => (
+          <>
+            <input type="radio" name="decision" id={`decide-${a.id}`} value={a.id} aria-controls="agent-goes-on" />
+            <label for={`decide-${a.id}`}>{a.label}</label>
+          </>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="after" id="agent-goes-on" aria-live="polite">
+      <p class="waiting">The agent waits. Until you decide, nothing is paid and nothing is sent.</p>
+      {answers.map((a) => (
+        <ol class={`log then-${a.id}`}>
+          <li><time>09:16</time><i class="sq sq-you" /><span><strong>You decided: {a.label.charAt(0).toLowerCase() + a.label.slice(1)}.</strong></span></li>
+          {a.then.map((text) => <li><time>09:16</time><i class="sq" /><span>{nb(text)}</span></li>)}
+          <li><time>09:16</time><i class="sq" /><span>Kept a record: what was compared, who decided, and when.</span></li>
+        </ol>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .job { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 2.5vw, 2.5rem); align-items: start; }
+
+  .law { display: flex; gap: .75rem; margin-top: 1.75rem; font-weight: 700; line-height: 1.4; }
+  .law i { margin-top: .22em; }
+  .side .small { margin-top: .375rem; padding-inline-start: 1.75rem; }
+
+  .invoice { background: var(--sheet); padding: clamp(1.25rem, 2.4vw, 2.25rem); box-shadow: 0 1px 2px rgb(0 0 0 / .14), 0 10px 30px rgb(0 0 0 / .05); }
+  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding-bottom: 1.75rem; line-height: 1.4; font-size: 1rem; }
+  figcaption strong { font-size: 1.75rem; line-height: 1.1; font-stretch: 108%; }
+  table { width: 100%; font-size: 1.0625rem; line-height: 1.35; }
+  th, td { padding: .8125rem 0 .8125rem .75rem; vertical-align: top; text-align: end; }
+  th:first-child { text-align: start; padding-inline-start: 0; }
+  td:nth-child(3), td:nth-child(4) { padding-inline-start: 1.25rem; }
+  thead th { font-size: 1rem; color: var(--ink-2); padding-block: 0 .5rem; border-bottom: 2px solid var(--ink); }
+  tbody tr { border-bottom: 1px solid var(--hair); }
+  mark { background: none; color: inherit; font-weight: 700; outline: 3px solid var(--red); outline-offset: .3em; }
+  tfoot th, tfoot td { padding-block: .625rem 0; }
+  .total th, .total td { font-weight: 700; font-size: 1.25rem; padding-top: .875rem; }
+
+  .run { background: var(--sheet); padding: clamp(1.25rem, 2.4vw, 2.25rem); box-shadow: 0 1px 2px rgb(0 0 0 / .14), 0 10px 30px rgb(0 0 0 / .05); }
+  .log { margin-top: 1.25rem; }
+  .log li { display: grid; grid-template-columns: 3rem 1rem minmax(0, 1fr); gap: 0 .875rem; padding-bottom: .875rem; line-height: 1.45; position: relative; }
+  .log time { color: var(--ink-2); font-feature-settings: 'tnum'; }
+  .log i { margin-top: .32em; }
+  .log strong { font-weight: 700; }
+  /* The thread from step to step. */
+  .log li::before { content: ''; position: absolute; left: calc(3rem + .875rem + .5rem - 1px); top: 1.5rem; bottom: -.25rem; width: 2px; background: var(--ink); }
+  .after .log li:last-child::before { display: none; }
+
+  .stop { border: .625rem solid var(--red); padding: clamp(1.25rem, 2vw, 1.75rem); margin-top: .125rem; }
+  .ask { font-size: clamp(1.25rem, 1.1rem + .5vw, 1.5rem); font-weight: 600; line-height: 1.35; text-wrap: pretty; }
+  .ask span { display: block; margin-top: .375rem; font-weight: 700; }
+  .answers { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+  input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  label { display: inline-flex; align-items: center; gap: .75rem; min-height: 3.25rem; padding: .5rem 1.125rem .5rem .875rem; border: 2px solid var(--ink); font-weight: 600; line-height: 1.2; cursor: pointer; }
+  label::before { content: ''; flex: none; width: 1.25rem; height: 1.25rem; box-shadow: inset 0 0 0 2px var(--ink); }
+  label:hover::before { background: linear-gradient(var(--red), var(--red)) center / .5rem .5rem no-repeat; }
+  input:checked + label::before { box-shadow: inset 0 0 0 .25rem var(--red); background: linear-gradient(var(--red), var(--red)) center / .5rem .5rem no-repeat, #fff; }
+  input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+  .after { margin-top: 1.25rem; }
+  .waiting { color: var(--ink-2); font-weight: 500; }
+  .after .log { display: none; margin: 0; }
+  .job:has(input:checked) .waiting { display: none; }
+  .job:has(#decide-ordered:checked) .then-ordered,
+  .job:has(#decide-billed:checked) .then-billed,
+  .job:has(#decide-ask:checked) .then-ask { display: block; }
+  /* Its next steps come one after the other. */
+  @media (prefers-reduced-motion: no-preference) {
+    .after li { animation: come .28s ease-out both; }
+    .after li:nth-child(2) { animation-delay: .25s; }
+    .after li:nth-child(3) { animation-delay: .5s; }
+    .after li:nth-child(4) { animation-delay: .75s; }
+  }
+  @keyframes come { from { opacity: 0; } }
+
+  @media (max-width: 61.99rem) {
+    .job { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 35.99rem) {
+    .invoice, .run { margin-inline: calc(-1 * var(--m)); padding-inline: var(--m); }
+    .run { order: 1; }
+    .answers { flex-direction: column; }
+    th, td { padding-inline-start: .5rem; }
+  }
+</style>

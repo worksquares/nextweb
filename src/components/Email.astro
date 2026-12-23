@@ -1,0 +1,125 @@
+---
+/**
+ * One email, read twice: by a general model, and by a model trained on this company. The reading stands under the
+ * words it belongs to, as in a line-by-line translation. Two radio buttons switch it; no script is needed.
+ */
+type State = 'done' | 'open' | 'you';
+interface Reading { state: State; words: string }
+interface Phrase { said: string; general: Reading; own: Reading; after?: string }
+
+const line: (string | Phrase)[] = [
+  'Good morning, please send ',
+  { said: '40 nos', general: { state: 'done', words: '40 pieces' }, own: { state: 'done', words: '40 pieces' } },
+  ' of ',
+  { said: '2214-B', general: { state: 'open', words: 'A part number. Of what?' }, own: { state: 'done', words: 'Pump 2214, bronze impeller' } },
+  ' with ',
+  { said: 'the old flange', general: { state: 'open', words: 'Worn out, or an earlier type?' }, own: { state: 'done', words: 'Drawing 7, made until 2019' } },
+  ' to ',
+  { said: 'the Erode store', after: ',', general: { state: 'open', words: 'A city in Tamil Nadu. Which address?' }, own: { state: 'done', words: 'Customer 1187, second address' } },
+  ' ',
+  { said: 'same price as last time', after: '.', general: { state: 'open', words: 'Which price? Which time?' }, own: { state: 'you', words: '₹ 8,450 in October, ₹ 8,900 on today’s list. A person decides.' } },
+  ' We need them ',
+  { said: 'before Pongal', after: '.', general: { state: 'done', words: 'The middle of January' }, own: { state: 'done', words: 'Must leave here by 11 January' } },
+  ' Kumar',
+];
+const mark: Record<State, string> = { done: 'sq', open: 'sq sq-open', you: 'sq sq-you' };
+/** The rupee sign stays with its figure. */
+const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0');
+---
+<div class="email">
+  <fieldset>
+    <legend>Who reads this email?</legend>
+    <div class="choice">
+      <input type="radio" name="reader" id="reader-general" value="general" />
+      <label for="reader-general">A general model</label>
+      <input type="radio" name="reader" id="reader-own" value="own" checked />
+      <label for="reader-own">A model trained on this company</label>
+    </div>
+  </fieldset>
+
+  <p class="letter">
+    {line.map((part) => typeof part === 'string' ? part : (
+      <span class="phrase"><span class="said">{part.said}<span class="after">{part.after}</span></span><span class="reads">{(['general', 'own'] as const).map((who) => (
+        <span class={`read ${who} ${part[who].state}`}><span class="vh"> (</span><i class={mark[part[who].state]} /><span>{nb(part[who].words)}</span><span class="vh">) </span></span>
+      ))}</span></span>
+    ))}
+  </p>
+
+  <div class="verdict" aria-live="polite">
+    <p class="general">It understands the English and it knows the festival. It cannot know the other four, because nobody ever told it.</p>
+    <p class="own">It has learned from this company’s orders, drawings and emails. Five of the six are clear. The last one goes to a person, because the price has changed since.</p>
+  </div>
+  <p class="small quiet">We made this email up. People really do write like this.</p>
+</div>
+
+<style>
+  legend { font-weight: 600; margin-bottom: .75rem; }
+  .choice { display: flex; flex-wrap: wrap; }
+  input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: 3.5rem;
+    padding: .5rem 1.5rem .5rem 1.125rem;
+    border: 2px solid var(--ink);
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+  }
+  label + input + label { margin-inline-start: -2px; }
+  label::before { content: ''; flex: none; width: 1.25rem; height: 1.25rem; box-shadow: inset 0 0 0 2px var(--ink); }
+  label:hover::before { background: linear-gradient(var(--ink), var(--ink)) center / .375rem .375rem no-repeat; }
+  input:checked + label::before { background: linear-gradient(var(--ink), var(--ink)) center / .625rem .625rem no-repeat; }
+  input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: 4px; position: relative; z-index: 1; }
+
+  .letter {
+    margin-top: clamp(2.5rem, 4.5vw, 4rem);
+    font-size: clamp(1.75rem, 1rem + 2.35vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -.014em;
+    color: var(--ink-2);
+  }
+  .said { font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .after { font-weight: 500; color: var(--ink-2); }
+  /* The phrase gives the width, its reading fits in under it. */
+  .phrase { display: inline-grid; min-width: 8.75rem; margin-bottom: clamp(1.75rem, 2.6vw, 2.5rem); }
+  .said { padding-bottom: .16em; }
+  .reads { display: grid; contain: inline-size; }
+  .read {
+    grid-area: 1 / 1;
+    display: flex;
+    gap: .625rem;
+    padding-top: .625rem;
+    border-top: 3px solid var(--ink);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0;
+    color: var(--ink);
+    text-wrap: pretty;
+    transition: opacity .16s ease-out;
+  }
+  .read i { margin-top: .2em; }
+  .open { border-top-style: dashed; border-top-color: var(--ink-2); color: var(--ink-2); }
+  .you { border-top-color: var(--red); }
+
+  .verdict { display: grid; margin-top: 1rem; max-width: 44em; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); font-weight: 500; line-height: 1.45; }
+  .verdict p { grid-area: 1 / 1; }
+  .small { margin-top: 1rem; }
+
+  .general { visibility: hidden; opacity: 0; }
+  .email:has(#reader-general:checked) .general { visibility: visible; opacity: 1; }
+  .email:has(#reader-general:checked) .own { visibility: hidden; opacity: 0; }
+
+  @media (max-width: 47.99rem) {
+    .choice { flex-direction: column; }
+    label + input + label { margin: -2px 0 0; }
+    /* One phrase a line, and its reading across the page under it. */
+    .phrase { display: inline; }
+    .said { padding: 0; }
+    .reads { margin: .5rem 0 1.375rem; }
+  }
+  @media (max-width: 22.49rem) { .said { white-space: normal; } }
+</style>

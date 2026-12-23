@@ -1,0 +1,77 @@
+---
+/** The contact form. It posts like any form, so it works without a script; the small service in /form answers it. */
+const wants = ['Custom AI training', 'An AI agent', 'DataSquares', 'Something else'];
+---
+<form class="form" action="/api/contact" method="post">
+  <div class="row">
+    <label for="f-name">Your name</label>
+    <input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required />
+  </div>
+  <div class="row">
+    <label for="f-email">Work email</label>
+    <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required />
+  </div>
+  <div class="row wide">
+    <label for="f-company">Company</label>
+    <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160" required />
+  </div>
+  <fieldset class="wide">
+    <legend>What is it about?</legend>
+    <div class="wants">
+      {wants.map((want, i) => (
+        <div>
+          <input type="radio" name="about" id={`f-about-${i}`} value={want} required />
+          <label for={`f-about-${i}`}>{want}</label>
+        </div>
+      ))}
+    </div>
+  </fieldset>
+  <div class="row wide">
+    <label for="f-message">The job, in your own words</label>
+    <textarea id="f-message" name="message" rows="5" maxlength="4000" required></textarea>
+  </div>
+  <div class="trap" aria-hidden="true">
+    <label for="f-website">Leave this field empty</label>
+    <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <div class="wide end">
+    <button class="btn btn-act" type="submit">Send</button>
+    <p class="small quiet">We use what you write to answer you, and for nothing else.</p>
+  </div>
+</form>
+
+<style>
+  .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.25rem; background: var(--sheet); padding: clamp(1.25rem, 3vw, 2.75rem); box-shadow: 0 1px 2px rgb(0 0 0 / .14), 0 10px 30px rgb(0 0 0 / .05); }
+  .wide { grid-column: 1 / -1; }
+  .row label, legend { display: block; margin-bottom: .5rem; font-weight: 600; line-height: 1.3; }
+  .row input, textarea { display: block; width: 100%; min-height: 3.25rem; padding: .75rem .875rem; border: 2px solid var(--ink-2); border-radius: 0; background: var(--field); font-size: 1.125rem; line-height: 1.4; }
+  textarea { resize: vertical; }
+  .row input:hover, textarea:hover { border-color: var(--ink); }
+  .row input:focus-visible, textarea:focus-visible { border-color: var(--ink); outline-offset: 3px; }
+
+  .wants { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wants div { position: relative; }
+  .wants div:nth-child(even) { margin-inline-start: -2px; }
+  .wants div:nth-child(n + 3) { margin-top: -2px; }
+  .wants input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .wants label { display: flex; align-items: center; gap: .75rem; height: 100%; min-height: 3.25rem; padding: .625rem .875rem; border: 2px solid var(--ink-2); line-height: 1.25; cursor: pointer; font-weight: 500; }
+  .wants label::before { content: ''; flex: none; width: 1.25rem; height: 1.25rem; box-shadow: inset 0 0 0 2px var(--ink); }
+  .wants label:hover::before { background: linear-gradient(var(--ink), var(--ink)) center / .375rem .375rem no-repeat; }
+  .wants input:checked + label { font-weight: 700; }
+  .wants input:checked + label::before { background: linear-gradient(var(--ink), var(--ink)) center / .625rem .625rem no-repeat; }
+  .wants input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: 3px; position: relative; z-index: 1; }
+
+  .trap { position: absolute; left: -100vw; width: 1px; height: 1px; overflow: hidden; }
+  .end { display: flex; align-items: center; gap: 1.25rem 1.75rem; }
+  .end .btn { flex: none; min-width: 10rem; }
+
+  @media (max-width: 47.99rem) {
+    .form { grid-template-columns: minmax(0, 1fr); margin-inline: calc(-1 * var(--m)); padding-inline: var(--m); }
+    .end { flex-direction: column; align-items: stretch; }
+  }
+  @media (max-width: 29.99rem) {
+    .wants { grid-template-columns: minmax(0, 1fr); }
+    .wants div:nth-child(even) { margin-inline-start: 0; }
+    .wants div:nth-child(n + 2) { margin-top: -2px; }
+  }
+</style>
