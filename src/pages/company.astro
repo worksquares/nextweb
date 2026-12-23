@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Opening from '../components/Opening.astro';
+import Draft from '../components/Draft.astro';
 import Talk from '../components/Talk.astro';
 import { COMPANY } from '../lib/site';
 const { address } = COMPANY;
 const facts = [
   ['Name', COMPANY.legalName],
   ['Registered', `${COMPANY.foundedInWords}, in India`],
-  ['Company number (CIN)', COMPANY.cin],
+  ['Company number (CIN)', `${COMPANY.cin}. Anybody can look us up with it in the public register of the Ministry of Corporate Affairs, mca.gov.in.`],
   ['Address', `${address.street}, ${address.city} ${address.postcode}, ${address.region}, ${address.country}`],
 ];
 const make = [
@@ -17,8 +18,9 @@ const make = [
 ];
 ---
 <Base title="The company | Digisquares" description="Digisquares Technologies Private Limited, Coimbatore, India: a private limited company since 2021. We train AI models, build agents, and make DataSquares.">
-  <Opening piece="company" title="We work close to the cloth" alt="The golden cloth very close: single threads in single squares.">
+  <Opening piece="company" title="We work close to the cloth" alt="One broad fold of golden silk.">
     <p slot="lead">Digisquares is a software company in Coimbatore, in the south of India. We train AI models and build agents for other companies. We also make a product of our own.</p>
+    <Draft />
   </Opening>
 
   <section class="part in" aria-labelledby="h-make">
