@@ -143,9 +143,16 @@ const places = ['Email', 'Spreadsheets', 'Accounts', 'Orders and stock', 'Docume
     .rules, .talk { grid-template-columns: minmax(0, 1fr); }
     .rules > div { padding-inline-start: 0; }
   }
-  @media (max-width: 61.99rem) { .own { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 61.99rem) {
+    .own { grid-template-columns: minmax(0, 1fr); }
+    /* a tablet held upright: the words above, the window below them, and the picture keeps its light side */
+    .first { height: 61rem; aspect-ratio: auto; }
+    .first :global(.day) { top: auto; bottom: 5rem; }
+    .first :global(.cloth) { background-position: 0 50%; }
+    .first :global(.cloth img), .first :global(.cloth video) { object-position: 0 50%; }
+  }
   @media (max-width: 47.99rem) {
-    .first { display: flex; flex-direction: column; aspect-ratio: auto; min-height: 0; padding-bottom: 2.5rem; }
+    .first { display: flex; flex-direction: column; aspect-ratio: auto; height: auto; min-height: 0; padding-bottom: 2.5rem; }
     /* the picture hangs on the lower edge, so that its loose squares always end above the window, however long the words run */
     .first :global(.cloth) { inset: auto 0 0; aspect-ratio: .48; }
     .words { position: relative; left: auto; top: auto; padding: 6.25rem var(--gutter) 0; }
@@ -153,7 +160,7 @@ const places = ['Email', 'Spreadsheets', 'Accounts', 'Orders and stock', 'Docume
     .first .ways { margin-top: 1.5rem; }
     /* above the window, where the thumb finds it and nothing is hidden */
     .first :global(.hold) { position: relative; order: 1; align-self: flex-end; left: auto; top: auto; margin: 11rem var(--gutter) 0 0; }
-    .first :global(.day) { position: relative; order: 2; right: auto; top: auto; width: auto; margin: 1.25rem var(--gutter) 0; }
+    .first :global(.day) { position: relative; order: 2; right: auto; top: auto; width: auto; bottom: auto; margin: 1.25rem var(--gutter) 0; }
     .places { display: block; padding-block: 2.25rem; }
     .places ul { justify-content: flex-start; gap: .25rem 1.25rem; margin-top: .75rem; }
     .places li { font-size: 1.1875rem; }
