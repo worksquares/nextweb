@@ -4,7 +4,7 @@ import Cloth from './Cloth.astro';
 const promises = [
   { say: 'It trains your model and no other.', more: 'We never mix two customers, and we never use your documents to improve something we sell to somebody else.' },
   { say: 'It stays where you say.', more: 'In your own building, in your own cloud account, or with a provider in the country you choose. You know where before the first file moves.' },
-  { say: 'We take only what the case needs.', more: 'Names, salaries and everything else the model can do without come out before the training begins.' },
+  { say: 'We take only what the job needs.', more: 'Names, salaries and everything else the model can do without come out before the training begins.' },
   { say: 'What we make from it is yours.', more: 'The trained model, the cleaned data and the test cases. You can carry on without us.' },
   { say: 'When the work ends, our copies go.', more: 'We delete them and confirm it in writing.' },
 ];
@@ -12,7 +12,8 @@ const promises = [
 <section class="wall" aria-labelledby="promises">
   <Cloth name="shade" alt="The cloth in the shade, with one golden fold at its side." />
   <div class="in">
-    <h2 id="promises">Your data stays yours. <span>Our five promises about it.</span></h2>
+    <h2 id="promises">Your data stays yours</h2>
+    <p class="under">Our five promises about it.</p>
     <dl>
       {promises.map((p) => <div><dt>{p.say}</dt><dd>{p.more}</dd></div>)}
     </dl>
@@ -27,7 +28,7 @@ const promises = [
   .in > * { position: relative; }
   .wall :global(.hold) { left: auto; right: var(--gutter); top: calc(100% - 4.25rem); }
   h2 { max-width: 15em; }
-  h2 span { color: #9dbcc0; }
+  .under { color: #c5d6d8; }
   dl { max-width: 43rem; margin-top: clamp(2.5rem, 4.6vw, 4rem); }
   dl div { display: grid; grid-template-columns: minmax(0, 17fr) minmax(0, 26fr); gap: .25rem 2rem; padding-block: 1.125rem; border-top: 1px solid rgb(255 255 255 / .18); }
   dl div:last-child { border-bottom: 1px solid rgb(255 255 255 / .18); }

@@ -40,11 +40,10 @@ const jobs: { id: string; name: string; asks: string; to?: string; steps: Step[]
   ] },
 ];
 ---
-<form class="win jobs">
-  {jobs.map((j, i) => <input type="radio" name="job" id={`job-${j.id}`} checked={i === 0} aria-label={j.name} />)}
+<form class="win jobs" aria-label="Five jobs of an agent, step by step">
   <div class="pick">
     <p>Five jobs</p>
-    {jobs.map((j) => <label for={`job-${j.id}`}>{j.name}</label>)}
+    {jobs.map((j, i) => <span class="opt"><input type="radio" name="job" id={`job-${j.id}`} checked={i === 0} /><label for={`job-${j.id}`}>{j.name}</label></span>)}
   </div>
   <div class="show">
     {jobs.map((j) => (
@@ -60,9 +59,9 @@ const jobs: { id: string; name: string; asks: string; to?: string; steps: Step[]
 
 <style>
   .jobs { position: relative; display: grid; grid-template-columns: minmax(0, 19fr) minmax(0, 42fr); overflow: hidden; }
-  .jobs > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .pick { display: flex; flex-direction: column; padding: 1.25rem .75rem; background: var(--mist); border-inline-end: 1px solid var(--line-2); }
   .pick p { padding: .25rem .875rem .75rem; font-weight: 600; }
+  .pick .opt { display: grid; }
   .pick label { display: flex; align-items: center; min-height: 2.75rem; padding-inline: .875rem; border-radius: var(--r); color: var(--ink-2); font-size: 1.0625rem; cursor: pointer; transition: color .18s ease-out; }
   .pick label:hover { color: var(--ink); }
   .show { display: grid; }
@@ -76,9 +75,8 @@ const jobs: { id: string; name: string; asks: string; to?: string; steps: Step[]
   li.you { margin-inline: -1rem; padding-inline: 1rem; background: var(--glow); border-top-color: transparent; border-radius: 4px; color: var(--ink); }
   li.you b { color: var(--copper); }
   li.you + li { border-top-color: transparent; }
-  .jobs > input:nth-of-type(1):checked ~ .show > section:nth-child(1), .jobs > input:nth-of-type(2):checked ~ .show > section:nth-child(2), .jobs > input:nth-of-type(3):checked ~ .show > section:nth-child(3), .jobs > input:nth-of-type(4):checked ~ .show > section:nth-child(4), .jobs > input:nth-of-type(5):checked ~ .show > section:nth-child(5){ visibility: visible; opacity: 1; }
-  .jobs > input:nth-of-type(1):checked ~ .pick label:nth-of-type(1), .jobs > input:nth-of-type(2):checked ~ .pick label:nth-of-type(2), .jobs > input:nth-of-type(3):checked ~ .pick label:nth-of-type(3), .jobs > input:nth-of-type(4):checked ~ .pick label:nth-of-type(4), .jobs > input:nth-of-type(5):checked ~ .pick label:nth-of-type(5){ background: #fff; box-shadow: 0 0 0 1px var(--line-2), 0 1px 2px rgb(3 22 28 / .06); color: var(--ink); font-weight: 500; }
-  .jobs > input:nth-of-type(1):focus-visible ~ .pick label:nth-of-type(1), .jobs > input:nth-of-type(2):focus-visible ~ .pick label:nth-of-type(2), .jobs > input:nth-of-type(3):focus-visible ~ .pick label:nth-of-type(3), .jobs > input:nth-of-type(4):focus-visible ~ .pick label:nth-of-type(4), .jobs > input:nth-of-type(5):focus-visible ~ .pick label:nth-of-type(5){ outline: 2px solid var(--ink); outline-offset: 1px; }
+  .jobs:has(.opt:nth-of-type(1) input:checked) .show > section:nth-child(1), .jobs:has(.opt:nth-of-type(2) input:checked) .show > section:nth-child(2), .jobs:has(.opt:nth-of-type(3) input:checked) .show > section:nth-child(3), .jobs:has(.opt:nth-of-type(4) input:checked) .show > section:nth-child(4), .jobs:has(.opt:nth-of-type(5) input:checked) .show > section:nth-child(5) { visibility: visible; opacity: 1; }
+  .pick input:checked + label { background: #fff; box-shadow: 0 0 0 1px var(--line-2), 0 1px 2px rgb(3 22 28 / .06); color: var(--ink); font-weight: 500; }
   @media (prefers-reduced-motion: no-preference) {
     .show > section { transition: opacity .25s ease-out; }
   }

@@ -1,25 +1,30 @@
 ---
-/** The end of every page about a service: one sentence, and the way to write to us. */
+/** The end of a page about a service: it began on the cloth, and it ends on it. One sentence, and the way to write to us. */
+import Cloth from './Cloth.astro';
 import { COMPANY } from '../lib/site';
 interface Props { title: string; text?: string }
 const { title, text = 'Two or three sentences are enough. A person reads them and writes back to you.' } = Astro.props;
 ---
-<section class="part talk-end" aria-labelledby="h-talk">
-  <div class="in talk">
-    <h2 id="h-talk">{title}</h2>
-    <div>
-      <p>{text}</p>
-      <p class="ways"><a class="btn" href="/contact/">Tell us about the job</a><a class="go" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p>
+<section class="talk" aria-labelledby="h-talk">
+  <Cloth name="whole" alt="The same cloth: every square in its place." />
+  <div class="in">
+    <div class="win">
+      <h2 id="h-talk">{title}</h2>
+      <div>
+        <p>{text}</p>
+        <p class="ways"><a class="btn" href="/contact/">Tell us about the job</a><a class="go" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .talk-end { background: #fff; border-top: 1px solid var(--line-2); }
-  :global(.part:not(.mist)) + .talk-end { background: var(--mist); border-top: 0; }
-  .talk { display: grid; grid-template-columns: minmax(0, 34fr) minmax(0, 26fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: start; }
+  .talk { position: relative; padding-block: clamp(5.5rem, 8vw, 8rem); overflow: hidden; }
+  .talk > .in { position: relative; z-index: 1; }
+  .win { display: grid; grid-template-columns: minmax(0, 34fr) minmax(0, 26fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: start; padding: clamp(1.75rem, 3.4vw, 3rem); }
   h2 { max-width: 12em; }
-  p:first-child { max-width: 26em; padding-top: .375rem; color: var(--ink-2); font-size: 1.1875rem; line-height: 1.45; }
+  .win p:first-child { max-width: 26em; padding-top: .375rem; color: var(--ink-2); font-size: 1.1875rem; line-height: 1.45; }
   .ways { margin-top: 1.5rem; }
-  @media (max-width: 61.99rem) { .talk { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 61.99rem) { .win { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 47.99rem) { .talk { padding-block: 6rem; } .win { margin-inline: calc(-1 * var(--gutter) + .5rem); padding: 1.5rem 1.125rem; } }
 </style>

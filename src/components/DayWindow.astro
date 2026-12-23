@@ -15,7 +15,6 @@ const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0');
 const before = [['317', 'Bearings', '62,186'], ['316', 'Transport', '7,350'], ['315', 'Cutting tools', '41,182']];
 ---
 <form class="win day" aria-label="An example: an agent works through a day’s invoices. It is reading one and has stopped at another, where the price is different">
-  {answers.map((a) => <input type="radio" name="hero" id={`hero-${a.id}`} aria-label={a.label} />)}
   <div class="side">
     <p class="mine"><Logo as="mark" />Your agents</p>
     <ul>
@@ -25,7 +24,7 @@ const before = [['317', 'Bearings', '62,186'], ['316', 'Transport', '7,350'], ['
     <p class="halt"><i></i>Stop all</p>
   </div>
   <div class="work">
-    <div class="bar"><strong>Invoices, today</strong><span class="you wait"><i class="sq"></i>1 waiting for you</span><span class="done"><i class="sq"></i>Nothing waiting</span></div>
+    <div class="bar"><strong>Invoices, today</strong><span class="you wait"><i class="sq"></i>1 waiting for you</span><span class="done"><i class="sq"></i>Nothing waiting</span><span class="done with"><i class="sq no"></i>1 with purchasing</span></div>
     <table>
       <thead><tr><th scope="col">No.</th><th scope="col">For</th><th scope="col" class="n">Amount</th><th scope="col">Order</th><th scope="col">Goods</th><th scope="col">Price</th></tr></thead>
       <tbody>
@@ -34,10 +33,10 @@ const before = [['317', 'Bearings', '62,186'], ['316', 'Transport', '7,350'], ['
         <tr class="open"><td colspan="6">
           <div class="ask">
             <div class="say" aria-live="polite">
-              <p class="q">The housing was ordered at <b>₹&nbsp;1,890</b> but billed at <b>₹&nbsp;1,980</b>. For 40&nbsp;pieces that is ₹&nbsp;3,600 too much, before tax.</p>
+              <p class="q" id="hero-q">The housing was ordered at <b>₹&nbsp;1,890</b> but billed at <b>₹&nbsp;1,980</b>. For 40&nbsp;pieces that is ₹&nbsp;3,600 too much, before tax.</p>
               {answers.map((a) => <p class={`then ${a.id}`}><b>{a.label}.</b> {nb(a.then)}</p>)}
             </div>
-            <p class="answers">{answers.map((a) => <label for={`hero-${a.id}`} class={a.id}>{a.label}</label>)}<button class="go again" type="reset">Undo</button></p>
+            <p class="answers">{answers.map((a) => <span class="opt"><input type="radio" name="hero" id={`hero-${a.id}`} aria-label={`Decide: ${a.label}`} aria-describedby="hero-q" /><label for={`hero-${a.id}`}>{a.label}</label></span>)}<button class="go again" type="reset">Undo</button></p>
           </div>
         </td></tr>
         {before.map(([no, what, sum]) => <tr><th scope="row">{no}</th><td>{what}</td><td class="n">₹&nbsp;{sum}</td>{[1, 2, 3].map(() => <td><i class="sq"></i><span class="vh">matches</span></td>)}</tr>)}
@@ -72,23 +71,26 @@ const before = [['317', 'Bearings', '62,186'], ['316', 'Transport', '7,350'], ['
   .sq { vertical-align: -.04em; }
   .now > * { font-weight: 600; color: var(--ink); }
   .open > td { height: auto; padding: 0 .5rem .5rem !important; border-top: 0; white-space: normal; }
-  .day > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .bar .done { display: none; align-items: center; gap: .5rem; color: var(--petrol); font-weight: 500; }
   .say { display: grid; font-size: 1.0625rem; line-height: 1.45; text-wrap: pretty; }
   .say p { grid-area: 1 / 1; }
   .then { visibility: hidden; opacity: 0; }
-  .answers > label { cursor: pointer; transition: background-color .18s ease-out, box-shadow .18s ease-out; }
-  .answers > label:hover { box-shadow: inset 0 0 0 1px var(--ink); }
-  .answers > label:first-child:hover { background: var(--petrol); }
-  .answers > .again { min-height: 2.5rem; padding-inline: .5rem; background: none; box-shadow: none; visibility: hidden; }
-  .day > input:checked ~ .work :is(.q, .wait) { visibility: hidden; opacity: 0; }
-  .day > input:checked ~ .work .wait { display: none; }
-  .day > input:checked ~ .work .done { display: inline-flex; }
-  .day > input:checked ~ .work .again { visibility: visible; }
-  #hero-ordered:checked ~ .work .then.ordered, #hero-billed:checked ~ .work .then.billed, #hero-purchasing:checked ~ .work .then.purchasing { visibility: visible; opacity: 1; }
-  .day > input:checked ~ .work .answers > label { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px rgb(10 20 24 / .22); }
-  #hero-ordered:checked ~ .work label.ordered, #hero-billed:checked ~ .work label.billed, #hero-purchasing:checked ~ .work label.purchasing { background: var(--ink); color: #fff; box-shadow: none; }
-  #hero-ordered:focus-visible ~ .work label.ordered, #hero-billed:focus-visible ~ .work label.billed, #hero-purchasing:focus-visible ~ .work label.purchasing { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .answers label { min-height: 2.5rem; }
+  /* until somebody decides, the first answer is the one the agent proposes */
+  .day:not(:has(input:checked)) .opt:first-child label { background: var(--ink); color: #fff; box-shadow: none; }
+  .day:not(:has(input:checked)) .opt:first-child label:hover { background: var(--petrol); }
+  .again { padding-inline: .5rem; visibility: hidden; }
+  .day:has(input:checked) .q { visibility: hidden; opacity: 0; }
+  .day:has(input:checked) .wait { display: none; }
+  .day:has(#hero-ordered:checked, #hero-billed:checked) .done:not(.with), .day:has(#hero-purchasing:checked) .with { display: inline-flex; }
+  .bar .with { color: var(--ink-2); }
+  /* once somebody has decided, the line is no longer copper; while purchasing has it, it stays open */
+  .day:has(input:checked) .on b { visibility: hidden; }
+  .day:has(input:checked) .ask { background: var(--mist); }
+  .day:has(input:checked) .now .you .sq { background: var(--petrol); }
+  .day:has(#hero-purchasing:checked) .now .you .sq { background: none; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+  .day:has(input:checked) .again { visibility: visible; }
+  .day:has(#hero-ordered:checked) .ordered, .day:has(#hero-billed:checked) .billed, .day:has(#hero-purchasing:checked) .purchasing { visibility: visible; opacity: 1; }
   @media (prefers-reduced-motion: no-preference) { .say p { transition: opacity .25s ease-out; } }
   .open .ask { font-weight: 400; }
 

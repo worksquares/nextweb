@@ -1,5 +1,5 @@
 ---
-/** Is your case ready? Seven questions, six honest answers. CSS works out which one fits, and shows it as soon as it is certain. */
+/** Is the job ready for AI? Seven questions, six honest answers. CSS works out which one fits, and shows it as soon as it is certain. */
 import { READY } from '../lib/ready';
 /** What is added to an answer that means work: where a person is needed, the square is copper. */
 const more = [
@@ -13,12 +13,12 @@ const answers = [
   { id: 'rare', title: 'Not worth it', text: 'Doing it by hand costs less. Pick a job that comes up every day.' },
   { id: 'software', title: 'Ordinary software', text: 'A fixed rule in the program you already have is cheaper, and it never guesses. Ask the company that makes it first.' },
   { id: 'general', title: 'A general model with your documents', text: 'That is enough. You don’t need training.', to: '/custom-ai-training/', way: 'The four ways, compared' },
-  { id: 'trained', title: 'A trained model', text: 'Your words and your judgement are not on the internet. You have the cases to teach them.', to: '/custom-ai-training/#way', way: 'How a case becomes a model' },
+  { id: 'trained', title: 'A trained model', text: 'Your words and your judgement are not on the internet. You have the cases to teach them.', to: '/custom-ai-training/#way', way: 'From loose papers to a model' },
   { id: 'first', title: 'A general model first', text: 'With your documents, and a person who corrects it. The corrections become the examples for training it later.', to: '/custom-ai-training/', way: 'The four ways, compared' },
   { id: 'later', title: 'Not yet', text: 'From today, keep each case together with the right result. Without those cases nobody can prove that it works. You don’t need us for that.' },
 ];
 ---
-<form class="win ready" aria-label="Seven questions about your case">
+<form class="win ready" aria-label="Seven questions about the job">
   <ol class="asks">
     {READY.map((q) => (
       <li class={`q-${q.id}`}>

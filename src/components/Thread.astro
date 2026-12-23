@@ -7,8 +7,8 @@
 const steps = [
   { id: 'talk', title: 'The first talk', text: 'You write two or three sentences about a job that takes your people too long. A person reads them and writes back to you.',
     need: 'Two or three sentences. No documents yet.', get: 'A first answer, even if it is “this is not a job for a machine”.', decide: 'You decide whether we go on talking.' },
-  { id: 'case', title: 'One case', text: 'Together we write down what a good result looks like, and how we will measure it. One job, not ten.',
-    need: 'Somebody who does the job today.', get: 'The case, on one page.', decide: 'You decide which case.' },
+  { id: 'case', title: 'One job', text: 'Together we write down what a good result looks like, and how we will measure it. One job, not ten.',
+    need: 'Somebody who does the job today.', get: 'The job, on one page.', decide: 'You decide which one.' },
   { id: 'data', title: 'Your data', text: 'We look at a sample before we promise anything. Then you hear what is missing, whether training is needed at all, and what it will cost.',
     need: 'A sample of the papers, sent in a way we agree on first.', get: 'What we found, and the price.', decide: 'You decide whether it is worth it.' },
   { id: 'test', title: 'The test', text: 'We build it, and we test it on cases from your own files that it has never seen. Your own people judge the answers.',
@@ -53,9 +53,9 @@ const wrong = [8, 21, 35, 40, 52], asked = [5, 17, 18, 31, 46, 58]; // of sixty
           <p>Digisquares</p>
         </div>}
         {s.id === 'case' && <>
-          <h3>The case, on one page</h3>
+          <h3>The job, on one page</h3>
           <dl class="fields">
-            <div><dt>The job</dt><dd>Orders that come by email go into the order book.</dd></div>
+            <div><dt>In one sentence</dt><dd>Orders that come by email go into the order book.</dd></div>
             <div><dt>Good means</dt><dd>The right part, the right address, the right quantity and date, for every line of the order.</dd></div>
             <div><dt>Measured on</dt><dd>Past orders, against what your people typed in.</dd></div>
             <div><dt>Not part of it</dt><dd>Prices and discounts. They stay with your sales desk.</dd></div>
@@ -86,8 +86,8 @@ const wrong = [8, 21, 35, 40, 52], asked = [5, 17, 18, 31, 46, 58]; // of sixty
           <table>
             <thead><tr><th scope="col">An order with</th><th scope="col">At first</th><th scope="col">Later</th></tr></thead>
             <tbody>
-              <tr><th scope="row">a known customer and a known part</th><td class="you"><i class="sq"></i>your yes</td><td><i class="sq"></i>alone</td></tr>
-              <tr><th scope="row">a new address</th><td class="you"><i class="sq"></i>your yes</td><td class="you"><i class="sq"></i>your yes</td></tr>
+              <tr><th scope="row">a known customer and a known part</th><td class="you"><i class="sq"></i>you approve</td><td><i class="sq"></i>alone</td></tr>
+              <tr><th scope="row">a new address</th><td class="you"><i class="sq"></i>you approve</td><td class="you"><i class="sq"></i>you approve</td></tr>
               <tr><th scope="row">a different price</th><td><i class="sq no"></i>never</td><td><i class="sq no"></i>never</td></tr>
             </tbody>
           </table>
@@ -96,7 +96,7 @@ const wrong = [8, 21, 35, 40, 52], asked = [5, 17, 18, 31, 46, 58]; // of sixty
         {s.id === 'end' && <>
           <h3>What is in your hands</h3>
           <ul class="found">
-            <li class="from-case"><i class="sq"></i><p>The case, on one page</p></li>
+            <li class="from-case"><i class="sq"></i><p>The job, on one page</p></li>
             <li class="from-data"><i class="sq"></i><p>What we found in your data</p></li>
             <li class="from-test"><i class="sq"></i><p>The trained model</p></li>
             <li class="from-test"><i class="sq"></i><p>The cleaned data it learned from</p></li>

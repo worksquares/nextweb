@@ -41,9 +41,7 @@ interface Props { about?: keyof typeof cases }
 const { asks, by, at, parts, ends } = cases[Astro.props.about ?? 'seal'];
 const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll(' °', '\u00a0°');
 ---
-<form class="win reply">
-  {parts.map((p, i) => <input type="radio" name="sentence" id={`says-${i}`} checked={i === 1} aria-label={nb(p.says)} />)}
-  {ends.map((e, i) => <input type="radio" name="end" id={`end-${i}`} aria-label={e.label} />)}
+<form class="win reply" aria-label="An example: a question, and a reply that shows the source of every sentence">
   <div class="letter from">
     <p class="head"><b>The question</b> {at[0]}, by email</p>
     <p>{asks}</p>
@@ -52,12 +50,12 @@ const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll('
   <div class="letter to">
     <p class="head"><b>The reply, ready at {at[1]}</b> <span class="you wait"><i class="sq"></i>Waiting for you</span><span class="done"><i class="sq"></i>Done</span></p>
     <p>Thank you for writing.</p>
-    <p class="says">{parts.map((p, i) => <><label for={`says-${i}`} class:list={[p.you && 'you']}>{nb(p.says)}</label>{' '}</>)}</p>
+    <p class="says">{parts.map((p, i) => <><span class:list={['opt', p.you && 'you']}><input type="radio" name="sentence" id={`says-${i}`} checked={i === 1} aria-label={`Show the source: ${nb(p.says)}`} /><label for={`says-${i}`}>{nb(p.says)}</label></span>{' '}</>)}</p>
     <div class="source" aria-live="polite">
-      {parts.map((p) => <p class:list={[p.you && 'you']}><i class:list={['sq', p.you && 'you']}></i><span><b>{p.from}.</b> {nb(p.text)}</span></p>)}
+      {parts.map((p) => <p class:list={[p.you && 'you']} id={p.you && 'asks-you'}><i class:list={['sq', p.you && 'you']}></i><span><b>{p.from}.</b> {nb(p.text)}</span></p>)}
     </div>
     <div class="choice" aria-live="polite">
-      <p class="answers">{ends.map((e, i) => <label class="press" for={`end-${i}`}>{e.label}</label>)}</p>
+      <p class="answers">{ends.map((e, i) => <span class="opt"><input type="radio" name="end" id={`end-${i}`} aria-label={`Decide: ${e.label}`} aria-describedby="asks-you" /><label for={`end-${i}`}>{e.label}</label></span>)}</p>
       {ends.map((e) => <p class="then"><i class="sq"></i><span><b>{e.label}.</b> {e.then} <button class="go" type="reset">Undo</button></span></p>)}
     </div>
   </div>
@@ -65,7 +63,6 @@ const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll('
 
 <style>
   .reply { position: relative; display: grid; grid-template-columns: minmax(0, 20fr) minmax(0, 40fr); overflow: hidden; }
-  .reply > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .letter { padding: 1.5rem 1.75rem 1.75rem; font-size: 1.0625rem; line-height: 1.5; }
   .from { background: var(--mist); border-inline-end: 1px solid var(--line-2); }
   .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; margin-bottom: 1.25rem; color: var(--ink-3); font-size: 1rem; }
@@ -74,30 +71,30 @@ const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll('
   .from p + p { margin-top: 1rem; }
   .from .head + p { margin-top: 0; }
   .says { margin-top: .875rem; font-size: 1.1875rem; line-height: 1.75; }
-  .says label { padding: .1875rem .125rem; border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; box-shadow: 0 1px 0 var(--line); cursor: pointer; transition: background-color .18s ease-out, box-shadow .18s ease-out; }
+  /* a sentence runs over several lines: its input stands at its beginning */
+  .says .opt { display: inline; }
+  .says input { inset: auto; width: 1px; height: 1.25em; }
+  .says label { padding: .1875rem .125rem; border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; box-shadow: 0 1px 0 var(--line); transition: background-color .18s ease-out, box-shadow .18s ease-out; }
   .says label:hover { box-shadow: 0 1px 0 var(--ink); }
-  .says label.you { color: var(--copper); }
+  .says input:checked + label { background: rgb(10 58 69 / .09); box-shadow: 0 2px 0 var(--petrol); }
+  .says .you input:checked + label { background: var(--glow); box-shadow: 0 2px 0 var(--copper); }
   .source { display: grid; margin-top: 1.25rem; }
   .source > p { grid-area: 1 / 1; display: grid; grid-template-columns: .75rem minmax(0, 1fr); gap: .875rem; align-items: baseline; padding: 1rem; background: var(--mist); border-radius: 4px; color: var(--ink-2); visibility: hidden; opacity: 0; }
   .source > p.you { background: var(--glow); }
   .source b { color: var(--ink); }
-  .reply > input:nth-of-type(1):checked ~ .to .source > :nth-child(1), .reply > input:nth-of-type(2):checked ~ .to .source > :nth-child(2), .reply > input:nth-of-type(3):checked ~ .to .source > :nth-child(3), .reply > input:nth-of-type(4):checked ~ .to .source > :nth-child(4), .reply > input:nth-of-type(5):checked ~ .to .source > :nth-child(5) { visibility: visible; opacity: 1; }
-  .reply > input:nth-of-type(1):checked ~ .to .says label:nth-of-type(1), .reply > input:nth-of-type(2):checked ~ .to .says label:nth-of-type(2), .reply > input:nth-of-type(3):checked ~ .to .says label:nth-of-type(3), .reply > input:nth-of-type(4):checked ~ .to .says label:nth-of-type(4) { background: rgb(10 58 69 / .09); box-shadow: 0 2px 0 var(--petrol); }
-  .reply > input:nth-of-type(5):checked ~ .to .says label:nth-of-type(5) { background: var(--glow); box-shadow: 0 2px 0 var(--copper); }
-  .reply > input:nth-of-type(1):focus-visible ~ .to .says label:nth-of-type(1), .reply > input:nth-of-type(2):focus-visible ~ .to .says label:nth-of-type(2), .reply > input:nth-of-type(3):focus-visible ~ .to .says label:nth-of-type(3), .reply > input:nth-of-type(4):focus-visible ~ .to .says label:nth-of-type(4), .reply > input:nth-of-type(5):focus-visible ~ .to .says label:nth-of-type(5) { outline: 2px solid var(--ink); outline-offset: 2px; }
-  .press { min-height: 2.75rem !important; cursor: pointer; transition: box-shadow .18s ease-out; }
-  .press:first-child { background: #fff !important; color: var(--ink) !important; box-shadow: inset 0 0 0 1px rgb(10 20 24 / .22) !important; }
-  .press:hover { box-shadow: inset 0 0 0 1px var(--ink) !important; }
+  .reply:has(#says-0:checked) .source > :nth-child(1), .reply:has(#says-1:checked) .source > :nth-child(2), .reply:has(#says-2:checked) .source > :nth-child(3), .reply:has(#says-3:checked) .source > :nth-child(4), .reply:has(#says-4:checked) .source > :nth-child(5) { visibility: visible; opacity: 1; }
   .choice { display: grid; align-items: start; margin-top: 1.125rem; }
   .choice > * { grid-area: 1 / 1; margin: 0; }
   .then { display: grid; grid-template-columns: .75rem minmax(0, 1fr); gap: .875rem; align-items: baseline; padding-inline-start: 1rem; border-radius: 3px; visibility: hidden; opacity: 0; }
   .then .go { display: inline; min-height: 0; margin-inline-start: .25rem; padding: 0; background: none; font: inherit; font-weight: 500; }
   .done { display: none; align-items: center; gap: .5rem; color: var(--petrol); font-weight: 500; }
-  .reply > input[name='end']:checked ~ .to .answers { visibility: hidden; }
-  #end-0:checked ~ .to .then:nth-of-type(2), #end-1:checked ~ .to .then:nth-of-type(3), #end-2:checked ~ .to .then:nth-of-type(4) { visibility: visible; opacity: 1; }
-  #end-0:focus-visible ~ .to .then:nth-of-type(2), #end-1:focus-visible ~ .to .then:nth-of-type(3), #end-2:focus-visible ~ .to .then:nth-of-type(4) { outline: 2px solid var(--ink); outline-offset: 4px; }
-  .reply > input[name='end']:checked ~ .to .wait { display: none; }
-  .reply > input[name='end']:checked ~ .to .done { display: inline-flex; }
+  /* only the labels go: the inputs stay, so that the keyboard keeps its place, and let the mouse through */
+  .choice:has(input:checked) label { visibility: hidden; }
+  .choice:has(input:checked) .answers { pointer-events: none; }
+  .choice:has(#end-0:checked) .then:nth-of-type(2), .choice:has(#end-1:checked) .then:nth-of-type(3), .choice:has(#end-2:checked) .then:nth-of-type(4) { visibility: visible; opacity: 1; }
+  .choice:has(input:focus-visible) .then { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .reply:has(.choice input:checked) .wait { display: none; }
+  .reply:has(.choice input:checked) .done { display: inline-flex; }
   @media (prefers-reduced-motion: no-preference) { .source > p, .then { transition: opacity .25s ease-out; } }
   @media (max-width: 61.99rem) { .reply { grid-template-columns: minmax(0, 1fr); } .from { border-inline-end: 0; border-bottom: 1px solid var(--line-2); } }
   @media (max-width: 47.99rem) { .reply { margin-inline: calc(-1 * var(--gutter) + .5rem); } .letter { padding: 1.125rem 1rem 1.25rem; } .says { font-size: 1.125rem; } }

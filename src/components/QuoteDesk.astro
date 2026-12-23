@@ -15,9 +15,7 @@ const ways = [
 ];
 const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll(' %', '\u00a0%');
 ---
-<form class="win quote">
-  {cuts.map((c) => <input type="radio" name="cut" id={`cut-${c.id}`} checked={c.id === 'four'} aria-label={`Discount: ${c.label}`} />)}
-  {ways.map((w) => <input type="radio" name="way" id={`way-${w.id}`} checked={w.id === 'parts'} aria-label={`Delivery: ${w.label}`} />)}
+<form class="win quote" aria-label="An example: an enquiry and its quote. You decide the discount and the delivery">
   <div class="desk">
     <p class="mail"><b>The enquiry</b> “Please quote 40 pumps 2214-B, delivery to Erode, before Pongal.”</p>
     <ul>
@@ -27,10 +25,10 @@ const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll('
     </ul>
     <div class="ask">
       <p class="q"><b>You decide the discount.</b></p>
-      <p class="answers">{cuts.map((c) => <label for={`cut-${c.id}`} class={c.id}>{c.label}</label>)}</p>
-      <div class="remark">{cuts.map((c) => <p class:list={[c.id, c.sign]}>{nb(c.each)}</p>)}</div>
+      <p class="answers">{cuts.map((c) => <span class="opt"><input type="radio" name="cut" id={`cut-${c.id}`} checked={c.id === 'four'} aria-label={`Discount: ${c.label}`} /><label for={`cut-${c.id}`}>{c.label}</label></span>)}</p>
+      <div class="remark" aria-live="polite">{cuts.map((c) => <p class:list={[c.id, c.sign]}>{nb(c.each)}</p>)}</div>
       <p class="q"><b>And the delivery.</b></p>
-      <p class="answers">{ways.map((w) => <label for={`way-${w.id}`} class={w.id}>{w.label}</label>)}</p>
+      <p class="answers">{ways.map((w) => <span class="opt"><input type="radio" name="way" id={`way-${w.id}`} checked={w.id === 'parts'} aria-label={`Delivery: ${w.label}`} /><label for={`way-${w.id}`}>{w.label}</label></span>)}</p>
     </div>
   </div>
   <div class="sheet">
@@ -48,14 +46,13 @@ const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll('
           </tbody>
         </table>
       ))}
-      <div class="when">{ways.map((w) => <p class={w.id}><b>Delivery:</b> {w.text}</p>)}</div>
+      <div class="when" aria-live="polite">{ways.map((w) => <p class={w.id}><b>Delivery:</b> {w.text}</p>)}</div>
     </div>
   </div>
 </form>
 
 <style>
   .quote { position: relative; display: grid; grid-template-columns: minmax(0, 30fr) minmax(0, 33fr); overflow: hidden; }
-  .quote > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .desk { padding: 1.75rem; }
   .mail { font-size: 1.0625rem; line-height: 1.5; color: var(--ink-2); }
   .mail b { display: block; margin-bottom: .125rem; color: var(--ink); }
@@ -66,9 +63,6 @@ const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll('
   .ask b { color: var(--copper); }
   .ask .answers { margin-top: .625rem; }
   .ask .remark + .q { margin-top: .875rem; }
-  .answers > label { min-height: 2.75rem; cursor: pointer; transition: box-shadow .18s ease-out; }
-  .answers > label:first-child { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px rgb(10 20 24 / .22); }
-  .answers > label:hover { box-shadow: inset 0 0 0 1px var(--ink); }
   .remark { display: grid; margin-top: .75rem; }
   .remark p { grid-area: 1 / 1; min-height: 3em; visibility: hidden; opacity: 0; }
   .remark .you { color: var(--copper); }
@@ -87,9 +81,7 @@ const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll('
   .when { display: grid; margin-top: .5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--ink-2); }
   .when p { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
   .when b { color: var(--ink); }
-  #cut-none:checked ~ div .none:is(p, table), #cut-four:checked ~ div .four:is(p, table), #cut-seven:checked ~ div .seven:is(p, table), #way-parts:checked ~ div p.parts, #way-once:checked ~ div p.once { visibility: visible; opacity: 1; }
-  #cut-none:checked ~ div label.none, #cut-four:checked ~ div label.four, #cut-seven:checked ~ div label.seven, #way-parts:checked ~ div label.parts, #way-once:checked ~ div label.once { background: var(--ink); color: #fff; box-shadow: none; }
-  #cut-none:focus-visible ~ div label.none, #cut-four:focus-visible ~ div label.four, #cut-seven:focus-visible ~ div label.seven, #way-parts:focus-visible ~ div label.parts, #way-once:focus-visible ~ div label.once { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .quote:has(#cut-none:checked) .none, .quote:has(#cut-four:checked) .four, .quote:has(#cut-seven:checked) .seven, .quote:has(#way-parts:checked) .parts, .quote:has(#way-once:checked) .once { visibility: visible; opacity: 1; }
   @media (prefers-reduced-motion: no-preference) { .remark p, .paper table, .when p { transition: opacity .25s ease-out; } }
   @media (max-width: 61.99rem) { .quote { grid-template-columns: minmax(0, 1fr); } .sheet { border-inline-start: 0; border-top: 1px solid var(--line-2); } }
   @media (max-width: 47.99rem) { .quote { margin-inline: calc(-1 * var(--gutter) + .5rem); } .desk { padding: 1.25rem 1rem; } .ask { margin-inline: -.5rem; padding-inline: .75rem; } .sheet { padding: .5rem; } .paper { padding: 1.125rem .875rem; } }

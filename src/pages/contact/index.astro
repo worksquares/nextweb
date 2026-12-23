@@ -40,7 +40,7 @@ const after = [
 </Base>
 
 <script>
-  // The seven answers from "Is your case ready?" come behind the # of the address. Here they are written into the message, where the visitor sees them and can change them.
+  // The seven answers from "Is the job ready for AI?" come behind the # of the address. Here they are written into the message, where the visitor sees them and can change them.
   import { CARRY, inWords } from '../../lib/ready';
   const message = document.querySelector<HTMLTextAreaElement>('#f-message')!, digits = location.hash.slice(1 + CARRY.length);
   if (location.hash.startsWith('#' + CARRY) && /^[0-3]{7}$/.test(digits) && !message.value) {

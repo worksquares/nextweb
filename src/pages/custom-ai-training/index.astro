@@ -22,11 +22,11 @@ const questions = [
   { q: 'When should we not train?', a: 'When the answer is in your documents and a careful stranger would find it there. Then a general model with these documents is enough. We tell you, and you don’t pay for training.' },
 ];
 ---
-<Base title="Custom AI training | Digisquares" description="Do you need a model of your own? Often not, and we tell you so. Where you do, we train one on your own documents, test it on cases it has never seen, and hand it over.">
+<Base title="Custom AI training | Digisquares" description="Do you need a model of your own? Often not, and we tell you so. Where you do, we train it on your own documents and test it on cases it has never seen.">
   <Opening piece="training" title="Do you need a model of your own?" alt="Loose squares of silk on the left find their places, and on the right they are a golden cloth.">
     <p slot="lead">Often you don’t. There are four ways to give a job to a machine. We begin with the cheapest and stop at the first one that is enough.</p>
     <FourWays />
-    <p class="note after">An agent is a model that also acts: it opens, compares, enters and sends, within the limits you set. <a class="go" href="/how-we-work/#ready">Is your case ready? Seven questions</a></p>
+    <p class="note after">An agent is a model that also acts: it opens, compares, enters and sends, within the limits you set. <a class="go" href="/how-we-work/#ready">Is the job ready for AI? Seven questions</a></p>
   </Opening>
 
   <section class="part mist" id="way" aria-labelledby="h-way">
@@ -46,7 +46,7 @@ const questions = [
   </section>
 
   <section class="part in" aria-labelledby="h-kinds">
-    <h2 id="h-kinds">What it can learn, <span>and where it can live</span></h2>
+    <h2 id="h-kinds">What it can learn, and where it can live</h2>
     <ul class="more kinds">{kinds.map((k) => <li><h3><a href={k.to}>{k.is}</a></h3><p>{k.text}</p><a class="go" href={k.to}>{k.more}</a></li>)}</ul>
   </section>
 
@@ -63,7 +63,7 @@ const questions = [
     <div>
       <h2>What we need from you</h2>
       <ul class="more">
-        <li><i class="sq you"></i><p><b>One case</b> that is worth the work.</p></li>
+        <li><i class="sq you"></i><p><b>One job</b> that is worth it.</p></li>
         <li><i class="sq you"></i><p><b>A sample of the papers,</b> as they are. Don’t tidy them up for us.</p></li>
         <li><i class="sq you"></i><p><b>Somebody who knows what is right,</b> and some of their time.</p></li>
       </ul>

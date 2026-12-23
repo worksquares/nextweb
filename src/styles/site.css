@@ -40,6 +40,8 @@ main:focus { outline: none; }
 .skip:focus { top: 1rem; }
 
 /* ---- type */
+/* no word alone on the last line */
+p, li, dd, figcaption { text-wrap: pretty; }
 h1 { max-width: 9.6em; font-size: clamp(2.75rem, 4.45vw, 5rem); font-weight: 500; line-height: 1.01; letter-spacing: -.035em; text-wrap: balance; }
 h2 { max-width: 24em; font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-weight: 500; line-height: 1.15; letter-spacing: -.026em; text-wrap: pretty; }
 h3 { max-width: 19em; font-size: clamp(1.3125rem, 1.7vw, 1.5rem); font-weight: 500; line-height: 1.3; letter-spacing: -.018em; text-wrap: pretty; }
@@ -63,15 +65,20 @@ h2 span, h3 span { color: var(--ink-3); }
 
 /* ---- a product window */
 .win { background: #fff; border-radius: 8px; box-shadow: var(--shadow); color: var(--ink); font-size: 1rem; line-height: 1.4; }
-/* the buttons of the examples are hidden inputs at the head of their window: with the keyboard, what belongs to them must come into view too */
-.win input:is([type='radio'], [type='checkbox']) { scroll-margin-block: 5rem 34rem; }
+/* a choice in an example: the hidden input lies exactly under its own label. When a label is pressed, its input gets the focus,
+   and the browser brings that into view: anywhere else, the page would jump */
+.opt { position: relative; display: inline-flex; }
+.opt > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.opt > label { flex: 1; cursor: pointer; }
+.opt > input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
 .win table { width: 100%; border-collapse: collapse; }
 .win th, .win td { padding: 0 .5rem 0 0; text-align: start; font-weight: 400; }
 .win .n { text-align: end; font-feature-settings: 'tnum'; }
 .ask { padding: 1.125rem 1rem 1rem; background: var(--glow); border-radius: 4px; }
 .answers { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
-.answers > * { display: inline-flex; align-items: center; min-height: 2.5rem; padding-inline: 1rem; border-radius: var(--r); background: #fff; box-shadow: inset 0 0 0 1px rgb(10 20 24 / .22); font-weight: 500; }
-.answers > :first-child { background: var(--ink); color: #fff; box-shadow: none; }
+.answers label { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; padding-inline: 1rem; border-radius: var(--r); background: #fff; box-shadow: inset 0 0 0 1px rgb(10 20 24 / .22); color: var(--ink); font-weight: 500; transition: background-color .18s ease-out, box-shadow .18s ease-out; }
+.answers label:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.answers input:checked + label { background: var(--ink); color: #fff; box-shadow: none; }
 
 /* ---- sections */
 .in { max-width: calc(var(--wide) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
@@ -89,6 +96,6 @@ h2 span, h3 span { color: var(--ink-3); }
   h1 { font-size: clamp(2.625rem, 12vw, 3.25rem); line-height: 1.02; }
   .part { padding-block: 4.5rem; }
   .rows > div { grid-template-columns: minmax(0, 1fr); padding-block: 1.125rem; }
-  .answers > * { flex: 1 0 auto; justify-content: center; min-height: 2.75rem; }
+  .answers > * { flex: 1 0 auto; justify-content: center; }
   .btn { white-space: normal; text-align: center; }
 }

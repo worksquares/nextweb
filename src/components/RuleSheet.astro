@@ -9,14 +9,13 @@ const rules = [
   { id: 'account', step: 'Enter a new bank account', at: 2, means: ['', '', 'This one is not yours to change: no agent of ours does it, because this is how money is stolen.'] },
 ];
 ---
-<form class="win sheet">
+<form class="win sheet" aria-label="An example: what an agent may do, as you set it">
   <div class="bar"><strong>What this agent may do</strong><span>Set it the way you would. You can change it at any time.</span></div>
   <ul>
     {rules.map((r) => (
       <li>
-        {ways.map((w, i) => (r.means[i] ? <input type="radio" name={`may-${r.id}`} id={`may-${r.id}-${i}`} checked={i === r.at} aria-label={`${r.step}: ${w}`} /> : <i hidden></i>))}
         <p class="step">{r.step}</p>
-        <p class="set">{ways.map((w, i) => (r.means[i] ? <label for={`may-${r.id}-${i}`}><i class:list={['sq', signs[i]]}></i>{w}</label> : <span class="shut"><i class:list={['sq', signs[i]]}></i>{w}</span>))}</p>
+        <p class="set">{ways.map((w, i) => (r.means[i] ? <span class="opt"><input type="radio" name={`may-${r.id}`} id={`may-${r.id}-${i}`} checked={i === r.at} aria-label={`${r.step}: ${w}`} /><label for={`may-${r.id}-${i}`}><i class:list={['sq', signs[i]]}></i>{w}</label></span> : <span class="shut"><i class:list={['sq', signs[i]]}></i>{w}</span>))}</p>
         <div class="means">{r.means.map((m) => <p>{m}</p>)}</div>
       </li>
     ))}
@@ -29,26 +28,24 @@ const rules = [
   .bar strong { color: var(--ink); font-size: 1.125rem; letter-spacing: -.012em; }
   li { position: relative; display: grid; grid-template-columns: minmax(0, 17fr) auto minmax(0, 22fr); gap: .5rem 2rem; align-items: center; padding: 1rem 1.75rem; border-top: 1px solid var(--line-2); }
   li:first-child { border-top: 0; }
-  input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .step { font-size: 1.0625rem; font-weight: 600; line-height: 1.35; }
   .set { display: flex; padding: .1875rem; background: var(--mist); border-radius: 6px; }
-  .set > * { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.625rem; padding-inline: .875rem; border-radius: var(--r); color: var(--ink-3); white-space: nowrap; }
-  label { cursor: pointer; }
+  .set label, .shut { display: flex; flex: 1; align-items: center; gap: .5rem; min-height: 2.625rem; padding-inline: .875rem; border-radius: var(--r); color: var(--ink-3); white-space: nowrap; }
   label:hover { color: var(--ink); }
   .shut { text-decoration: line-through; text-decoration-thickness: 1px; }
   .set .sq { opacity: .4; }
   .means { display: grid; color: var(--ink-2); line-height: 1.45; }
   .means p { grid-area: 1 / 1; align-self: center; visibility: hidden; opacity: 0; }
-  li > :nth-child(1):checked ~ .means p:nth-child(1), li > :nth-child(2):checked ~ .means p:nth-child(2), li > :nth-child(3):checked ~ .means p:nth-child(3) { visibility: visible; opacity: 1; }
-  li > :nth-child(1):checked ~ .set > :nth-child(1), li > :nth-child(2):checked ~ .set > :nth-child(2), li > :nth-child(3):checked ~ .set > :nth-child(3) { background: #fff; box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(3 22 28 / .08); color: var(--ink); font-weight: 500; }
-  li > :nth-child(1):checked ~ .set > :nth-child(1) .sq, li > :nth-child(2):checked ~ .set > :nth-child(2) .sq, li > :nth-child(3):checked ~ .set > :nth-child(3) .sq { opacity: 1; }
-  li > :nth-child(1):focus-visible ~ .set > :nth-child(1), li > :nth-child(2):focus-visible ~ .set > :nth-child(2), li > :nth-child(3):focus-visible ~ .set > :nth-child(3) { outline: 2px solid var(--ink); outline-offset: 1px; }
+  li:has(.opt:nth-child(1) input:checked) .means p:nth-child(1), li:has(.opt:nth-child(2) input:checked) .means p:nth-child(2), li:has(.opt:nth-child(3) input:checked) .means p:nth-child(3) { visibility: visible; opacity: 1; }
+  .set input:checked + label { background: #fff; box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(3 22 28 / .08); color: var(--ink); font-weight: 500; }
+  .set input:checked + label .sq { opacity: 1; }
   @media (prefers-reduced-motion: no-preference) { .means p { transition: opacity .2s ease-out; } }
   @media (max-width: 74.99rem) { li { grid-template-columns: minmax(0, 1fr) auto; } .means { grid-column: 1 / -1; } }
   @media (max-width: 47.99rem) {
     .sheet { margin-inline: calc(-1 * var(--gutter) + .5rem); }
     .bar, li { padding-inline: 1rem; }
     li { grid-template-columns: minmax(0, 1fr); padding-block: 1.125rem; }
-    .set > * { flex: 1 1 auto; justify-content: center; gap: .375rem; padding-inline: .375rem; }
+    .set > * { flex: 1 1 auto; }
+    .set label, .shut { justify-content: center; gap: .375rem; padding-inline: .375rem; }
   }
 </style>
