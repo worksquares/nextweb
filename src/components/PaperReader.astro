@@ -1,0 +1,146 @@
+---
+/**
+ * Three papers, and what a model reads from them: what is it, what does it say, what is missing. All three are made up. Each
+ * line that was read knows its place on the paper; choose the line, and the place lights up. Radio buttons and CSS, no script.
+ * The places are parts of a hundred of the picture: [left, top, width, height].
+ */
+import { Picture, getImage } from 'astro:assets';
+import note from '../images/papers/note.webp';
+import cert from '../images/papers/cert.webp';
+import hand from '../images/papers/hand.webp';
+type Place = [number, number, number, number];
+type Line = { is: string; text: string; at?: Place };
+const papers: { id: string; tab: string; image: ImageMetadata; alt: string; what: string; at: Place; says: Line[]; gone?: Line; ask: Line; on: string }[] = [
+  {
+    id: 'note', tab: 'A scanned delivery note', image: note, alt: 'A made-up delivery note, printed and scanned a little crooked, with punched holes, a violet stamp over some of the numbers, and a line written in by hand.',
+    what: 'A delivery note for your order 5147', at: [60, 4.6, 30, 4.8],
+    says: [
+      { is: 'Number', text: '2281, of 3 December 2026', at: [60, 9.8, 30, 5.2] },
+      { is: 'Pump housing 2214', text: '25 ordered, 25 delivered', at: [6.6, 30.6, 74, 3.8] },
+      { is: 'Flange, drawing 9', text: '60 ordered, 56 delivered', at: [6.6, 37, 74, 3.8] },
+      { is: 'Heat', text: '4471, on both', at: [46.5, 30.6, 8.4, 10.2] },
+      { is: 'By hand', text: '4 short, coming on Friday', at: [13.4, 52, 69, 7] },
+      { is: 'Received', text: '4 December, stamped and signed', at: [66.4, 12, 33, 14] },
+    ],
+    gone: { is: 'Gate pass', text: 'Hidden by the stamp. Not guessed, left empty.', at: [60, 18.6, 25, 3.2] },
+    ask: { is: 'Four flanges are missing.', text: 'Should the invoice wait for them?', at: [6.6, 37, 74, 3.8] }, on: 'ask',
+  },
+  {
+    id: 'cert', tab: 'A test certificate', image: cert, alt: 'A made-up material test certificate of a foundry, with two tables of figures, a signature and a round stamp.',
+    what: 'A test certificate for castings', at: [6, 12.6, 51, 4.6],
+    says: [
+      { is: 'Belongs to', text: 'delivery note 2281', at: [66.4, 17.8, 27, 4.2] },
+      { is: 'Material', text: 'EN-GJL-250, grey cast iron', at: [6.6, 25.2, 60, 4.2] },
+      { is: 'Tensile strength', text: '262 N/mm². At least 250 is required.', at: [6.6, 59.8, 87, 4.4] },
+      { is: 'Hardness', text: '205 HB. At most 235 is allowed.', at: [6.6, 63.4, 87, 4.4] },
+      { is: 'Composition', text: 'All five values are within the limits.', at: [6.4, 35.4, 87, 15] },
+    ],
+    ask: { is: 'Heat 4417 here, 4471 on the delivery note.', text: 'Is this the right certificate?', at: [66.4, 21.4, 27, 4.2] }, on: 'ask',
+  },
+  {
+    id: 'hand', tab: 'An order written by hand', image: hand, alt: 'A made-up order on a page from a ruled notebook, written with a blue ballpoint pen and photographed on a dark desk.',
+    what: 'An order, written by hand', at: [20, 13, 24, 8],
+    says: [
+      { is: 'From', text: 'Customer 1187, the store in Erode', at: [53, 73, 26, 14.6] },
+      { is: 'Pump 2214-B', text: '10, with the bronze impeller', at: [20, 29.6, 60, 7.6] },
+      { is: 'Shaft seal 2214-B', text: '24: “2 doz, for the same”', at: [20, 39, 56, 7.6] },
+      { is: 'Flange, drawing 7', text: '6: “old type”', at: [20, 48.6, 52, 7.6] },
+      { is: 'Must leave by', text: '11 January: “before Pongal”', at: [19.6, 58.6, 29, 6.4] },
+    ],
+    gone: { is: 'Order number', text: 'There is none. Not invented, left empty.' },
+    ask: { is: '“Rate as last time”:', text: '₹\u00a08,450 in October, ₹\u00a08,900 today. Which one?', at: [19.6, 63.2, 37, 6.6] }, on: 'ask',
+  },
+];
+/** The same place, cut out of the picture: on a phone it stands under the line. */
+const cut = ([x, y, w, h]: Place, src: string) => `aspect-ratio:${(w * 1200 / (h * 1560)).toFixed(3)};background-image:url(${src});background-size:${(10000 / w).toFixed(1)}% auto;background-position:${(x / (100 - w) * 100).toFixed(1)}% ${(y / (100 - h) * 100).toFixed(1)}%`;
+const shown = await Promise.all(papers.map(async (p) => ({ ...p, src: (await getImage({ src: p.image, width: 1200, format: 'webp', quality: 70 })).src })));
+type Row = Line & { key: string; kind?: 'gone' | 'asks' };
+const parts = (p: (typeof shown)[number]): { head: string; rows: Row[] }[] => [
+  { head: 'What is it?', rows: [{ key: 'what', is: p.what, text: '', at: p.at }] },
+  { head: 'What does it say?', rows: p.says.map((l, i) => ({ key: `l${i}`, ...l })) },
+  { head: 'What is missing?', rows: [...(p.gone ? [{ key: 'gone', kind: 'gone' as const, ...p.gone }] : []), { key: 'ask', kind: 'asks', ...p.ask }] },
+];
+---
+<form class="win reader" aria-label="Three papers, and what a model reads from them">
+  {shown.map((p, i) => <input class="which" type="radio" name="paper" id={`paper-${p.id}`} checked={i === 0} aria-label={p.tab} />)}
+  <div class="tabs">{shown.map((p) => <label for={`paper-${p.id}`} class={`tab-${p.id}`}>{p.tab}</label>)}</div>
+  {shown.map((p) => (
+    <div class={`one one-${p.id}`}>
+      <div class="desk">
+        <div class="paper">
+          <Picture src={p.image} alt={p.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 760, 1200]} sizes="(min-width: 75rem) 560px, 92vw" quality={62} loading="lazy" decoding="async" />
+          {parts(p).flatMap((g) => g.rows).map((l) => l.at && <i class:list={['spot', l.kind, `at-${l.key}`]} style={`left:${l.at[0]}%;top:${l.at[1]}%;width:${l.at[2]}%;height:${l.at[3]}%`}></i>)}
+        </div>
+      </div>
+      <div class="read">
+        {parts(p).map((g) => (
+          <fieldset>
+            <legend>{g.head}</legend>
+            {g.rows.map((l) => (
+              <label class:list={['line', l.kind, l.key[0] === 'l' && 'pair']}>
+                <input type="radio" name={`line-${p.id}`} checked={l.key === p.on} value={l.key} />
+                <i class:list={['sq', l.kind === 'gone' && 'no', l.kind === 'asks' && 'you']} aria-hidden="true"></i>
+                <span><b>{l.is}</b> <span>{l.text}</span></span>
+                {l.at && <i class="cut" style={cut(l.at, p.src)} aria-hidden="true"></i>}
+              </label>
+            ))}
+          </fieldset>
+        ))}
+      </div>
+    </div>
+  ))}
+</form>
+
+<style>
+  .reader { position: relative; box-shadow: var(--shadow-page); overflow: clip; }
+  .which, .line input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .tabs { display: flex; gap: 2.25rem; padding: 0 1.75rem; border-bottom: 1px solid var(--line-2); }
+  .tabs label { position: relative; display: flex; align-items: center; min-height: 3.75rem; color: var(--ink-3); font-size: 1.0625rem; font-weight: 500; letter-spacing: -.01em; cursor: pointer; transition: color .18s ease-out; }
+  .tabs label:hover { color: var(--ink); }
+  .tabs label::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: transparent; }
+  .one { display: none; grid-template-columns: minmax(0, 31fr) minmax(0, 30fr); }
+  .desk { padding: 2rem; background: var(--mist); border-inline-end: 1px solid var(--line-2); }
+  .paper { position: relative; max-width: 35rem; margin-inline: auto; box-shadow: 0 0 0 1px var(--line-2), 0 18px 34px -18px rgb(3 22 28 / .35); }
+  .paper :global(img) { display: block; width: 100%; height: auto; }
+  .spot { position: absolute; border-radius: 3px; background: rgb(10 58 69 / .1); box-shadow: 0 0 0 2px var(--petrol); opacity: 0; transition: opacity .2s ease-out; pointer-events: none; }
+  .spot.asks { background: rgb(163 78 30 / .1); box-shadow: 0 0 0 2px var(--copper); }
+  .spot.gone { background: none; box-shadow: none; outline: 2px dashed var(--ink); }
+
+  .read { padding: 1.5rem 1.75rem 1.75rem; }
+  fieldset + fieldset { margin-top: 1.25rem; }
+  legend { padding-bottom: .375rem; font-size: 1.125rem; font-weight: 500; letter-spacing: -.012em; }
+  .line { position: relative; display: grid; grid-template-columns: .75rem minmax(0, 1fr); gap: 0 .875rem; align-items: baseline; margin-inline: -.75rem; padding: .625rem .75rem; border-radius: var(--r); color: var(--ink-2); cursor: pointer; transition: background-color .18s ease-out; }
+  .line::before { content: ''; position: absolute; left: .75rem; right: .75rem; top: 0; height: 1px; background: var(--line-2); }
+  .line b { color: var(--ink); font-weight: 600; }
+  .pair > span { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: .875rem; }
+  .pair b { color: var(--ink-3); font-weight: 400; }
+  .pair span span { color: var(--ink); font-weight: 500; }
+  .line:hover { background: var(--mist); }
+  .line:has(:checked) { background: var(--mist); }
+  .line.asks { background: var(--glow); margin-top: .25rem; padding-block: .8125rem; }
+  .line.asks::before, .line.asks + .line::before, .line:has(:checked)::before, .line:has(:checked) + .line::before { opacity: 0; }
+  .line:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .cut { display: none; }
+
+  #paper-note:checked ~ .one-note, #paper-cert:checked ~ .one-cert, #paper-hand:checked ~ .one-hand { display: grid; }
+  #paper-note:checked ~ .tabs .tab-note, #paper-cert:checked ~ .tabs .tab-cert, #paper-hand:checked ~ .tabs .tab-hand { color: var(--ink); }
+  #paper-note:checked ~ .tabs .tab-note::after, #paper-cert:checked ~ .tabs .tab-cert::after, #paper-hand:checked ~ .tabs .tab-hand::after { background: var(--petrol); }
+  #paper-note:focus-visible ~ .tabs .tab-note, #paper-cert:focus-visible ~ .tabs .tab-cert, #paper-hand:focus-visible ~ .tabs .tab-hand { outline: 2px solid var(--ink); outline-offset: -.375rem; border-radius: 4px; }
+  .one:has([value='what']:checked) .at-what, .one:has([value='l0']:checked) .at-l0, .one:has([value='l1']:checked) .at-l1, .one:has([value='l2']:checked) .at-l2, .one:has([value='l3']:checked) .at-l3,
+  .one:has([value='l4']:checked) .at-l4, .one:has([value='l5']:checked) .at-l5, .one:has([value='gone']:checked) .at-gone, .one:has([value='ask']:checked) .at-ask { opacity: 1; }
+
+  @media (max-width: 74.99rem) { .one { grid-template-columns: minmax(0, 1fr); } .desk { border-inline-end: 0; border-bottom: 1px solid var(--line-2); } }
+  @media (max-width: 47.99rem) {
+    .reader { margin-inline: calc(-1 * var(--gutter) + .5rem); }
+    .tabs { flex-direction: column; gap: 0; padding: .375rem 1.125rem; }
+    .tabs label { min-height: 2.75rem; }
+    .tabs label::before { content: ''; width: .75rem; height: .75rem; margin-inline-end: .75rem; border-radius: 1.5px; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+    .tabs label::after { display: none; }
+    #paper-note:checked ~ .tabs .tab-note::before, #paper-cert:checked ~ .tabs .tab-cert::before, #paper-hand:checked ~ .tabs .tab-hand::before { box-shadow: inset 0 0 0 .5rem var(--petrol); }
+    .desk { padding: 1rem; }
+    .read { padding: 1.25rem 1.125rem 1.25rem; }
+    .pair > span { grid-template-columns: 8.25rem minmax(0, 1fr); gap: .625rem; }
+    /* the paper is small here, so the place itself stands under the line that is chosen */
+    .line:has(:checked) .cut { display: block; grid-column: 1 / -1; margin-top: .75rem; background-repeat: no-repeat; border-radius: 2px; box-shadow: 0 0 0 1px var(--line); }
+  }
+</style>

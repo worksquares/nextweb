@@ -8,48 +8,48 @@ const jobs = [
   { id: 'manuals', label: 'Answer questions from our manuals' },
   { id: 'orders', label: 'Take orders from emails' },
   { id: 'parts', label: 'Say which part a customer means' },
-  { id: 'invoices', label: 'Enter invoices that come as one kind of file' },
+  { id: 'invoices', label: 'Enter invoices that all come in one format' },
 ] as const;
 type Job = (typeof jobs)[number]['id'];
 /** What each way says to each job: not enough and why, or enough and why. No word means: not needed any more. */
 const ways: { name: string; no?: Partial<Record<Job, string>>; yes?: Partial<Record<Job, string>>; right: string; wrong: string; needs: string; change: string }[] = [
   {
     name: 'Ordinary software',
-    no: { manuals: 'Everybody asks in other words.', orders: 'Every email looks different.', parts: 'Nobody can write down the rule.' },
+    no: { manuals: 'Everybody asks in different words.', orders: 'Every email looks different.', parts: 'Nobody can write down the rule.' },
     yes: { invoices: 'Every file has the same fields.' },
-    right: 'the rule can be written down, and it stays the same.',
-    wrong: 'every paper looks different, or people write in their own words.',
-    needs: 'the rules from you.', change: 'somebody changes the program.',
+    right: 'a fixed rule always gives the right answer.',
+    wrong: 'the work arrives as free text, scans or speech.',
+    needs: 'the rule, written down.', change: 'somebody changes the rule.',
   },
   {
     name: 'A general model with your documents',
-    no: { orders: 'It reads the order, but it does nothing with it.', parts: 'The names are in no document.' },
+    no: { orders: 'It reads the order, but it does nothing with it.', parts: 'The names are not in any document.' },
     yes: { manuals: 'The answer is in the manual.' },
-    right: 'the answer is in a document and only has to be found.',
-    wrong: 'it is written nowhere, because your people carry it in their heads.',
-    needs: 'the documents, in their newest version.', change: 'you put in the new document.',
+    right: 'the answer is in your documents, and a careful stranger would find it there.',
+    wrong: 'it keeps misunderstanding your own words.',
+    needs: 'the documents, in order and up to date.', change: 'you change the document.',
   },
   {
     name: 'A trained model',
     no: { orders: 'It would read better, but the typing stays with you.' },
     yes: { parts: 'Your people know it, and it learns it from them.' },
-    right: 'your people know it from many cases, and nobody can put the rule into words.',
-    wrong: 'there are few examples, or your people don’t agree.',
-    needs: 'papers of the past, and what your people made of them.', change: 'it is trained again, with new examples.',
+    right: 'the words, the drawings or the judgement are your own, and you have many old cases.',
+    wrong: 'you have few cases, or what it has to know changes every week.',
+    needs: 'old cases with the right result, and people who judge.', change: 'it is trained again.',
   },
   {
     name: 'An agent',
     yes: { orders: 'It reads, looks up, fills in, and asks you.' },
-    right: 'the job is several steps in several programs.',
-    wrong: 'a mistake can’t be taken back, and nobody would see it.',
-    needs: 'a way into your programs, with limited rights, and a person it may ask.', change: 'you change what it may do.',
+    right: 'the work goes through several programs, and something is done at the end.',
+    wrong: 'it is only one step, or nobody can decide the exceptions.',
+    needs: 'a user of its own with limited rights, and a person for the exceptions.', change: 'you change the list of what it may do.',
   },
 ];
 ---
 <form class="win four" aria-label="Four ways to give a job to a machine">
   {jobs.map((j, i) => <input type="radio" name="job" id={`job-${j.id}`} checked={i === 0} aria-label={j.label} />)}
   <div class="jobs">
-    <p>Choose a job. The line ends where it is enough.</p>
+    <p>Choose a job. The line stops at the first way that is enough.</p>
     <div>{jobs.map((j) => <label for={`job-${j.id}`}>{j.label}</label>)}</div>
   </div>
   <div class="ways4">

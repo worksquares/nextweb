@@ -15,7 +15,7 @@
 "/application"                              "/ai-agents/";
 "/framework"                                "/ai-agents/";
 "/integration"                              "/ai-agents/";
-"/localization"                             "/custom-ai-training/";
+"/localization"                             "/custom-ai-training/language/";
 "/platform"                                 "/ai-agents/";
 "/platform/DigisquaresPlatform"             "/ai-agents/";
 "/platform/mobiledevelopment"               "/ai-agents/";
@@ -27,7 +27,7 @@
 # Solutions
 "/solutions"                                "/ai-agents/";
 "/solutions/ProcessAutomation"              "/ai-agents/";
-"/solutions/CustomerExperience"             "/ai-agents/";
+"/solutions/CustomerExperience"             "/ai-agents/support-mail/";
 "/solutions/LegacyModernization"            "/ai-agents/";
 "/solutions/Integrations"                   "/ai-agents/";
 "/solutions/integration"                    "/ai-agents/";
@@ -45,13 +45,13 @@
 "/industry/Technologies"                    "/custom-ai-training/";
 "/industry/TeleCommunication"               "/custom-ai-training/";
 
-# Prices, partners, contact
-"/pricing"                                  "/contact/";
-"/pricing/AgentStudio"                      "/contact/";
-"/pricing/AppStudio"                        "/contact/";
-"/pricing/PricingPage"                      "/contact/";
-"/pricing/PricingPageMonthly"               "/contact/";
-"/pricing/PricingPageYearly"                "/contact/";
+# Prices: how we quote. Partners and contact
+"/pricing"                                  "/how-we-work/";
+"/pricing/AgentStudio"                      "/how-we-work/";
+"/pricing/AppStudio"                        "/how-we-work/";
+"/pricing/PricingPage"                      "/how-we-work/";
+"/pricing/PricingPageMonthly"               "/how-we-work/";
+"/pricing/PricingPageYearly"                "/how-we-work/";
 "/partners"                                 "/contact/";
 "/partners/BecomePartner"                   "/contact/";
 "/partners/ContactUs"                       "/contact/";
@@ -92,10 +92,10 @@
 "/blog/AIToolsforRealWorld"                 "/ai-agents/";
 "/blog/AIinAgentStudio"                     "/ai-agents/";
 "/blog/AIinServiceManagement"               "/ai-agents/";
-"/blog/AIonCustomerExperience"              "/ai-agents/";
+"/blog/AIonCustomerExperience"              "/ai-agents/support-mail/";
 "/blog/AgentStudioAISolutions"              "/ai-agents/";
-"/blog/AutomationInITSMandCustomerService"  "/ai-agents/";
-"/blog/CustomerSatisfactionwithAgentStudio" "/ai-agents/";
+"/blog/AutomationInITSMandCustomerService"  "/ai-agents/support-mail/";
+"/blog/CustomerSatisfactionwithAgentStudio" "/ai-agents/support-mail/";
 "/blog/EnterpriseLowcode"                   "/ai-agents/";
 "/blog/IntelligentAutomationInITSM"         "/ai-agents/";
 "/blog/LowcodeAutomation"                   "/ai-agents/";
@@ -112,7 +112,7 @@
 "/blog/FineTuningwithAIStudio"              "/custom-ai-training/";
 "/blog/LowcodeatAI"                         "/custom-ai-training/";
 "/blog/MachineLearningBasicswithAI"         "/custom-ai-training/";
-"/blog/PersonalizeAIModels"                 "/custom-ai-training/";
+"/blog/PersonalizeAIModels"                 "/custom-ai-training/language/";
 "/blog/ResponsibleAIModels"                 "/custom-ai-training/";
 "/blog/Revolutionizing"                     "/custom-ai-training/";
 
@@ -138,7 +138,7 @@
 "/blog/DrivingDigitalTransformation"        "/";
 "/blog/FromIdeatoApp"                       "/";
 "/blog/FutureofAppDevelopment"              "/";
-"/blog/GDPRCompliance"                      "/";
+"/blog/GDPRCompliance"                      "/your-data/";
 "/blog/ImprovingSAASCybersecurity"          "/";
 "/blog/InnovationTrendsforBusiness"         "/";
 "/blog/KeyParamCloudMigration"              "/";
@@ -156,7 +156,7 @@
 "/blog/SocialEngineering"                   "/";
 "/blog/SolvingBusinessProblems"             "/";
 "/blog/SpeedupWebsite"                      "/";
-"/blog/StrengthenDataPrivacy"               "/";
+"/blog/StrengthenDataPrivacy"               "/your-data/";
 "/blog/TeamCollaborationwithAppStudio"      "/";
 "/blog/TechnologyLeaders"                   "/";
 "/blog/TopDatabaseSecurityThreats"          "/";
@@ -176,7 +176,7 @@
 "/nextweb/Home"                             "/";
 "/page404/PageError"                        "/";
 "/resources"                                "/";
-"/resources/FAQ"                            "/";
+"/resources/FAQ"                            "/how-we-work/";
 "/resources/Podcast"                        "/";
 "/resources/PodcastSearch"                  "/";
 "/SaasforGovt"                              "/";

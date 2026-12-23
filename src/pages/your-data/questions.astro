@@ -1,0 +1,101 @@
+---
+/** One sheet to print: what to ask anybody who sells AI, with our own answers. Only answers that stand on the home page already. */
+import Base from '../../layouts/Base.astro';
+import { COMPANY } from '../../lib/site';
+const { address } = COMPANY;
+const asks = [
+  { ask: 'Do we need AI for this at all?', why: 'Somebody who never says no will sell you anything.', our: 'Often a rule or a general model is enough. Then we say so.' },
+  { ask: 'What is a good result, and who writes it down before the start?', why: 'Without it, every result is called a success.', our: 'We write it down together, before anything is built.' },
+  { ask: 'On which cases do you test, and who judges?', why: 'In a demo, everything works.', our: 'On cases from your own files that it has never seen. Your people judge.' },
+  { ask: 'What may it do alone, what only with our yes, and what never?', why: '“It is safe” is not an answer.', our: 'Three lists, written down first. You can stop it at any moment.' },
+  { ask: 'Where are our files?', why: '“In the cloud” is not a place.', our: 'In your building, in your cloud account, or with a provider in the country you choose. You know it before the first file moves.' },
+  { ask: 'Do our files make your product better for others?', why: 'The small print may allow it.', our: 'No. We never mix two customers.' },
+  { ask: 'What is ours at the end?', why: 'If only the seller can run it, you have rented it.', our: 'The model, the cleaned data and the test cases. You can go on without us.' },
+  { ask: 'What happens when it is wrong?', why: 'It will be. The question is who notices.', our: 'Every step is on record. A person puts it right, and it goes into the next training.' },
+  { ask: 'What does it cost, and when do we know?', why: 'A price that grows with the use can surprise you.', our: 'You know it after our first look at a sample, before you decide.' },
+  { ask: 'What do you keep when we part?', why: 'Copies live longer than contracts.', our: 'Nothing. We delete our copies and confirm it in writing.' },
+];
+---
+<Base title="Ten questions to ask anybody who sells you AI | Digisquares" description="One sheet to print for your head of IT, your accountant and your lawyer: ten questions to ask anybody who sells you AI, why they matter, and what we answer.">
+  <section class="in top" aria-labelledby="title">
+    <h1 id="title">Ten questions to ask anybody who sells you AI</h1>
+    <div>
+      <p class="lead">For your head of IT, your accountant and your lawyer. Ask us, and ask the others. The empty column is for their answers.</p>
+      <p class="print"><button class="btn" type="button" hidden>Print the sheet</button><span>It fits on one sheet of A4.</span></p>
+    </div>
+  </section>
+
+  <div class="table">
+    <div class="in">
+      <article class="page" aria-label="Ten questions, to print">
+        <p class="head" aria-hidden="true">Ten questions to ask anybody who sells you AI</p>
+        <table>
+          <thead><tr><th scope="col">Ask</th><th scope="col">Our answer</th><th scope="col" class="blank">Their answer</th></tr></thead>
+          <tbody>{asks.map((s, i) => <tr><th scope="row"><span class="no">{i + 1}</span><b>{s.ask}</b><span class="why">{s.why}</span></th><td>{s.our}</td><td class="blank"></td></tr>)}</tbody>
+        </table>
+        <p class="foot">{COMPANY.legalName}, {address.city}, {address.country} · {COMPANY.email} · digisquares.com</p>
+      </article>
+    </div>
+  </div>
+
+  <section class="part in" aria-labelledby="h-more">
+    <h2 id="h-more">Is a question missing? <span>Send it to us and we will answer it, even if the answer is no.</span></h2>
+    <p class="ways"><a class="btn" href="/contact/">Ask us</a><a class="go" href="/your-data/">What happens to a file you give us</a></p>
+  </section>
+</Base>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.print button')!;
+  button.hidden = false;
+  button.addEventListener('click', () => print());
+</script>
+
+<style>
+  .top { display: grid; grid-template-columns: minmax(0, 34fr) minmax(0, 26fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: end; padding-top: clamp(8.5rem, 12.5vw, 12rem); padding-bottom: clamp(3rem, 4.5vw, 4.5rem); }
+  h1 { max-width: 11em; }
+  .lead { max-width: 27em; color: var(--ink-2); font-size: 1.25rem; line-height: 1.45; letter-spacing: -.008em; }
+  .print { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.5rem; color: var(--ink-3); }
+  .table { background: var(--mist); padding-block: clamp(2rem, 5vw, 4.5rem) clamp(3rem, 7vw, 6rem); }
+  .page { max-width: 68rem; margin-inline: auto; padding: clamp(1.25rem, 3.4vw, 3rem); background: #fff; border-radius: 3px; box-shadow: var(--shadow-page); }
+  .head { display: none; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: .9375rem 1.5rem .9375rem 0; text-align: start; vertical-align: top; font-weight: 400; }
+  thead th { padding-top: 0; color: var(--ink-3); }
+  tbody tr > * { border-top: 1px solid var(--line); }
+  tbody th { position: relative; width: 44%; padding-inline-start: 2.25rem; }
+  .no { position: absolute; left: 0; color: var(--ink-3); }
+  b { display: block; font-weight: 500; font-size: 1.125rem; line-height: 1.35; letter-spacing: -.01em; }
+  .why { display: block; margin-top: .125rem; color: var(--ink-2); }
+  .blank { width: 25%; padding-inline: 1.25rem 0; border-inline-start: 1px solid var(--line); }
+  .foot { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 1rem; }
+  @media (max-width: 74.99rem) { .top { grid-template-columns: minmax(0, 1fr); } h1 { max-width: 13em; } }
+  @media (max-width: 47.99rem) {
+    .top { padding-top: 6.5rem; padding-bottom: 2.5rem; }
+    .page { margin-inline: calc(-1 * var(--gutter) + .5rem); }
+    thead, .blank { display: none; }
+    table, tbody, tr, th, td { display: block; width: auto !important; }
+    tr { padding-block: 1rem; border-top: 1px solid var(--line); }
+    tr:first-child { border-top: 0; padding-top: 0; }
+    tbody tr > * { padding: 0 0 0 2rem; border: 0; }
+    tbody td { margin-top: .625rem; padding-block: .625rem; border-radius: var(--r); font-weight: 500; }
+  }
+  /* on paper: the sheet alone, black on white, one side of A4 */
+  @media print {
+    @page { size: A4; margin: 13mm 14mm 11mm; }
+    :global(.skip), :global(body > header), :global(body > footer), .top, .part { display: none !important; }
+    :global(body) { background: #fff; }
+    .table, .page { background: none; padding: 0; box-shadow: none; }
+    .table > .in { max-width: none; padding: 0; }
+    .page { max-width: none; }
+    .head { display: block; margin-bottom: 6mm; font-size: 19pt; font-weight: 500; letter-spacing: -.025em; }
+    table { font-size: 10.5pt; line-height: 1.35; }
+    th, td { padding: 2.7mm 4mm 2.7mm 0; }
+    tbody th { padding-inline-start: 7mm; }
+    b { font-size: 11.5pt; }
+    .blank { padding-inline: 3mm 0; }
+    tbody tr { break-inside: avoid; }
+    tbody tr > *, .blank, .foot { border-color: #999; }
+    .foot { margin-top: 3mm; padding-top: 2.5mm; font-size: 8.5pt; }
+    .why, .foot, thead th, .no { color: #333; }
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import Opening from '../../components/Opening.astro';
+import PaperReader from '../../components/PaperReader.astro';
+import Talk from '../../components/Talk.astro';
+const easy = ['Printed letters and invoices', 'Tables with clear lines', 'Clean scans in one language'];
+const own = ['Your own forms, and the abbreviations on them', 'Stamps over figures, carbon copies, photographs taken in a hurry', 'The handwriting of the people who write to you', 'What it means when a line is missing'];
+const rules = [
+  { is: 'It leaves empty what it can’t read', text: 'A guessed number looks exactly like a right one. An empty field is seen at once, and a person fills it in.' },
+  { is: 'It shows the place', text: 'For every line it has read, you see where it is on the paper. Checking takes a glance, not a search.' },
+  { is: 'It compares papers with each other', text: 'One number on the certificate and another on the delivery note: each paper looks fine on its own. The mistake only shows when you put them side by side.' },
+];
+const needs = ['A stack of papers as they come in. The bad ones too: they matter most.', 'What your people typed in from them, if you kept it.', 'Somebody who can say what a stamp or an abbreviation means.'];
+---
+<Base title="A model that reads your documents | Digisquares" description="Delivery notes, certificates, orders written by hand: which kind of paper it is, what it says, and what is missing. Try it on three papers, and see where a person decides.">
+  <Opening piece="documents" title="What is it, what does it say, what is missing?" alt="Golden silk, row under row, like the lines of a page.">
+    <p slot="lead">Your people ask these three questions about every paper that comes in. A model can learn to answer them, from your own papers. Here are three, made up for this page.</p>
+    <PaperReader />
+    <p class="note after">Choose a line to see where on the paper it was read. Copper is where a person decides.</p>
+  </Opening>
+
+  <section class="part mist" aria-labelledby="h-when">
+    <div class="in when">
+      <h2 id="h-when">Do you have to train for this? <span>Not for every paper.</span></h2>
+      <div><h3>What a general model reads well</h3><ul>{easy.map((t) => <li><i class="sq" aria-hidden="true"></i>{t}</li>)}</ul></div>
+      <div><h3>What it has to learn from you</h3><ul>{own.map((t) => <li><i class="sq no" aria-hidden="true"></i>{t}</li>)}</ul></div>
+      <p>We try the general model on your papers first. Where it is good enough, you don’t pay for training.</p>
+    </div>
+  </section>
+
+  <section class="part in" aria-labelledby="h-rules">
+    <h2 id="h-rules">Three habits of a good reader</h2>
+    <dl class="more rows">{rules.map((r) => <div><dt>{r.is}</dt><dd>{r.text}</dd></div>)}</dl>
+  </section>
+
+  <section class="part in need" aria-labelledby="h-need">
+    <h2 id="h-need">What we need from you</h2>
+    <ul class="more">{needs.map((t) => <li>{t}</li>)}</ul>
+    <p class="ways"><a class="go" href="/custom-ai-training/language/">A model that knows your words</a><a class="go" href="/custom-ai-training/in-house/">A model that runs in your building</a><a class="go" href="/custom-ai-training/">All about training</a></p>
+  </section>
+
+  <Talk title="Which paper do your people type in every day?" />
+</Base>
+
+<style>
+  .after { padding-bottom: clamp(3rem, 5vw, 4.5rem); }
+  .when { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.25rem, 3.4vw, 3rem) clamp(2rem, 6vw, 6rem); }
+  .when h2, .when > p { grid-column: 1 / -1; }
+  .when h3 { padding-bottom: 1rem; }
+  .when li { display: grid; grid-template-columns: .75rem minmax(0, 1fr); gap: .875rem; align-items: baseline; padding-block: .9375rem; border-top: 1px solid var(--line); font-size: 1.125rem; }
+  .when > p { max-width: 38em; color: var(--ink-2); font-size: 1.1875rem; line-height: 1.45; }
+  .need { padding-top: 0; }
+  .need li { max-width: 34em; padding-block: 1.125rem; border-top: 1px solid var(--line); font-size: 1.1875rem; line-height: 1.45; }
+  @media (min-width: 62rem) { .need ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 3vw, 3rem); } }
+  @media (max-width: 47.99rem) { .when { grid-template-columns: minmax(0, 1fr); } }
+</style>
