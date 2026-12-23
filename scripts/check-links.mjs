@@ -18,6 +18,7 @@ const files = walk(DIST), pages = new Map(), wrong = [], outside = new Map(), ol
 for (const file of files.filter((f) => f.endsWith('.html'))) {
   const at = '/' + relative(DIST, file).replaceAll('\\', '/').replace(/(^|\/)index\.html$/, '$1');
   const html = readFileSync(file, 'utf8');
+  if (!/<html/.test(html)) continue; // a search engine's file that proves the site is ours
   pages.set(at, { html, ids: new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => decode(m[1]))) });
 }
 const isThere = (path) => (pages.has(path) ? 'page' : !path.endsWith('/') && existsSync(join(DIST, decodeURIComponent(path))) && statSync(join(DIST, decodeURIComponent(path))).isFile() ? 'file' : null);
@@ -54,7 +55,7 @@ for (const [at, { html, ids }] of pages) {
     if (picture) follow(at, picture);
     for (const [seen, what] of [[titles, title], [words, text]]) seen.set(what, [...(seen.get(what) ?? []), at]);
   }
-  for (const [tag] of body.matchAll(/<img\b[^>]*>/g)) if (!/\salt=/.test(tag)) wrong.push(`${at}: a picture without words: ${tag.slice(0, 90)}`);
+  for (const [tag] of body.matchAll(/<img\b[^>]*>/g)) if (!/\salt[\s=>]/.test(tag)) wrong.push(`${at}: a picture without words: ${tag.slice(0, 90)}`);
   const all = [...body.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   for (const id of new Set(all)) if (all.filter((x) => x === id).length > 1) wrong.push(`${at}: the id "${id}" is there twice`);
   for (const [, id] of body.matchAll(/<label\b[^>]*\sfor="([^"]+)"/g)) if (!ids.has(id)) wrong.push(`${at}: a label for "${id}", which isn't there`);
