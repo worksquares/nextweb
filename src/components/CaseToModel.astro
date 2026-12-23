@@ -112,5 +112,7 @@ const squares = Array.from({ length: COUNT }, (_, i) => {
   #way-1:focus-visible + label, #way-2:focus-visible + label, #way-3:focus-visible + label, #way-4:focus-visible + label, #way-5:focus-visible + label, #way-6:focus-visible + label { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 2px; }
 
   @media (max-width: 61.99rem) { .way { grid-template-columns: minmax(0, 1fr); } .draw { order: -1; position: sticky; top: .5rem; z-index: 1; } }
-  @media (max-width: 47.99rem) { .draw { margin-inline: calc(-1 * var(--gutter) + .5rem); } .draw svg { padding: .5rem; } figcaption { padding: .75rem 1.125rem .875rem; } .list label { font-size: 1.1875rem; } }
+  /* the drawing stays in view there; what is chosen comes to stand below it, not behind it */
+  @media (max-width: 61.99rem) { .list input { scroll-margin-top: 62vw; } }
+  @media (max-width: 47.99rem) { .list input { scroll-margin-top: 90vw; } .draw { margin-inline: calc(-1 * var(--gutter) + .5rem); } .draw svg { padding: .5rem; } figcaption { padding: .75rem 1.125rem .875rem; } .list label { font-size: 1.1875rem; } }
 </style>
