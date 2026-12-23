@@ -71,11 +71,11 @@ const parts = (p: (typeof shown)[number]): { head: string; rows: Row[] }[] => [
 ---
 <form class="win reader" aria-label="Three papers, and what a model reads from them">
   <div class="tabs">{shown.map((p, i) => <span><input class="which" type="radio" name="paper" id={`paper-${p.id}`} checked={i === 0} /><label for={`paper-${p.id}`} class={`tab-${p.id}`}>{p.tab}</label></span>)}</div>
-  {shown.map((p) => (
+  {shown.map((p, i) => (
     <div class={`one one-${p.id}`}>
       <div class="desk">
         <div class="paper">
-          <Picture src={p.image} alt={p.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 760, 1200]} sizes="(min-width: 75rem) 560px, 92vw" quality={62} loading="lazy" decoding="async" />
+          <Picture src={p.image} alt={p.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 760, 1200]} sizes="(min-width: 75rem) 560px, 92vw" quality={62} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
           {parts(p).flatMap((g) => g.rows).map((l) => l.at && <i class:list={['spot', l.kind, `at-${l.key}`]} style={`left:${l.at[0]}%;top:${l.at[1]}%;width:${l.at[2]}%;height:${l.at[3]}%`}></i>)}
         </div>
       </div>
