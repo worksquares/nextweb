@@ -34,3 +34,6 @@ export const LEGAL = [
   { href: '/legal/CookiePolicy/', label: 'Cookies' },
   { href: '/legal/GDPR/', label: 'GDPR' },
 ];
+
+/** The last line at the foot of every page: what stands left, and what stands right. */
+export const LAST_LINE = [`© 2026 ${COMPANY.legalName}`, 'This site sets no cookies.'];

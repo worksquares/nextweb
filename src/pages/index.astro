@@ -10,7 +10,6 @@ import Promises from '../components/Promises.astro';
 import ContactForm from '../components/ContactForm.astro';
 import dashboard from '../images/datasquares-orders.webp';
 import { COMPANY, DATASQUARES } from '../lib/site';
-const { address } = COMPANY;
 const places = ['Email', 'Spreadsheets', 'Accounts', 'Orders and stock', 'Documents', 'Phone'];
 ---
 <Base
@@ -88,7 +87,6 @@ const places = ['Email', 'Spreadsheets', 'Accounts', 'Orders and stock', 'Docume
         <h2 id="h-contact">Which job takes your people too long?</h2>
         <p class="say">Two or three sentences are enough. A person reads them and writes back to you.</p>
         <p class="ways"><a class="go" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p>
-        <address>{COMPANY.legalName}<br />{address.street}<br />{address.city} {address.postcode}<br />{address.region}, {address.country}</address>
       </div>
       <ContactForm />
     </div>
@@ -131,7 +129,6 @@ const places = ['Email', 'Spreadsheets', 'Accounts', 'Orders and stock', 'Docume
 
   .talk { display: grid; grid-template-columns: minmax(0, 24fr) minmax(0, 34fr); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: start; }
   .say { max-width: 24em; margin-top: 1.25rem; color: var(--ink-2); font-size: 1.1875rem; line-height: 1.45; }
-  .talk address { margin-top: 2.5rem; color: var(--ink-2); line-height: 1.6; }
 
   .last { position: relative; height: clamp(15rem, 31vw, 34rem); overflow: hidden; }
 
