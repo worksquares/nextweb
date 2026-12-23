@@ -10,9 +10,10 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "node scripts/stand-in.mjs",
+    "test": "npm test --prefix form && node scripts/check-old-addresses.mjs --unbuilt"
   },
   "dependencies": {
-    "astro": "7.5.3"
+    "astro": "7.3.8"
   }
 }

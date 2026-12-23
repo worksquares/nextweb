@@ -1,0 +1,36 @@
+---
+/**
+ * The legal texts, word for word as they stand in src/legal. Their addresses keep their capitals: a payment provider
+ * and the app stores point to them. scripts/compare-legal.mjs compares every word with another copy of the site.
+ */
+const PAGES: Record<string, { title: string; description: string }> = {
+  Terms: { title: 'Terms of use', description: 'The terms of use of the Digisquares website.' },
+  Privacy: { title: 'Privacy statement', description: 'How Digisquares treats personal information.' },
+  RefundPolicy: { title: 'Refund policy', description: 'The refund policy of Digisquares.' },
+  CookiePolicy: { title: 'Cookie policy', description: 'The cookie policy of Digisquares.' },
+  GDPR: { title: 'GDPR', description: 'Digisquares and the General Data Protection Regulation of the European Union.' },
+};
+
+export function getStaticPaths() {
+  return ['Terms', 'Privacy', 'RefundPolicy', 'CookiePolicy', 'GDPR'].map((page) => ({ params: { page } }));
+}
+
+const texts = import.meta.glob<string>('../../legal/*.html', { query: '?raw', import: 'default', eager: true });
+const { page } = Astro.params;
+const { title, description } = PAGES[page];
+const text = texts[`../../legal/${page}.html`];
+if (!text) throw new Error(`No legal text for ${page}`);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`${title} | Digisquares`}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(`/legal/${page}/`, Astro.site).href} />
+  </head>
+  <body>
+    <main set:html={text} />
+  </body>
+</html>
