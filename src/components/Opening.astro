@@ -17,7 +17,7 @@ const { piece, alt, title } = Astro.props;
   .words { display: grid; grid-template-columns: minmax(0, 34fr) minmax(0, 26fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: end; padding-top: clamp(8.5rem, 12.5vw, 12rem); padding-bottom: clamp(3rem, 4.5vw, 4.5rem); }
   h1 { max-width: 11em; }
   .lead { max-width: 27em; padding-bottom: .5rem; color: var(--ink-2); font-size: 1.25rem; line-height: 1.45; letter-spacing: -.008em; }
-  .band { position: relative; aspect-ratio: 3; min-height: 20rem; }
+  .band { position: relative; width: 100%; aspect-ratio: 3; min-height: 20rem; }
   .shows { position: relative; margin-top: clamp(-16rem, -17vw, -8rem); }
   /* half of the window stands on white: there a deep shadow would be dirt */
   .shows :global(.win) { box-shadow: 0 0 0 1px rgb(3 22 28 / .07), 0 2px 4px rgb(3 22 28 / .06), 0 22px 44px -18px rgb(3 22 28 / .3); }

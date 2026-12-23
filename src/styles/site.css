@@ -62,6 +62,8 @@ h2 span, h3 span { color: var(--ink-3); }
 
 /* ---- a product window */
 .win { background: #fff; border-radius: 8px; box-shadow: var(--shadow); color: var(--ink); font-size: 1rem; line-height: 1.4; }
+/* the buttons of the examples are hidden inputs at the head of their window: with the keyboard, what belongs to them must come into view too */
+.win input:is([type='radio'], [type='checkbox']) { scroll-margin-block: 5rem 34rem; }
 .win table { width: 100%; border-collapse: collapse; }
 .win th, .win td { padding: 0 .5rem 0 0; text-align: start; font-weight: 400; }
 .win .n { text-align: end; font-feature-settings: 'tnum'; }
@@ -87,4 +89,5 @@ h2 span, h3 span { color: var(--ink-3); }
   .part { padding-block: 4.5rem; }
   .rows > div { grid-template-columns: minmax(0, 1fr); padding-block: 1.125rem; }
   .answers > * { flex: 1 0 auto; justify-content: center; min-height: 2.75rem; }
+  .btn { white-space: normal; text-align: center; }
 }
