@@ -16,7 +16,7 @@ const means = [
 const ways: { id: string; tab: string; lang: string; line: (string | [string, string])[] }[] = [
   { id: 'en', tab: 'In English', lang: 'en', line: ['Need ', ['10 nos', 'count'], ' of ', ['2214-B', 'pump'], ' at ', ['Erode', 'place'], ' ', ['before Pongal', 'day'], ', with the ', ['old flange', 'flange'], '. ', ['Same price as last time', 'price'], '.'] },
   { id: 'ta', tab: 'In Tamil', lang: 'ta', line: [['2214-B பம்ப்', 'pump'], ' ', ['10 பீஸ்', 'count'], ' ', ['பொங்கலுக்கு முன்னாடி', 'day'], ' ', ['ஈரோட்டுக்கு', 'place'], ' வேணும். ', ['பழைய ஃபிளேஞ்ச்', 'flange'], ' போடுங்க. ', ['விலை போன தடவை மாதிரியே', 'price'], '.'] },
-  { id: 'mix', tab: 'In both, as people type', lang: 'ta-Latn', line: [['Pazhaya flange', 'flange'], ' potta ', ['2214-B', 'pump'], ' ', ['10 nos', 'count'], ', ', ['Pongal-ku munnadi', 'day'], ' ', ['Erode-ku', 'place'], ' anuppunga. ', ['Rate pona thadava mathiri', 'price'], '.'] },
+  { id: 'mix', tab: 'Both at once, as people type', lang: 'ta-Latn', line: [['Pazhaya flange', 'flange'], ' potta ', ['2214-B', 'pump'], ' ', ['10 nos', 'count'], ', ', ['Pongal-ku munnadi', 'day'], ' ', ['Erode-ku', 'place'], ' anuppunga. ', ['Rate pona thadava mathiri', 'price'], '.'] },
 ];
 const words = (w: (typeof ways)[number]) => w.line.filter((t): t is [string, string] => Array.isArray(t));
 const y = (i: number) => 50 + i * 100;

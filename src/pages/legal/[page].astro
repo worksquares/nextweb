@@ -1,27 +1,30 @@
 ---
 /**
- * The legal texts, from src/legal. Their addresses keep their capitals: a payment provider and the app stores point to
- * them. A page exists as soon as its text does; a text that still has an open point (<mark>) stops the build.
+ * The five legal pages. Their addresses keep their capitals: a payment provider and the app stores point to them.
+ * One word in src/legal/which.ts decides whether they show today's texts or the new ones; a text that still has an open
+ * point (<mark>) stops the build.
  */
 import Base from '../../layouts/Base.astro';
+import { TEXTS } from '../../legal/which';
 const PAGES: Record<string, { title: string; description: string }> = {
-  Terms: { title: 'Terms of use', description: 'What applies to everybody who uses digisquares.com.' },
-  Privacy: { title: 'Privacy statement', description: 'What this website learns about you, why, where it is, how long we keep it, and your rights.' },
-  RefundPolicy: { title: 'Refunds and cancellation', description: 'What we sell and where, and how refunds work for DataSquares and for our services.' },
-  CookiePolicy: { title: 'Cookies', description: 'This website sets no cookies.' },
-  GDPR: { title: 'GDPR', description: 'What we do about personal data from Europe and the United Kingdom.' },
+  Terms: { title: 'Terms of use', description: 'The terms that apply to digisquares.com and to everybody who uses it.' },
+  Privacy: { title: 'Privacy', description: 'What Digisquares does with personal data, and what you can ask us to do.' },
+  RefundPolicy: { title: 'Refunds and cancellation', description: 'How cancellations and refunds work at Digisquares.' },
+  CookiePolicy: { title: 'Cookies', description: 'What digisquares.com says about cookies.' },
+  GDPR: { title: 'GDPR', description: 'What Digisquares does about personal data from Europe.' },
 };
 
 export function getStaticPaths() {
-  return Object.keys(import.meta.glob('../../legal/*.html')).map((file) => ({ params: { page: file.split('/').pop()!.replace('.html', '') } }));
+  return ['Terms', 'Privacy', 'RefundPolicy', 'CookiePolicy', 'GDPR'].map((page) => ({ params: { page } }));
 }
 
-const texts = import.meta.glob<string>('../../legal/*.html', { query: '?raw', import: 'default', eager: true });
+const today = import.meta.glob<string>('../../legal/*.html', { query: '?raw', import: 'default', eager: true });
+const drafts = import.meta.glob<string>('../../../legal-drafts/*.html', { query: '?raw', import: 'default', eager: true });
 const { page } = Astro.params;
-if (!(page in PAGES)) throw new Error(`src/legal/${page}.html is none of the five legal pages`);
 const { title, description } = PAGES[page];
-const text = texts[`../../legal/${page}.html`];
-if (/<mark\b/.test(text)) throw new Error(`src/legal/${page}.html still has an open point (<mark>)`);
+const text = TEXTS === 'new' ? drafts[`../../../legal-drafts/${page}.html`] : today[`../../legal/${page}.html`];
+if (!text) throw new Error(`There is no text for /legal/${page}/`);
+if (/<mark\b/.test(text)) throw new Error(`The text for /legal/${page}/ still has an open point (<mark>)`);
 /** What stands on the page, from the headings of the text itself. */
 const parts = [...text.matchAll(/<section id="([\w-]+)">\s*<h2>(.*?)<\/h2>/g)].map(([, id, name]) => ({ id, name }));
 ---

@@ -10,7 +10,7 @@ export const READY = [
   { id: 'stranger', ask: 'Would a careful stranger get it right, with your documents on the desk?', say: ['Yes', 'No, they would need months with us first'] },
   { id: 'cases', ask: 'Do you have old cases together with the right result?', say: ['Hundreds or more', 'Some dozens', 'No, or nobody knows where'] },
   { id: 'end', ask: 'What has to happen at the end?', say: ['Somebody gets an answer, or a sorted document', 'Something is done in our programs: entered, sent, booked'] },
-  { id: 'cost', ask: 'What does a mistake cost?', say: ['It is seen and put right the same day', 'It costs money, or a customer', 'It could harm a person'] },
+  { id: 'cost', ask: 'What does a mistake cost?', say: ['It is noticed and put right the same day', 'It costs money, or a customer', 'It could harm a person'] },
 ];
 
 export const CARRY = 'case=';

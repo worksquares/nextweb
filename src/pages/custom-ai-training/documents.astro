@@ -4,13 +4,13 @@ import Opening from '../../components/Opening.astro';
 import PaperReader from '../../components/PaperReader.astro';
 import Talk from '../../components/Talk.astro';
 const easy = ['Printed letters and invoices', 'Tables with clear lines', 'Clean scans in one language'];
-const own = ['Your own forms, and the short words on them', 'Stamps over figures, carbon copies, photographs taken in a hurry', 'The handwriting of the people who write to you', 'What it means when a line is missing'];
+const own = ['Your own forms, and the abbreviations on them', 'Stamps over figures, carbon copies, photographs taken in a hurry', 'The handwriting of the people who write to you', 'What it means when a line is missing'];
 const rules = [
   { is: 'It leaves empty what it can’t read', text: 'A guessed number looks exactly like a right one. An empty field is seen at once, and a person fills it in.' },
-  { is: 'It shows the place', text: 'For every line that it read, you see where on the paper it stands. Checking a paper takes a look, not a search.' },
-  { is: 'It compares papers with each other', text: 'One number on the certificate and another on the delivery note: each paper is fine on its own. Only together they are wrong.' },
+  { is: 'It shows the place', text: 'For every line it has read, you see where it is on the paper. Checking takes a glance, not a search.' },
+  { is: 'It compares papers with each other', text: 'One number on the certificate and another on the delivery note: each paper looks fine on its own. The mistake only shows when you put them side by side.' },
 ];
-const needs = ['A stack of papers as they come in. The bad ones too, they matter most.', 'What your people typed in from them, if you kept it.', 'Somebody who can say what a stamp or a short word means.'];
+const needs = ['A stack of papers as they come in. The bad ones too: they matter most.', 'What your people typed in from them, if you kept it.', 'Somebody who can say what a stamp or an abbreviation means.'];
 ---
 <Base title="A model that reads your documents | Digisquares" description="Delivery notes, certificates, orders written by hand: which kind of paper it is, what it says, and what is missing. Try it on three papers, and see where a person decides.">
   <Opening piece="documents" title="What is it, what does it say, what is missing?" alt="Golden silk, row under row, like the lines of a page.">
@@ -22,9 +22,9 @@ const needs = ['A stack of papers as they come in. The bad ones too, they matter
   <section class="part mist" aria-labelledby="h-when">
     <div class="in when">
       <h2 id="h-when">Do you have to train for this? <span>Not for every paper.</span></h2>
-      <div><h3>A general model reads this well</h3><ul>{easy.map((t) => <li><i class="sq" aria-hidden="true"></i>{t}</li>)}</ul></div>
-      <div><h3>This it has to learn from you</h3><ul>{own.map((t) => <li><i class="sq no" aria-hidden="true"></i>{t}</li>)}</ul></div>
-      <p>We try the general model on your papers first. Where it is good enough, you don’t pay for a training.</p>
+      <div><h3>What a general model reads well</h3><ul>{easy.map((t) => <li><i class="sq" aria-hidden="true"></i>{t}</li>)}</ul></div>
+      <div><h3>What it has to learn from you</h3><ul>{own.map((t) => <li><i class="sq no" aria-hidden="true"></i>{t}</li>)}</ul></div>
+      <p>We try the general model on your papers first. Where it is good enough, you don’t pay for training.</p>
     </div>
   </section>
 

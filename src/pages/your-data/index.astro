@@ -8,16 +8,16 @@ import Talk from '../../components/Talk.astro';
 const PRIVACY = 'privacy@digisquares.com';
 const law = [
   { is: 'You stay in charge', text: 'When your documents contain personal data, you decide what happens with it. The law calls you the controller. We are your processor: we use the data only for the work agreed with you, and only as you instruct us.' },
-  { is: 'It is agreed in writing', text: 'If you need a data processing agreement, with the European Commission’s Standard Contractual Clauses and the United Kingdom’s addendum to them, you get one.' },
+  { is: 'It is agreed in writing', text: 'If you need a data processing agreement, with the European Commission’s Standard Contractual Clauses and the United Kingdom’s addendum to them, write to us at the address below.' },
   { is: 'We work in India', text: 'If the data is in another country, we open it from India. You should know that before you decide on the place.' },
 ];
 const questions = [
   { q: 'Do our documents train a model for somebody else?', a: 'No. They train your model and no other. We never mix two customers, and we never use your documents to improve something we sell to somebody else.' },
-  { q: 'Does anything go to the maker of a general model?', a: 'If your case works with a general model of a provider, then yes: what it has to read goes to that provider. You choose the provider and the country, and you know both before the first file moves. With a model inside your own building nothing goes out.' },
+  { q: 'Does anything go to the maker of a general model?', a: 'If your case uses a provider’s general model, then yes: what it has to read goes to that provider. You choose the provider and the country, and you know both before the first file moves. With a model inside your own building nothing goes out.' },
   { q: 'Can a trained model give away what it has read?', a: 'It can repeat pieces of what it learned. That is why names, salaries and everything else it can do without come out before the training begins, and why your model works for you and for nobody else.' },
-  { q: 'How do we know that your copies are really gone?', a: 'You get it in writing. If the data was in your own building or in your own cloud account, you take our access back yourselves, and then there is nothing you have to believe.' },
+  { q: 'How do we know that your copies are really gone?', a: 'You get it in writing. If the data was in your own building or in your own cloud account, you end our access yourselves, and you don’t have to take our word for it.' },
   { q: 'What if Digisquares closes one day?', a: 'The trained model, the cleaned data and the test cases are yours. Somebody else can go on with them.' },
-  { q: 'Our files contain things you must not see. Can we work together at all?', a: 'Often, yes. Take them out before we get a sample, or let the work happen inside your own building. If neither is possible, we tell you that it is better left alone.' },
+  { q: 'Our files contain things you must not see. Can we work together at all?', a: 'Often, yes. Take them out before we get a sample, or let the work happen inside your own building. If neither is possible, our advice is not to do it.' },
   { q: 'May we send you a sample by email?', a: 'Please don’t. Tell us what kind of files you have, and we agree on a safe way first.' },
   { q: 'When should we keep our data to ourselves?', a: 'When it is not yours to give, when nobody in your company can say what is in it, or when a general model with a few documents beside it is enough. Then there is no reason to hand it over.' },
 ];
@@ -31,7 +31,7 @@ const questions = [
   <section class="part in" id="where" aria-labelledby="h-where">
     <h2 id="h-where">Where it can be. <span>Every place has a drawback, and here it is.</span></h2>
     <div class="more"><WhereItRuns /></div>
-    <p class="note">The hollow square is your original, the full one is the copy we work on.</p>
+    <p class="note">The hollow square is your original, the solid one is the copy we work on.</p>
   </section>
 
   <section class="part mist" aria-labelledby="h-law">

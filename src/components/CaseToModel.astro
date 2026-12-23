@@ -6,11 +6,11 @@
  */
 const steps = [
   { title: 'Choose the case', text: 'One job out of everything your company does, and one sentence that says when the result is good. We write it down together.', label: 'Your company is full of examples. These belong to the case.' },
-  { title: 'Prepare the data', text: 'We collect the examples, take out what is private or wrong, and put some aside. The model will not see those before the test.', label: 'Some are taken out. The frame holds those for the test.' },
-  { title: 'Train', text: 'The model learns from the rest. Which one we take, and how large it is, follows from the case and from where it has to run.', label: 'The rest are woven into one model.' },
-  { title: 'Test', text: 'It answers the cases that were put aside. Your own people say right or wrong. A good model also knows when to ask.', label: 'Right, wrong, or asked a person.' },
+  { title: 'Prepare the data', text: 'We collect the examples, take out what is private or wrong, and put some aside. The model does not see those before the test.', label: 'Some are taken out. The frame holds those for the test.' },
+  { title: 'Train', text: 'The model learns from the rest. Which model we use, and how large it is, depends on the case and on where it has to run.', label: 'The rest are woven into one model.' },
+  { title: 'Test', text: 'It answers the cases that were put aside. Your own people say whether it is right. A good model also knows when to ask.', label: 'Right, wrong, or asked a person.' },
   { title: 'Put it to work', text: 'First beside your people, who see each answer before it counts. Then as far as you let it.', label: 'New cases come in on the left. Your people see every answer.' },
-  { title: 'Keep it right', text: 'Prices, products and words change. What it got wrong is put right by your people and goes into the next training.', label: 'What was wrong is learned, and new cases with it.' },
+  { title: 'Keep it right', text: 'Prices, products and words change. Your people correct what it got wrong, and that goes into the next training.', label: 'What was wrong is learned, and new cases with it.' },
 ];
 const W = 720, H = 480, S = 23, P = 26;
 const COUNT = 118, CASE = 92, OUT = 8, TEST = 12; // 92 belong to the case: 8 are taken out, 12 are put aside, 72 are woven

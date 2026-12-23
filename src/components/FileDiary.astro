@@ -7,19 +7,19 @@ const moments = [
   { id: 'before', name: 'Before it moves', text: 'We agree on the work and on the place, in writing. The place can be your own building, your own cloud account, or a provider in the country you choose. Until then nothing moves.', keeps: 'It stays where you say.' },
   { id: 'comes', name: 'It arrives', text: 'A copy goes to the place you chose. The original stays with you. We open the copy for the work agreed with you, and for nothing else.', keeps: 'It stays where you say.' },
   { id: 'clean', name: 'It is cleaned', text: 'The question is how long a repair will take. For that a model needs the pump, the fault, the work and the hours. It does not need the name or the wage. They come out before the training begins.', keeps: 'We take only what the case needs.' },
-  { id: 'learn', name: 'It is learned from', text: 'Your model learns from it, together with your other job cards. No other model does, and no other customer has a part in it.', keeps: 'It trains your model and no other.' },
+  { id: 'learn', name: 'The model learns', text: 'Your model learns from it, together with your other job cards. No other model does, and no other customer gets anything from it.', keeps: 'It trains your model and no other.' },
   { id: 'work', name: 'The model works', text: 'The trained model, the cleaned data and the test cases belong to you. You can go on with them without us.', keeps: 'What we make from it is yours.' },
-  { id: 'end', name: 'The work ends', text: 'We delete our copies, and you get that in writing. If the place was your own building or your own account, you also take our access back.', keeps: 'When the work ends, our copies go.' },
+  { id: 'end', name: 'The work ends', text: 'We delete our copies, and you get that in writing. If the place was your own building or your own account, you also end our access yourself.', keeps: 'When the work ends, our copies go.' },
 ];
 /** Where it is, moment by moment: what stands beside the square, and from which moment to which the square is full. */
 const places = [
   { name: 'Your company', full: [1, 6], yes: 'the original', no: '' },
-  { name: 'The place you chose', full: [2, 5], yes: 'our copy', no: 'nothing', last: 'nothing any more' },
+  { name: 'The place you chose', full: [2, 5], yes: 'our copy', no: 'nothing', last: 'deleted' },
   { name: 'Your model', full: [4, 6], yes: 'has learned from it', no: 'nothing yet' },
   { name: 'Any other model', full: [9, 9], yes: '', no: 'never' },
 ];
 const card = [
-  ['Pump', '2214'], ['Fault', 'Impeller worn, runs loud'], ['Work', 'New impeller, new shaft seal'], ['Hours', '6.5'],
+  ['Pump', '2214'], ['Fault', 'Impeller worn, noisy'], ['Work', 'New impeller, new shaft seal'], ['Hours', '6.5'],
   ['Done by', 'R. Murugan', true], ['Wage', '₹\u00a0780 a day', true],
 ] as const;
 ---

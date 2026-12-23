@@ -8,7 +8,7 @@ const { address, phones } = COMPANY;
 const after = [
   { is: 'A person reads it', text: 'No machine answers you. There is no newsletter, and we don’t pass your address on.' },
   { is: 'You get two or three questions, or an honest no', text: 'If it is not a job for a machine, or not one for us, we tell you why.' },
-  { is: 'Then we look at a sample', text: 'First we agree on a safe way to send it. Then you hear whether it can work, what is missing, and what it costs. You decide.' },
+  { is: 'Then we look at a sample', text: 'First we agree on a safe way to send it. Then we tell you whether it can work, what is missing, and what it costs. You decide.' },
 ];
 ---
 <Base title="Contact | Digisquares" description="Tell us which job takes your people too long. Two or three sentences are enough. A person reads them and writes back to you.">
@@ -25,7 +25,7 @@ const after = [
     <div class="after" id="after">
       <h2>What happens after you write</h2>
       <ol>{after.map((s) => <li><h3>{s.is}</h3><p>{s.text}</p></li>)}</ol>
-      <p><a class="go" href="/how-we-work/">The whole way, step by step</a></p>
+      <p><a class="go" href="/how-we-work/">How we work, step by step</a></p>
     </div>
   </section>
 

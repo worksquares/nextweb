@@ -5,7 +5,10 @@ import Footer from '../components/Footer.astro';
 import { COMPANY, DATASQUARES } from '../lib/site';
 
 interface Props { title: string; description: string; share?: string; hidden?: boolean }
-const { title, description, share, hidden = false } = Astro.props;
+const { title, description, hidden = false } = Astro.props;
+/** What is shown when somebody shares the page: src/images/share/<address, with - for />.jpg, or the picture of the home page. */
+const pictures = import.meta.glob<string>('../images/share/*.jpg', { eager: true, query: '?url', import: 'default' });
+const share = Astro.props.share ?? pictures[`../images/share/${Astro.url.pathname.replace(/^\/|\/$/g, '').replaceAll('/', '-') || 'home'}.jpg`] ?? pictures['../images/share/home.jpg'];
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const { address } = COMPANY;
 /** The address stands where people look for it, and only there: in the text of these two pages, and so in their data too. */
@@ -51,7 +54,7 @@ const company = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
     {share && <meta property="og:image" content={new URL(share, Astro.site).href} />}
-    {share && <meta name="twitter:card" content="summary_large_image" />}
+    {share && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" /></>}
     <script type="application/ld+json" is:inline set:html={JSON.stringify(company)} />
   </head>
   <body>
