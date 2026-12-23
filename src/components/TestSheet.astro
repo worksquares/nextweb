@@ -1,0 +1,87 @@
+---
+/**
+ * The sheet a customer holds after the test: the goal that was agreed before, a dozen cases with right and wrong, what was
+ * wrong, and the line for the decision. Made up, and it says so. Nine right, two asked, one wrong: twelve.
+ */
+const cases: [wrote: string, said: string, state: 'yes' | 'ask' | 'no', more?: string][] = [
+  ['the pump with the bronze wheel', 'Pump 2214-B', 'yes'],
+  ['2214, the normal one', 'Pump 2214', 'yes'],
+  ['the old flange, please', 'Flange, drawing 7', 'yes'],
+  ['flange as last time', 'Flange, drawing 9', 'yes'],
+  ['a seal for it', 'Asked: for which pump?', 'ask'],
+  ['wheel, cast iron, 2214', 'Impeller 2214', 'yes'],
+  ['the big one for the well', 'Pump 3320', 'yes'],
+  ['the long shaft', 'Shaft 2214', 'no', 'Right was: shaft 3320'],
+  ['same as in Erode', 'Asked: which order do you mean?', 'ask'],
+  ['foot for 2214', 'Base frame 2214', 'yes'],
+  ['housing, but without paint', 'Housing 2214, raw', 'yes'],
+  ['bolts and the rest', 'Mounting set 2214', 'yes'],
+];
+const word = { yes: 'right', ask: 'asked', no: 'wrong' };
+const after = [
+  { id: 'start', label: 'Start with it', then: 'It begins beside your people. They see every answer before it counts.' },
+  { id: 'again', label: 'Train again first', then: 'What was wrong goes to the examples. Then it is tested on new cases, not on these.' },
+  { id: 'stop', label: 'Stop', then: 'The work ends here. The model, the cleaned data and this test are yours.' },
+];
+---
+<form class="sheet" aria-label="A made-up test sheet">
+  <header>
+    <h3>The test: which part does the customer mean?</h3>
+    <p>Twelve lines from emails of the past. The model had never seen them. The sales desk said what is right.</p>
+  </header>
+  <dl class="goal">
+    <div><dt>Agreed before the training</dt><dd>At least nine of twelve right, and at most one wrong. If it isn’t sure, it asks.</dd></div>
+    <div><dt>After the training</dt><dd>Nine right, two asked, one wrong. The goal is reached.</dd></div>
+  </dl>
+  <table>
+    <thead><tr><th scope="col">The customer wrote</th><th scope="col">It said</th><th scope="col"><span class="vh">Result</span></th></tr></thead>
+    <tbody>{cases.map(([wrote, said, state, more]) => (
+      <tr class={`is-${state}`}><th scope="row">“{wrote}”</th><td>{said}{more && <span>{more}</span>}</td><td class:list={[state === 'ask' && 'you']}><i class:list={['sq', state === 'no' && 'no', state === 'ask' && 'you']}></i>{word[state]}</td></tr>
+    ))}</tbody>
+  </table>
+  <p class="why"><b>What was wrong.</b> For the sales desk “the long shaft” is the shaft of the 3320. None of the examples had these words. Now they do.</p>
+  <fieldset class="ask">
+    <legend class="you"><i class="sq" aria-hidden="true"></i>Your decision</legend>
+    {after.map((a) => <input type="radio" name="sheet" id={`sheet-${a.id}`} aria-label={a.label} />)}
+    <p class="answers">{after.map((a) => <label for={`sheet-${a.id}`}>{a.label}</label>)}</p>
+    <div class="then" aria-live="polite">{after.map((a) => <p class={`t-${a.id}`}>{a.then}</p>)}</div>
+  </fieldset>
+</form>
+
+<style>
+  .sheet { padding: clamp(1.375rem, 3vw, 2.5rem); background: #fff; border-radius: 3px; box-shadow: var(--shadow-page); }
+  h3 { max-width: 18em; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.2; }
+  header p { max-width: 36em; margin-top: .625rem; color: var(--ink-2); }
+  .goal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 2.5rem; margin-top: 1.5rem; padding-block: 1.125rem; border-block: 1px solid var(--line); }
+  dt { font-weight: 600; }
+  dd { margin-top: .25rem; color: var(--ink-2); }
+  table { width: 100%; margin-top: .75rem; border-collapse: collapse; }
+  th, td { padding: .5625rem 1rem .5625rem 0; text-align: start; font-weight: 400; vertical-align: baseline; }
+  thead th { color: var(--ink-3); }
+  tbody tr > * { border-top: 1px solid var(--line-2); }
+  tbody th { width: 46%; }
+  td span { display: block; color: var(--ink-2); }
+  td:last-child { width: 1%; padding-inline-end: 0; white-space: nowrap; font-weight: 500; }
+  td .sq { margin-inline-end: .5rem; }
+  .is-no td { font-weight: 500; }
+  .is-no td span { font-weight: 400; }
+  .why { max-width: 44em; margin-top: 1.25rem; color: var(--ink-2); }
+  .why b { color: var(--ink); font-weight: 600; }
+  .ask { position: relative; margin-top: 1.5rem; padding: 1.25rem 1.375rem 1.375rem; }
+  legend { float: left; width: 100%; display: flex; align-items: baseline; gap: .625rem; font-weight: 600; }
+  .ask input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .answers { clear: both; margin-top: 0; padding-top: .875rem; }
+  .answers label { min-height: 2.75rem; padding-inline: 1.125rem; background: #fff !important; color: var(--ink) !important; box-shadow: inset 0 0 0 1px rgb(10 20 24 / .22) !important; cursor: pointer; transition: background-color .18s ease-out, box-shadow .18s ease-out; }
+  .answers label:hover { box-shadow: inset 0 0 0 1px var(--ink) !important; }
+  .then p { display: none; margin-top: .875rem; color: var(--ink-2); }
+  #sheet-start:checked ~ .answers [for='sheet-start'], #sheet-again:checked ~ .answers [for='sheet-again'], #sheet-stop:checked ~ .answers [for='sheet-stop'] { background: var(--ink) !important; color: #fff !important; box-shadow: none !important; }
+  #sheet-start:checked ~ .then .t-start, #sheet-again:checked ~ .then .t-again, #sheet-stop:checked ~ .then .t-stop { display: block; }
+  #sheet-start:focus-visible ~ .answers [for='sheet-start'], #sheet-again:focus-visible ~ .answers [for='sheet-again'], #sheet-stop:focus-visible ~ .answers [for='sheet-stop'] { outline: 2px solid var(--ink); outline-offset: 3px; }
+  @media (max-width: 47.99rem) {
+    .sheet { margin-inline: calc(-1 * var(--gutter) + .5rem); padding: 1.375rem 1.125rem 1.125rem; }
+    .goal { grid-template-columns: minmax(0, 1fr); }
+    tbody th { width: 42%; }
+    th, td { padding-inline-end: .75rem; }
+    .ask { margin-inline: -.375rem; padding: 1.125rem; }
+  }
+</style>

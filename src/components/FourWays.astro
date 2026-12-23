@@ -1,0 +1,129 @@
+---
+/**
+ * Which of these do you need? Four ways to give a job to a machine, the cheapest first. The visitor chooses a job, and the
+ * thread runs from the left and ends at the first way that is enough. The table itself always stands there in full.
+ * Radio buttons and CSS; no script.
+ */
+const jobs = [
+  { id: 'manuals', label: 'Answer questions from our manuals' },
+  { id: 'orders', label: 'Take orders from emails' },
+  { id: 'parts', label: 'Say which part a customer means' },
+  { id: 'invoices', label: 'Enter invoices that come as one kind of file' },
+] as const;
+type Job = (typeof jobs)[number]['id'];
+/** What each way says to each job: not enough and why, or enough and why. No word means: not needed any more. */
+const ways: { name: string; no?: Partial<Record<Job, string>>; yes?: Partial<Record<Job, string>>; right: string; wrong: string; needs: string; change: string }[] = [
+  {
+    name: 'Ordinary software',
+    no: { manuals: 'Everybody asks in other words.', orders: 'Every email looks different.', parts: 'Nobody can write down the rule.' },
+    yes: { invoices: 'Every file has the same fields.' },
+    right: 'the rule can be written down, and it stays the same.',
+    wrong: 'every paper looks different, or people write in their own words.',
+    needs: 'the rules from you.', change: 'somebody changes the program.',
+  },
+  {
+    name: 'A general model with your documents',
+    no: { orders: 'It reads the order, but it does nothing with it.', parts: 'The names stand in no document.' },
+    yes: { manuals: 'The answer stands in the manual.' },
+    right: 'the answer stands in a document and only has to be found.',
+    wrong: 'it stands nowhere, because your people have it in their heads.',
+    needs: 'the documents, in their newest version.', change: 'you put in the new document.',
+  },
+  {
+    name: 'A trained model',
+    no: { orders: 'It would read better, but the typing stays with you.' },
+    yes: { parts: 'Your people know it, and it learns it from them.' },
+    right: 'your people know it from many cases, and nobody can say the rule.',
+    wrong: 'there are few examples, or your people don’t agree.',
+    needs: 'papers of the past, and what your people made of them.', change: 'it is trained again, with new examples.',
+  },
+  {
+    name: 'An agent',
+    yes: { orders: 'It reads, looks up, fills in, and asks you.' },
+    right: 'the job is several steps in several programs.',
+    wrong: 'a mistake can’t be taken back, and nobody would see it.',
+    needs: 'a way into your programs, with few rights, and a person it may ask.', change: 'you change what it may do.',
+  },
+];
+---
+<form class="win four" aria-label="Four ways to give a job to a machine">
+  {jobs.map((j, i) => <input type="radio" name="job" id={`job-${j.id}`} checked={i === 0} aria-label={j.label} />)}
+  <div class="jobs">
+    <p>Choose a job. The line ends where it is enough.</p>
+    <div>{jobs.map((j) => <label for={`job-${j.id}`}>{j.label}</label>)}</div>
+  </div>
+  <div class="ways4">
+    {ways.map((w) => (
+      <section class:list={['w', ...jobs.map((j) => `${w.no?.[j.id] ? 'no' : w.yes?.[j.id] ? 'yes' : 'late'}-${j.id}`)]}>
+        <h2>{w.name}</h2>
+        <div class="says" aria-live="polite">
+          {jobs.map((j) => {
+            const no = w.no?.[j.id], yes = w.yes?.[j.id];
+            return <p class={`v v-${j.id}`}>{no ? <><b>Not enough.</b> {no}</> : yes ? <><b>Enough.</b> {yes}</> : 'Not needed.'}</p>;
+          })}
+        </div>
+        <p><b>Right when</b> {w.right}</p>
+        <p><b>Wrong when</b> {w.wrong}</p>
+        <p><b>It needs</b> {w.needs}</p>
+        <p><b>When things change,</b> {w.change}</p>
+      </section>
+    ))}
+  </div>
+</form>
+
+<style>
+  .four { position: relative; }
+  .four > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .jobs { padding: 1.5rem 1.75rem 1.75rem; }
+  .jobs p { color: var(--ink-2); }
+  .jobs div { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .875rem; }
+  .jobs label { display: flex; align-items: center; min-height: 2.75rem; padding: .375rem 1rem; border-radius: var(--r); box-shadow: inset 0 0 0 1px #7d898e; line-height: 1.3; cursor: pointer; transition: background-color .18s ease-out, box-shadow .18s ease-out, color .18s ease-out; }
+  .jobs label:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+
+  .ways4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); padding-block: .5rem 1.75rem; }
+  .w { position: relative; display: grid; grid-row: span 6; grid-template-rows: subgrid; gap: 0; padding: 2.25rem 1.5rem 0 1.75rem; transition: color .25s ease-out; }
+  .w + .w { border-inline-start: 1px solid var(--line-2); }
+  h2 { max-width: 10em; padding-bottom: .75rem; font-size: 1.375rem; line-height: 1.2; letter-spacing: -.02em; }
+  .w > p { padding-block: .75rem; border-top: 1px solid var(--line-2); color: var(--ink-2); transition: color .25s ease-out; }
+  .w > p b { color: var(--ink); font-weight: 600; transition: color .25s ease-out; }
+
+  /* the thread: a line over each way that is passed, a full square where it ends */
+  .w::before { content: ''; position: absolute; left: 0; right: 0; top: .875rem; height: 1.5px; background: var(--line); }
+  .w::after { content: ''; position: absolute; left: 1.75rem; top: .5rem; width: .75rem; height: .75rem; border-radius: 1.5px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+  .says { min-height: 4.5rem; padding-bottom: 1rem; }
+  .v { display: none; max-width: 17em; color: var(--ink-2); }
+  .v b { color: var(--ink); font-weight: 600; }
+
+  #job-manuals:checked ~ .ways4 .v-manuals, #job-orders:checked ~ .ways4 .v-orders, #job-parts:checked ~ .ways4 .v-parts, #job-invoices:checked ~ .ways4 .v-invoices { display: block; }
+  #job-manuals:checked ~ .jobs [for='job-manuals'], #job-orders:checked ~ .jobs [for='job-orders'], #job-parts:checked ~ .jobs [for='job-parts'], #job-invoices:checked ~ .jobs [for='job-invoices'] { background: var(--ink); color: #fff; box-shadow: none; }
+  #job-manuals:focus-visible ~ .jobs [for='job-manuals'], #job-orders:focus-visible ~ .jobs [for='job-orders'], #job-parts:focus-visible ~ .jobs [for='job-parts'], #job-invoices:focus-visible ~ .jobs [for='job-invoices'] { outline: 2px solid var(--ink); outline-offset: 3px; }
+  /* passed */
+  #job-manuals:checked ~ .ways4 .no-manuals::before, #job-orders:checked ~ .ways4 .no-orders::before, #job-parts:checked ~ .ways4 .no-parts::before, #job-invoices:checked ~ .ways4 .no-invoices::before { background: var(--petrol); }
+  #job-manuals:checked ~ .ways4 .no-manuals::after, #job-orders:checked ~ .ways4 .no-orders::after, #job-parts:checked ~ .ways4 .no-parts::after, #job-invoices:checked ~ .ways4 .no-invoices::after { box-shadow: inset 0 0 0 1.5px var(--petrol); }
+  /* enough: here it ends */
+  #job-manuals:checked ~ .ways4 .yes-manuals::before, #job-orders:checked ~ .ways4 .yes-orders::before, #job-parts:checked ~ .ways4 .yes-parts::before, #job-invoices:checked ~ .ways4 .yes-invoices::before { background: linear-gradient(90deg, var(--petrol) 2.25rem, var(--line) 0); }
+  #job-manuals:checked ~ .ways4 .yes-manuals::after, #job-orders:checked ~ .ways4 .yes-orders::after, #job-parts:checked ~ .ways4 .yes-parts::after, #job-invoices:checked ~ .ways4 .yes-invoices::after { top: .3125rem; width: 1.125rem; height: 1.125rem; border-radius: 2px; background: var(--petrol); box-shadow: none; }
+  /* what comes after it is not needed */
+  #job-manuals:checked ~ .ways4 .late-manuals, #job-orders:checked ~ .ways4 .late-orders, #job-parts:checked ~ .ways4 .late-parts, #job-invoices:checked ~ .ways4 .late-invoices { color: var(--ink-3); }
+  #job-manuals:checked ~ .ways4 .late-manuals b, #job-orders:checked ~ .ways4 .late-orders b, #job-parts:checked ~ .ways4 .late-parts b, #job-invoices:checked ~ .ways4 .late-invoices b { color: var(--ink-3); font-weight: 500; }
+
+  @media (max-width: 74.99rem) {
+    .ways4 { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; row-gap: 1.5rem; }
+    .w { grid-template-rows: subgrid; }
+    .w:nth-child(3) { border-inline-start: 0; }
+  }
+  @media (max-width: 47.99rem) {
+    .four { margin-inline: calc(-1 * var(--gutter) + .5rem); }
+    .jobs { padding: 1.125rem; }
+    .jobs label { width: 100%; }
+    .ways4 { display: block; padding-block: 0 .5rem; }
+    .w { display: block; padding: .5rem 1.125rem 1.75rem 2.75rem; }
+    .w + .w { border-inline-start: 0; }
+    .w::before { left: 1.4375rem; right: auto; top: 1rem; bottom: -1rem; width: 1.5px; height: auto; }
+    .w:last-child::before { bottom: auto; height: 0; }
+    .w::after { left: 1.125rem; top: .875rem; }
+    .says { min-height: 0; padding-bottom: .875rem; }
+    #job-manuals:checked ~ .ways4 .yes-manuals::before, #job-orders:checked ~ .ways4 .yes-orders::before, #job-parts:checked ~ .ways4 .yes-parts::before, #job-invoices:checked ~ .ways4 .yes-invoices::before { background: var(--line); }
+    #job-manuals:checked ~ .ways4 .yes-manuals::after, #job-orders:checked ~ .ways4 .yes-orders::after, #job-parts:checked ~ .ways4 .yes-parts::after, #job-invoices:checked ~ .ways4 .yes-invoices::after { left: .9375rem; top: .75rem; }
+  }
+</style>
