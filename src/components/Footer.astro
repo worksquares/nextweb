@@ -1,50 +1,30 @@
 ---
-import Mark from './Mark.astro';
+import Logo from './Logo.astro';
 import { COMPANY, LEGAL, NAV } from '../lib/site';
 const { address } = COMPANY;
+// the legal pages exist as soon as their texts do
+const there = Object.keys(import.meta.glob('../legal/*.html')).map((f) => f.split('/').pop()!.replace('.html', ''));
+const legal = LEGAL.filter(({ href }) => there.includes(href.split('/')[2]));
 ---
 <footer class="foot">
-  <div class="wrap grid">
-    <div class="who">
-      <a class="brand" href="/" aria-label="Digisquares, home"><Mark size={56} /></a>
-      <p>
-        <strong>{COMPANY.legalName}</strong><br />
-        {address.street}<br />
-        {address.city} {address.postcode}, {address.region}, {address.country}
-      </p>
-    </div>
-    <nav aria-label="Pages">
-      <ul>
-        {NAV.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
-        <li><a href="/contact/">Contact</a></li>
-      </ul>
-    </nav>
-    <nav aria-label="Legal">
-      <ul>
-        {LEGAL.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
-      </ul>
-    </nav>
-    <p class="last">
-      <span>CIN {COMPANY.cin}</span>
-      <span>This site sets no cookies.</span>
-    </p>
+  <div class:list={['in', !legal.length && 'three']}>
+    <a class="brand" href="/" aria-label="Digisquares, home"><Logo /></a>
+    <p>{COMPANY.legalName}<br />{address.street}<br />{address.city} {address.postcode}, {address.region}, {address.country}</p>
+    <nav aria-label="Pages">{NAV.map(({ href, label }) => <a href={href}>{label}</a>)}<a href="/contact/">Contact</a></nav>
+    {legal.length > 0 && <nav aria-label="Legal">{legal.map(({ href, label }) => <a href={href}>{label}</a>)}</nav>}
+    <p class="last"><span>A private limited company since {COMPANY.foundedInWords}. CIN {COMPANY.cin}</span><span>This site sets no cookies.</span></p>
   </div>
 </footer>
 
 <style>
-  .foot { background: #000; color: #fff; padding-block: clamp(3.5rem, 6vw, 6rem) 2rem; }
-  .foot :focus-visible { outline-color: #fff; }
-  .foot ::selection { background: #fff; color: #000; }
-  .grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr); gap: 3rem 2rem; }
-  .who { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
-  .brand { display: block; }
-  .who p { line-height: 1.55; }
-  strong { font-weight: 600; }
-  nav a { display: inline-block; padding-block: .3125rem; text-decoration: none; }
-  nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
-  .last { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-top: 1.5rem; border-top: 1px solid #3a3a3a; font-size: 1rem; color: #c4c4c4; }
-  @media (max-width: 47.99rem) {
-    .grid { grid-template-columns: 1fr 1fr; }
-    .who { grid-column: 1 / -1; }
-  }
+  .foot { background: #fff; }
+  .in { display: grid; grid-template-columns: minmax(0, 22fr) minmax(0, 19fr) minmax(0, 11fr) minmax(0, 9fr); gap: 2.5rem 1.5rem; padding-block: 4rem 2rem; color: var(--ink-2); font-size: 1rem; line-height: 1.6; }
+  .three { grid-template-columns: minmax(0, 24fr) minmax(0, 26fr) minmax(0, 11fr); }
+  .brand { align-self: start; }
+  .brand :global(svg) { display: block; width: auto; }
+  nav a { display: block; width: fit-content; padding-block: .1875rem; text-decoration: none; }
+  nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .4em; }
+  .last { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line-2); color: var(--ink-3); }
+  @media (max-width: 74.99rem) { .in { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 47.99rem) { .brand, .in > p { grid-column: 1 / -1; } }
 </style>

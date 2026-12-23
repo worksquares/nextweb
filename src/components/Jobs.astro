@@ -1,0 +1,98 @@
+---
+/**
+ * Six jobs of an agent, step by step. Radio buttons choose the job; no script is needed. Without styles, all six stand
+ * one below the other. A copper square is the place where a person decides.
+ */
+type Step = [what: string, more: string, you?: true];
+const jobs: { id: string; name: string; asks: string; steps: Step[] }[] = [
+  { id: 'invoice', name: 'An incoming invoice', asks: 'From the mailbox into the accounts.', steps: [
+    ['Reads the invoice', 'as it came: an email, a scan or a photograph.'],
+    ['Finds the order', 'and the note of the goods that came in.'],
+    ['Compares', 'pieces, prices and tax, line by line.'],
+    ['You decide', 'when a price differs: pay as ordered, pay as billed, or ask purchasing.', true],
+    ['Enters it', 'in the accounts, with the invoice attached.'],
+  ] },
+  { id: 'support', name: 'A support email', asks: '“Pump 2214 loses pressure after an hour.”', steps: [
+    ['Reads the question', 'and finds the pump: delivered in 2018.'],
+    ['Looks in your manual', 'and finds page 31: until 2019 this type had another seal.'],
+    ['Writes the reply', 'with the page, the part number and the price of the seal.'],
+    ['You decide', 'if it goes out like that. In the first weeks a person reads every reply.', true],
+    ['Files it', 'with the customer, so that the next question starts there.'],
+  ] },
+  { id: 'quote', name: 'A quote', asks: '“Please quote 40 pumps, bronze impeller, delivery to Erode.”', steps: [
+    ['Reads the enquiry', 'and finds the customer and their terms.'],
+    ['Takes the prices', 'from today’s list, not from the last quote.'],
+    ['Asks the stock', '28 are there, 12 come in three weeks.'],
+    ['You decide', 'on the discount. Last time it was 4 per cent.', true],
+    ['Writes the quote', 'in your own layout, ready to send.'],
+  ] },
+  { id: 'month', name: 'A month-end check', asks: 'The bank statement against the ledger.', steps: [
+    ['Matches the payments', '412 of 418 agree.'],
+    ['Lists the other six', 'each with the reason and its best guess.'],
+    ['You decide', 'on those six, one by one.', true],
+    ['Writes the note', 'for the file: what was checked, what was open, who decided.'],
+  ] },
+  { id: 'phone', name: 'A question by phone', asks: 'In Tamil, in English or in German.', steps: [
+    ['Answers', 'in the language of the caller, and says that it is a machine.'],
+    ['Finds the order', 'by name or number, and says where it is.'],
+    ['Writes down', 'who called, what they asked and what they were told.'],
+    ['A person takes over', 'when it is a complaint, or when the caller asks for one.', true],
+  ] },
+  { id: 'report', name: 'A weekly report', asks: 'Every Friday, before the meeting.', steps: [
+    ['Takes the figures', 'from the systems they stand in.'],
+    ['Writes what changed', 'and why, and names the source of every figure.'],
+    ['Marks', 'what it cannot explain, instead of guessing.'],
+    ['You decide', 'what stays, what goes and who gets it.', true],
+  ] },
+];
+---
+<form class="win jobs">
+  {jobs.map((j, i) => <input type="radio" name="job" id={`job-${j.id}`} checked={i === 0} aria-label={j.name} />)}
+  <div class="pick">
+    <p>Six jobs</p>
+    {jobs.map((j) => <label for={`job-${j.id}`}>{j.name}</label>)}
+  </div>
+  <div class="show">
+    {jobs.map((j) => (
+      <section class={`job-${j.id}`} aria-label={j.name}>
+        <h3>{j.name}</h3>
+        <p>{j.asks}</p>
+        <ol>{j.steps.map(([what, more, you]) => <li class:list={[you && 'you']}><i class="sq"></i><p><b>{what}</b> {more}</p></li>)}</ol>
+      </section>
+    ))}
+  </div>
+</form>
+
+<style>
+  .jobs { position: relative; display: grid; grid-template-columns: minmax(0, 19fr) minmax(0, 42fr); overflow: hidden; }
+  .jobs > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .pick { display: flex; flex-direction: column; padding: 1.25rem .75rem; background: var(--mist); border-inline-end: 1px solid var(--line-2); }
+  .pick p { padding: .25rem .875rem .75rem; font-weight: 600; }
+  .pick label { display: flex; align-items: center; min-height: 2.75rem; padding-inline: .875rem; border-radius: var(--r); color: var(--ink-2); font-size: 1.0625rem; cursor: pointer; transition: color .18s ease-out; }
+  .pick label:hover { color: var(--ink); }
+  .show { display: grid; }
+  .show > section { grid-area: 1 / 1; padding: 1.75rem 2rem 1.5rem; visibility: hidden; opacity: 0; }
+  h3 { font-size: 1.5rem; }
+  h3 + p { margin-top: .375rem; color: var(--ink-3); font-size: 1.0625rem; }
+  ol { margin-top: 1.5rem; }
+  li { display: grid; grid-template-columns: .75rem minmax(0, 1fr); gap: 1rem; align-items: baseline; padding-block: .875rem; border-top: 1px solid var(--line-2); font-size: 1.0625rem; color: var(--ink-2); }
+  li b { color: var(--ink); }
+  li.you { margin-inline: -1rem; padding-inline: 1rem; background: var(--glow); border-top-color: transparent; border-radius: 4px; color: var(--ink); }
+  li.you b { color: var(--copper); }
+  li.you + li { border-top-color: transparent; }
+  .jobs > input:nth-of-type(1):checked ~ .show > section:nth-child(1), .jobs > input:nth-of-type(2):checked ~ .show > section:nth-child(2), .jobs > input:nth-of-type(3):checked ~ .show > section:nth-child(3), .jobs > input:nth-of-type(4):checked ~ .show > section:nth-child(4), .jobs > input:nth-of-type(5):checked ~ .show > section:nth-child(5), .jobs > input:nth-of-type(6):checked ~ .show > section:nth-child(6) { visibility: visible; opacity: 1; }
+  .jobs > input:nth-of-type(1):checked ~ .pick label:nth-of-type(1), .jobs > input:nth-of-type(2):checked ~ .pick label:nth-of-type(2), .jobs > input:nth-of-type(3):checked ~ .pick label:nth-of-type(3), .jobs > input:nth-of-type(4):checked ~ .pick label:nth-of-type(4), .jobs > input:nth-of-type(5):checked ~ .pick label:nth-of-type(5), .jobs > input:nth-of-type(6):checked ~ .pick label:nth-of-type(6) { background: #fff; box-shadow: 0 0 0 1px var(--line-2), 0 1px 2px rgb(3 22 28 / .06); color: var(--ink); font-weight: 500; }
+  .jobs > input:nth-of-type(1):focus-visible ~ .pick label:nth-of-type(1), .jobs > input:nth-of-type(2):focus-visible ~ .pick label:nth-of-type(2), .jobs > input:nth-of-type(3):focus-visible ~ .pick label:nth-of-type(3), .jobs > input:nth-of-type(4):focus-visible ~ .pick label:nth-of-type(4), .jobs > input:nth-of-type(5):focus-visible ~ .pick label:nth-of-type(5), .jobs > input:nth-of-type(6):focus-visible ~ .pick label:nth-of-type(6) { outline: 2px solid var(--ink); outline-offset: 1px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .show > section { transition: opacity .25s ease-out; }
+  }
+  @media (max-width: 61.99rem) { .jobs { grid-template-columns: minmax(0, 14fr) minmax(0, 30fr); } .show > section { padding-inline: 1.5rem; } }
+  @media (max-width: 47.99rem) {
+    .jobs { grid-template-columns: minmax(0, 1fr); margin-inline: calc(-1 * var(--gutter) + .5rem); }
+    .pick { flex-flow: row wrap; gap: .5rem; padding: 1rem .875rem; border-inline-end: 0; border-bottom: 1px solid var(--line-2); }
+    .pick p { display: none; }
+    .pick label { padding-inline: .75rem; box-shadow: inset 0 0 0 1px var(--line); font-size: 1rem; }
+    .show > section { padding: 1.25rem 1.125rem .75rem; }
+    li.you { margin-inline: -.625rem; padding-inline: .625rem; }
+  }
+</style>

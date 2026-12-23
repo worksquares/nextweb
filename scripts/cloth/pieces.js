@@ -1,0 +1,45 @@
+// The pieces of the cloth which the site shows as pictures and films only. The one on the home page's first screen is drawn
+// live as well and lies in src/cloth/weave.js. Every piece is the same silk under the same lamps: only the place one looks
+// at, how near, and how calm the wave is, change. draw.mjs makes the files from this list.
+import { CUTS, LOOSE, SCENE, see } from '../../src/cloth/weave.js';
+
+const closed = { ...LOOSE, edge: [[0, -3], [1, -3]], groups: [], clear: [] }; // no edge in the picture: every square in its place
+/** where: [width / height, units across, right, up]; change: 'path in SCENE': value */
+const piece = ([aspect, across, x, y], change = {}, loose = {}) => {
+  const S = structuredClone(SCENE); S.grade.grain = 0;
+  for (const [path, value] of Object.entries(change)) { const k = path.split('.'); let o = S; while (k.length > 1) o = o[k.shift()]; o[k[0]] = value; }
+  return { S, cut: { aspect, camera: see(aspect, across, x, y), loose: { ...closed, ...loose } } };
+};
+const calm = { 'waves.0.amp': 3, 'waves.1.amp': 6 }, slow = { 'waves.0.amp': 4, 'waves.1.amp': 9 };
+const curtain = { 'cloth.dir': -12, 'cloth.len': 13, 'waves.0.amp': 4, 'waves.1.amp': 8, 'waves.1.dir': 4 }, across = { 'cloth.dir': -70, 'cloth.len': 11, 'waves.0.amp': 4, 'waves.1.amp': 8 };
+const coming = { scale: 13, whole: 0.7, fade: 1.1, spread: 0.3, rough: 1.1 };
+const leaving = { 'waves.0.amp': 2.5, 'waves.1.amp': 5, 'lift.group': 1.35, 'lift.rise': 0.25, 'lift.stay': 0.55, 'lift.fall': 0.85 }, alone = { open: 14, curl: 6, spin: 46, shrink: 0 };
+const near = (it, lens) => { it.cut.camera.lens = lens; return it; };
+const still = structuredClone(SCENE); still.grade.grain = 0;
+
+export const PIECES = {
+  'home-wide': { S: still, cut: CUTS.wide },
+  'home-middle': { S: still, cut: CUTS.middle },
+  'home-hand': { S: still, cut: CUTS.hand },
+  // behind the promises: the shade of the cloth, with one golden ridge at its side
+  'shade-wide': piece([1.6, 12.5, 15.5, -2.8], calm),
+  'shade-hand': piece([1, 7.5, 16, -4.2], calm),
+  // the end of the home page: near, golden, whole
+  'whole-wide': piece([3.2, 12.5, -1.2, -3.6], slow),
+  'whole-hand': piece([1.6, 7, 0.5, -3.6], slow),
+  // AI agents: row beside row, in folds like a curtain's
+  'agents-wide': piece([3, 15, 4, 2.5], curtain),
+  'agents-hand': piece([1.4, 8, 3, 2.5], curtain),
+  // custom AI training: from loose to ordered
+  'training-wide': piece([3, 16, -3, 1.5], slow, { ...coming, edge: [[-0.2, 1.35], [0.1, 0.95], [0.3, 0.55], [0.5, 0.05], [0.6, -0.25]], groups: [[0.12, 0.6, 1.2, 1.1], [0.3, 0.3, 3.6, 1], [0.05, 0.85, 6.2, 1.1], [0.4, 0.1, 8.4, 1], [0.2, 0.5, 11, 1]] }),
+  'training-hand': piece([1.4, 9, -5, -0.5], slow, { ...coming, edge: [[-0.2, 1.2], [0.1, 0.86], [0.4, 0.52], [0.8, 0.12], [1, -0.1]], groups: [[0.2, 0.6, 1.2, 0.9], [0.5, 0.3, 5, 0.9], [0.1, 0.8, 9, 0.9]] }),
+  // DataSquares: the same cloth across, mostly in the shade
+  'datasquares-wide': piece([3, 15, -4, -8], across),
+  'datasquares-hand': piece([1.4, 8, -1, -8.5], across),
+  // the company: so near that one sees the threads
+  'company-wide': near(piece([3, 3.6, -1.5, -3.4], { 'waves.0.amp': 2.5, 'waves.1.amp': 6 }), 0.16),
+  'company-hand': near(piece([1.4, 2.5, -1.7, -3.4], { 'waves.0.amp': 2.5, 'waves.1.amp': 6 }), 0.16),
+  // contact: one square leaves its place in the whole cloth, and finds it again
+  'contact-wide': near(piece([3, 6, -2.5, -3.1], leaving, { ...alone, lone: [0.64, 0.68, 13], wind: [0.06, 0.2, -0.12], part: 0.1 }), 0.18),
+  'contact-hand': near(piece([1.4, 4.2, -2.9, -3], leaving, { ...alone, lone: [0.6, 0.64, 13], wind: [0.05, 0.3, -0.18], part: 0.14 }), 0.18),
+};

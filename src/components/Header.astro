@@ -1,62 +1,41 @@
 ---
-import Mark from './Mark.astro';
+import Logo from './Logo.astro';
 import { NAV } from '../lib/site';
 const here = Astro.url.pathname;
+const now = (href: string) => (here === href ? 'page' as const : undefined);
 ---
-<header class="top wrap">
-  <a class="brand" href="/" aria-label="Digisquares, home" aria-current={here === '/' ? 'page' : undefined}>
-    <Mark size={40} />
-    <span aria-hidden="true">DIGISQUARES</span>
-  </a>
-  <nav class="wide" aria-label="Main">
-    <ul>
-      {NAV.map(({ href, label, away }) => (
-        <li>
-          <a href={href} aria-current={here === href ? 'page' : undefined}>
-            {label}{away && <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 1h8v8M11 1 1 11" fill="none" stroke="currentColor" stroke-width="2"/></svg>}
-          </a>
-        </li>
-      ))}
-    </ul>
+<header class="top">
+  <a class="brand" href="/" aria-label="Digisquares, home" aria-current={now('/')}><Logo /></a>
+  <nav class="links" aria-label="Main">
+    {NAV.map(({ href, label }) => <a href={href} aria-current={now(href)}>{label}</a>)}
   </nav>
-  <a class="btn contact" href="/contact/" aria-current={here === '/contact/' ? 'page' : undefined}>Contact</a>
-  <details class="narrow">
-    <summary><span>Menu</span></summary>
+  <a class="btn paper" href="/contact/" aria-current={now('/contact/')}>Contact</a>
+  <details class="menu">
+    <summary>Menu</summary>
     <nav aria-label="Main">
-      <ul>
-        {NAV.map(({ href, label }) => <li><a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a></li>)}
-        <li><a href="/contact/" aria-current={here === '/contact/' ? 'page' : undefined}>Contact</a></li>
-      </ul>
+      {NAV.map(({ href, label }) => <a href={href} aria-current={now(href)}>{label}</a>)}
+      <a href="/contact/" aria-current={now('/contact/')}>Contact</a>
     </nav>
   </details>
 </header>
 
 <style>
-  .top { position: relative; z-index: 5; display: flex; align-items: center; gap: 2rem; min-height: 5.5rem; }
-  .brand { display: flex; align-items: center; gap: .75rem; margin-inline-end: auto; text-decoration: none; font-size: 1.5rem; font-weight: 600; font-stretch: 112%; letter-spacing: .005em; line-height: 1; }
-  /* Capitals have no descenders: a hair lower, and they stand in the middle of the mark. */
-  .brand span { padding-top: .1em; }
-
-  .wide ul { display: flex; gap: clamp(1.25rem, 2.2vw, 2.25rem); }
-  .wide a { display: inline-flex; align-items: center; gap: .45em; padding-block: .75rem; font-size: 1.0625rem; font-weight: 500; text-decoration: none; }
-  .wide a:hover, .wide a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .5em; }
-  .contact { min-height: 3rem; padding: .5rem 1.375rem; font-size: 1.0625rem; }
-
-  .narrow { display: none; }
-
-  @media (max-width: 61.99rem) {
-    .top { min-height: 4.5rem; gap: 1rem; }
-    .brand { font-size: 1.25rem; gap: .625rem; }
-    .brand :global(svg) { width: 2.125rem; height: 2.125rem; }
-    .wide, .contact { display: none; }
-    .narrow { display: block; }
-    summary { display: flex; align-items: center; min-height: 3rem; padding: .5rem 1rem; margin-inline-end: -1rem; font-weight: 600; cursor: pointer; list-style: none; }
+  .top { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; gap: clamp(1.5rem, 3.6vw, 3.25rem); height: 5rem; padding-inline: var(--gutter); }
+  .brand { flex: none; }
+  .brand :global(svg) { display: block; width: auto; }
+  .links { display: flex; gap: clamp(1.125rem, 2.2vw, 2rem); margin-inline-end: auto; }
+  .links a { font-size: 1rem; text-decoration: none; white-space: nowrap; }
+  .links a:hover, .links a[aria-current] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .45em; }
+  .top .btn { min-height: 2.75rem; padding-inline: 1.125rem; font-size: 1rem; }
+  .menu { display: none; }
+  @media (max-width: 47.99rem) {
+    .top { height: 4.25rem; justify-content: space-between; }
+    .links, .top > .btn { display: none; }
+    .menu { display: block; }
+    summary { display: flex; align-items: center; min-height: 2.75rem; margin-inline-end: -.75rem; padding-inline: .75rem; font-weight: 500; list-style: none; cursor: pointer; }
     summary::-webkit-details-marker { display: none; }
-    /* Closed, a square; open, a square in a square. */
-    summary::before { content: ''; width: 1rem; height: 1rem; margin-inline-end: .625rem; box-shadow: inset 0 0 0 2px var(--ink); }
-    details[open] summary::before { background: linear-gradient(var(--ink), var(--ink)) center / .375rem .375rem no-repeat; }
-    .narrow nav { position: absolute; inset: 100% 0 auto; background: var(--page); border-block: 2px solid var(--ink); padding: .75rem var(--gutter) 1.25rem; }
-    .narrow nav a { display: flex; align-items: center; min-height: 3.5rem; font-size: 1.5rem; font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--hair); }
-    .narrow li:last-child a { border: 0; }
+    .menu nav { position: absolute; inset: 4.25rem 0 auto; display: grid; padding: .5rem var(--gutter) 1.5rem; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px -20px rgb(3 22 28 / .3); }
+    .menu nav a { padding-block: .8125rem; border-top: 1px solid var(--line-2); font-size: 1.25rem; font-weight: 500; letter-spacing: -.015em; text-decoration: none; }
+    .menu nav a:first-child { border-top: 0; }
   }
 </style>

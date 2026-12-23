@@ -35,43 +35,33 @@ const wants = ['Custom AI training', 'An AI agent', 'DataSquares', 'Something el
     <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
   </div>
   <div class="wide end">
-    <button class="btn btn-act" type="submit">Send</button>
-    <p class="small quiet">We use what you write to answer you, and for nothing else.</p>
+    <button class="btn" type="submit">Send</button>
+    <p>We use what you write to answer you, and for nothing else.</p>
   </div>
 </form>
 
 <style>
-  .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.25rem; background: var(--sheet); padding: clamp(1.25rem, 3vw, 2.75rem); box-shadow: 0 1px 2px rgb(0 0 0 / .14), 0 10px 30px rgb(0 0 0 / .05); }
+  .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.25rem; padding: clamp(1.25rem, 2.8vw, 2.5rem); background: #fff; border-radius: 8px; box-shadow: var(--shadow-page); }
   .wide { grid-column: 1 / -1; }
-  .row label, legend { display: block; margin-bottom: .5rem; font-weight: 600; line-height: 1.3; }
-  .row input, textarea { display: block; width: 100%; min-height: 3.25rem; padding: .75rem .875rem; border: 2px solid var(--ink-2); border-radius: 0; background: var(--field); font-size: 1.125rem; line-height: 1.4; }
+  .row label, legend { display: block; margin-bottom: .5rem; font-weight: 500; line-height: 1.3; }
+  .row input, textarea { display: block; width: 100%; min-height: 3rem; padding: .625rem .875rem; border: 1px solid #7d898e; border-radius: var(--r); background: #fff; color: inherit; font: inherit; line-height: 1.45; transition: border-color .18s ease-out; }
   textarea { resize: vertical; }
   .row input:hover, textarea:hover { border-color: var(--ink); }
-  .row input:focus-visible, textarea:focus-visible { border-color: var(--ink); outline-offset: 3px; }
-
-  .wants { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row input:focus-visible, textarea:focus-visible { border-color: var(--ink); outline: 2px solid var(--ink); outline-offset: 0; border-radius: var(--r); }
+  .wants { display: flex; flex-wrap: wrap; gap: .5rem; }
   .wants div { position: relative; }
-  .wants div:nth-child(even) { margin-inline-start: -2px; }
-  .wants div:nth-child(n + 3) { margin-top: -2px; }
   .wants input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .wants label { display: flex; align-items: center; gap: .75rem; height: 100%; min-height: 3.25rem; padding: .625rem .875rem; border: 2px solid var(--ink-2); line-height: 1.25; cursor: pointer; font-weight: 500; }
-  .wants label::before { content: ''; flex: none; width: 1.25rem; height: 1.25rem; box-shadow: inset 0 0 0 2px var(--ink); }
-  .wants label:hover::before { background: linear-gradient(var(--ink), var(--ink)) center / .375rem .375rem no-repeat; }
-  .wants input:checked + label { font-weight: 700; }
-  .wants input:checked + label::before { background: linear-gradient(var(--ink), var(--ink)) center / .625rem .625rem no-repeat; }
-  .wants input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: 3px; position: relative; z-index: 1; }
-
+  .wants label { display: flex; align-items: center; gap: .625rem; min-height: 2.75rem; padding: .375rem 1rem .375rem .875rem; border-radius: var(--r); box-shadow: inset 0 0 0 1px #7d898e; cursor: pointer; transition: box-shadow .18s ease-out; }
+  .wants label::before { content: ''; flex: none; width: .75rem; height: .75rem; border-radius: 1.5px; box-shadow: inset 0 0 0 1.5px var(--ink-3); transition: box-shadow .18s ease-out; }
+  .wants label:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+  .wants input:checked + label { box-shadow: inset 0 0 0 1.5px var(--ink); font-weight: 500; }
+  .wants input:checked + label::before { box-shadow: inset 0 0 0 .5rem var(--petrol); }
+  .wants input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
   .trap { position: absolute; left: -100vw; width: 1px; height: 1px; overflow: hidden; }
-  .end { display: flex; align-items: center; gap: 1.25rem 1.75rem; }
-  .end .btn { flex: none; min-width: 10rem; }
-
+  .end { display: flex; align-items: center; gap: 1rem 1.5rem; color: var(--ink-3); font-size: 1rem; }
+  .end .btn { flex: none; min-width: 9rem; font-size: 1.0625rem; }
   @media (max-width: 47.99rem) {
-    .form { grid-template-columns: minmax(0, 1fr); margin-inline: calc(-1 * var(--m)); padding-inline: var(--m); }
+    .form { grid-template-columns: minmax(0, 1fr); margin-inline: calc(-1 * var(--gutter) + .5rem); }
     .end { flex-direction: column; align-items: stretch; }
-  }
-  @media (max-width: 29.99rem) {
-    .wants { grid-template-columns: minmax(0, 1fr); }
-    .wants div:nth-child(even) { margin-inline-start: 0; }
-    .wants div:nth-child(n + 2) { margin-top: -2px; }
   }
 </style>

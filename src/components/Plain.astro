@@ -1,0 +1,26 @@
+---
+/** A page with little to say: the answers of the form, and an address that isn't there. A piece of the cloth stands beside it, still. */
+import tiny from '../images/cloth/tiny.json';
+interface Props { title: string; piece: string }
+const { title, piece } = Astro.props;
+const files = import.meta.glob<string>('../images/cloth/*-1440.{avif,webp}', { eager: true, query: '?url', import: 'default' });
+const file = (type: string) => files[`../images/cloth/${piece}-wide-1440.${type}`];
+---
+<section class="in plain" aria-labelledby="title">
+  <h1 id="title">{title}</h1>
+  <div class="text"><slot /></div>
+</section>
+<picture class="strip" style={`background-image:url(${(tiny as Record<string, string>)[`${piece}-wide`]})`}>
+  <source type="image/avif" srcset={file('avif')} />
+  <img src={file('webp')} alt="" width="1440" height="480" />
+</picture>
+
+<style>
+  .plain { padding-top: clamp(8.5rem, 12.5vw, 12rem); padding-bottom: clamp(4rem, 7vw, 6.5rem); }
+  .plain h1 { max-width: 12em; }
+  .text { max-width: 34em; margin-top: 1.5rem; color: var(--ink-2); font-size: 1.1875rem; line-height: 1.5; }
+  .text :global(p + p) { margin-top: 1rem; }
+  .strip { display: block; aspect-ratio: 3; min-height: 14rem; background: center / cover no-repeat; }
+  .strip img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 47.99rem) { .plain { padding-top: 6.5rem; } }
+</style>

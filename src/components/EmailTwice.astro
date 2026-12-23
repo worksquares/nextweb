@@ -1,0 +1,47 @@
+---
+/** One email, read twice: by a general model, and by a model trained on this company. Both readings stand under the words. */
+type Reading = [state: 'yes' | 'no' | 'you', words: string];
+const line: { before?: string; said: string; after?: string; general: Reading; own: Reading; end?: string }[] = [
+  { before: 'Please send ', said: '40\u00a0nos', general: ['yes', '40 pieces'], own: ['yes', '40 pieces'] },
+  { before: 'of ', said: '2214-B', general: ['no', 'A part number. Of what?'], own: ['yes', 'Pump 2214, bronze impeller'] },
+  { before: 'with ', said: 'the old flange', general: ['no', 'Worn out, or an earlier type?'], own: ['yes', 'Drawing 7, made until 2019'] },
+  { before: 'to ', said: 'the Erode store', after: ',', general: ['no', 'A city in Tamil Nadu. Which address?'], own: ['yes', 'Customer 1187, second address'] },
+  { said: 'same price as last time', after: ',', general: ['no', 'Which price? Which time?'], own: ['you', '₹\u00a08,450 in October, ₹\u00a08,900 on today’s list.'], end: 'A person decides.' },
+  { said: 'before Pongal', after: '. Kumar', general: ['yes', 'The middle of January'], own: ['yes', 'Must leave here by 11 January'] },
+];
+const sign = { yes: 'sq', no: 'sq no', you: 'sq you' };
+---
+<figure class="mail" aria-labelledby="mail-name">
+  <figcaption id="mail-name"><span>One email, read twice:</span> <span class="g"><i class="sq no"></i>by a general model</span> <span class="o"><i class="sq"></i>by a model trained on this company</span></figcaption>
+  <ol>
+    {line.map((p) => (
+      <li>
+        <q>{p.before}<b>{p.said}</b>{p.after}</q>
+        <p class="g"><i class={sign[p.general[0]]}></i><span><span class="vh">General model: </span>{p.general[1]}</span></p>
+        <p class="o"><i class={sign[p.own[0]]}></i><span><span class="vh">Trained model: </span>{p.own[1]}{p.end && <em> {p.end}</em>}</span></p>
+      </li>
+    ))}
+  </ol>
+</figure>
+
+<style>
+  figcaption { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; color: var(--ink-3); }
+  figcaption .g, figcaption .o { display: inline-flex; align-items: baseline; gap: .625rem; }
+  figcaption .o { color: var(--ink); font-weight: 500; }
+  ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2.5rem, 4.2vw, 3.75rem) 0; margin-top: 2rem; }
+  li { display: grid; grid-template-rows: auto auto 1fr; align-content: start; padding-inline-end: 2rem; }
+  q { padding-bottom: 1.125rem; margin-inline-end: -2rem; border-bottom: 1px solid var(--line); font-size: clamp(1.625rem, 2.5vw, 2.25rem); line-height: 1.15; letter-spacing: -.028em; color: var(--ink-3); white-space: nowrap; }
+  q b { color: var(--ink); font-weight: 500; }
+  li p { display: grid; grid-template-columns: .75rem minmax(0, 1fr); gap: .75rem; align-items: baseline; }
+  li .g { margin-top: 1.125rem; color: var(--ink-3); }
+  li .g .sq:not(.no) { background: var(--ink-3); }
+  li .o { margin-top: .5rem; font-size: 1.1875rem; font-weight: 500; line-height: 1.35; letter-spacing: -.01em; }
+  em { color: var(--copper); }
+  @media (max-width: 74.99rem) { ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 47.99rem) {
+    figcaption { display: grid; }
+    ol { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+    li { padding-inline-end: 0; }
+    q { margin-inline-end: 0; padding-bottom: .875rem; font-size: 1.75rem; }
+  }
+</style>

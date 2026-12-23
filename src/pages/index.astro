@@ -1,180 +1,168 @@
 ---
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Papers from '../components/Papers.astro';
-import Paper from '../components/Paper.astro';
-import Email from '../components/Email.astro';
-import Agent from '../components/Agent.astro';
+import Cloth from '../components/Cloth.astro';
+import DayWindow from '../components/DayWindow.astro';
+import InvoiceAgent from '../components/InvoiceAgent.astro';
+import EmailTwice from '../components/EmailTwice.astro';
 import Steps from '../components/Steps.astro';
-import Product from '../components/Product.astro';
 import Promises from '../components/Promises.astro';
 import ContactForm from '../components/ContactForm.astro';
-import { paper } from '../lib/papers';
-import { COMPANY } from '../lib/site';
-
-const jobs = [
-  { picture: 'email', text: 'Answer a support email from your own manuals.' },
-  { picture: 'price', text: 'Prepare a quote from an enquiry.' },
-  { picture: 'books', text: 'Check the books at the end of the month.' },
-  { picture: 'phone', text: 'Take a phone question in Tamil or in German.' },
-  { picture: 'figures', text: 'Write the weekly report from the figures.' },
-];
+import dashboard from '../images/datasquares-orders.webp';
+import { COMPANY, DATASQUARES } from '../lib/site';
+const { address } = COMPANY;
+const places = ['Email', 'Spreadsheets', 'Accounts', 'Orders and stock', 'Documents', 'Phone'];
 ---
 <Base
   title="Digisquares: custom AI training and AI agents"
-  description="We build AI that knows your business: models trained on a company’s own documents, and agents that work in the systems it already has. We make DataSquares."
+  description="We build AI that knows your business: models trained on your own documents, and agents that work in the systems you already have."
 >
   <section class="first" aria-labelledby="first">
-    <div class="wrap words">
+    <Cloth name="home" first cover=".day" alt="A golden cloth of thousands of small silk squares, petrol in the shade of its folds. At its edge the squares are still loose." />
+    <div class="words">
       <h1 id="first">We build AI that knows your business.</h1>
-      <div class="under">
-        <p class="lead">The AI everyone uses has read the internet. It has never read your price list, your drawings or your customers’ emails. We train models on your own documents, and we build agents that work in the systems you already have.</p>
-        <p class="acts">
-          <a class="btn btn-act" href="#contact">Tell us about your case</a>
-          <a class="go" href="#agents">See an agent at work</a>
-        </p>
-      </div>
+      <p class="lead"><span>Models trained on your own documents.</span> <span>Agents that work in the systems you already have.</span></p>
+      <p class="ways"><a class="btn" href="#contact">Tell us about your case</a><a class="go" href="#agents">See an agent at work</a></p>
     </div>
-    <Papers />
+    <DayWindow />
   </section>
 
-  <section class="part wrap" aria-labelledby="training">
-    <div class="intro">
-      <h2 id="training">Custom AI training</h2>
-      <p class="lead">Every company has words that nobody outside understands. We train a model on your emails, documents and decisions, until it reads them as your own people do.</p>
-    </div>
-    <Email />
-    <div class="two">
+  <section class="places" aria-label="Where our agents work">
+    <p>Our agents work where your people work.</p>
+    <ul>{places.map((p) => <li>{p}</li>)}</ul>
+  </section>
+
+  <section class="part in agents" id="agents" aria-labelledby="h-agents">
+    <h2 id="h-agents">An agent does the whole job. <span>Where a person has to decide, it stops and asks.</span></h2>
+    <div class="more"><InvoiceAgent /></div>
+    <p class="note">This agent waits for your answer: try it. The invoice is made up, the sums are right. Copper marks the place where a person decides.</p>
+    <div class="rules">
+      <h3>What an agent may do is written down first. <span>It has the rights you give it and no others, it keeps a record of every step, and you can stop it at any moment.</span></h3>
       <div>
-        <h3>When it pays to train a model</h3>
-        <p>When the words, the documents or the judgement are your own. A trained model can sort incoming documents as you would, read the reports of your trade, and write in your tone, also in Tamil. It can be small enough to run on a machine inside your own building.</p>
+        <dl>
+          <div><dt><i class="sq"></i>Alone</dt><dd>Read an invoice, compare it with the order, enter it when the two agree.</dd></div>
+          <div><dt><i class="sq you"></i>Only with your yes</dt><dd>Pay another price. Write to a supplier.</dd></div>
+          <div><dt><i class="sq no"></i>Never</dt><dd>Change a supplier’s bank account.</dd></div>
+        </dl>
+        <p class="ways"><a class="go" href="/ai-agents/">AI agents, job by job</a></p>
       </div>
+    </div>
+  </section>
+
+  <section class="part mist" aria-labelledby="h-training">
+    <div class="in">
+      <h2 id="h-training">A general model has read the internet. <span>It has never read your price list, your drawings or your customers’ emails. So we train one on them.</span></h2>
+      <div class="more"><EmailTwice /></div>
+      <p class="note">We made this email up. People really do write like this.</p>
+      <div class="when">
+        <p><strong>When it pays.</strong> When the words, the documents or the judgement are your own. A trained model can be small enough to run on a machine inside your own building.</p>
+        <p><strong>When it does not.</strong> Often a general model with the right documents beside it is enough. If that is so, we tell you, and you don’t pay for training.</p>
+      </div>
+      <p class="ways"><a class="go" href="/custom-ai-training/">How we train a model on your data</a></p>
+    </div>
+  </section>
+
+  <section class="part in" aria-labelledby="h-how">
+    <h2 id="h-how">We start with one case. <span>Every step ends with a decision, and the decision is yours.</span></h2>
+    <div class="more"><Steps /></div>
+  </section>
+
+  <Promises />
+
+  <section class="part in own" aria-labelledby="h-own">
+    <div>
+      <h2 id="h-own">We also build a product of our own.</h2>
+      <p>DataSquares brings a company’s figures together in one place and puts an AI analyst beside them. It shows where every number comes from, and it changes nothing until a person approves.</p>
+      <p class="ways"><a class="go" href={DATASQUARES}>Go to datasquares.ai</a></p>
+    </div>
+    <figure>
+      <Picture src={dashboard} formats={['avif']} fallbackFormat="webp" widths={[560, 840, 1200, 1680]} sizes="(min-width: 90rem) 760px, (min-width: 62rem) 54vw, 90vw" quality={60} loading="lazy" decoding="async"
+        alt="A dashboard in DataSquares, “Orders and delivery”: 18.4K orders, 16.7K delivered, 94.6% on time, 2.3 days to deliver. Below, the hours in which orders come in, orders by region, and five carriers compared." />
+      <figcaption class="note">Figures of an example company.</figcaption>
+    </figure>
+  </section>
+
+  <section class="part mist" id="contact" aria-labelledby="h-contact">
+    <div class="in talk">
       <div>
-        <h3>When it does not</h3>
-        <p>Often a general model with the right documents beside it is enough. If that is so, we tell you, and you don’t pay for training.</p>
-        <p class="next"><a class="go" href="/custom-ai-training/">How we train a model on your data</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="part on-mat" aria-labelledby="agents">
-    <div class="wrap">
-      <div class="intro beside">
-        <h2 id="agents">AI agents</h2>
-        <p class="lead">An agent does a whole job, step by step, in the systems you already have. Where a person has to decide, it stops and asks. This one is waiting for you.</p>
-      </div>
-      <Agent />
-      <div class="two">
-        <div>
-          <h3>What it may do is written down first</h3>
-          <p>An agent has the rights you give it and no others. It keeps a record of every step, and you can stop it at any moment. The rules for the agent above could read:</p>
-          <dl class="may">
-            <div><dt><i class="sq" />Alone</dt><dd>Read an invoice, compare it with the order, enter it when the two agree.</dd></div>
-            <div><dt><i class="sq sq-you" />Only with your yes</dt><dd>Pay another price. Write to a supplier.</dd></div>
-            <div><dt><i class="sq sq-never" />Never</dt><dd>Change a supplier’s bank account.</dd></div>
-          </dl>
-        </div>
-        <div>
-          <h3>Other jobs for an agent</h3>
-          <ul class="jobs">{jobs.map((job) => <li><Paper paper={paper(job.picture)} />{job.text}</li>)}</ul>
-          <p class="next"><a class="go" href="/ai-agents/">AI agents, job by job</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="part wrap" aria-labelledby="how">
-    <div class="intro">
-      <h2 id="how">How we work</h2>
-      <p class="lead">We start with one case, in the middle, and work outwards. Every step ends with a decision, and the decision is yours.</p>
-    </div>
-    <Steps />
-  </section>
-
-  <Product />
-
-  <section class="part wrap" aria-labelledby="promises">
-    <Promises />
-  </section>
-
-  <section class="part on-mat" id="contact" aria-labelledby="write">
-    <div class="wrap ask">
-      <div>
-        <h2 id="write">Which job takes your people too long?</h2>
-        <p class="lead">Two or three sentences are enough. A person reads them and writes back to you.</p>
-        <p class="mailto"><a class="go" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p>
-        <address>
-          <strong>{COMPANY.legalName}</strong><br />
-          {COMPANY.address.street}<br />
-          {COMPANY.address.city} {COMPANY.address.postcode}<br />
-          {COMPANY.address.region}, {COMPANY.address.country}
-        </address>
+        <h2 id="h-contact">Which job takes your people too long?</h2>
+        <p class="say">Two or three sentences are enough. A person reads them and writes back to you.</p>
+        <p class="ways"><a class="go" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p>
+        <address>{COMPANY.legalName}<br />{address.street}<br />{address.city} {address.postcode}<br />{address.region}, {address.country}</address>
       </div>
       <ContactForm />
     </div>
   </section>
+
+  <div class="last"><Cloth name="whole" film alt="The same cloth, close: every square in its place." /></div>
 </Base>
 
 <style>
-  /* One square of the mat. On a wide screen the picture takes what the words leave of the first view. */
-  .first { --c: calc(100vw / 19.5); }
-  .words { padding-block: 1.25rem 2rem; }
-  .under { display: grid; gap: 1.5rem; margin-top: 1.25rem; }
-  .under .lead { font-size: 1.25rem; }
-  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+  /* the first screen: the words stand in the light, the window lies on the cloth */
+  .first { position: relative; aspect-ratio: 1440 / 1000; overflow: hidden; }
+  .words { position: absolute; left: var(--gutter); top: 14.4%; }
+  .lead { max-width: min(25em, 34vw); margin-top: 1.5rem; color: var(--ink-2); font-size: 1.3125rem; line-height: 1.42; letter-spacing: -.008em; text-wrap: balance; }
+  .lead span { display: block; }
+  .first :global(.day) { position: absolute; left: 41.6%; top: 31%; width: 53.4%; }
 
-  .intro { display: grid; gap: clamp(1rem, 1.8vw, 1.75rem); margin-bottom: clamp(2.5rem, 4.5vw, 4.5rem); }
-  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(2rem, 6vw, 6rem); margin-top: clamp(3.5rem, 6vw, 6rem); }
-  .two h3 { margin-bottom: .75rem; }
-  .two p { max-width: 34em; }
-  .next { margin-top: 1.5rem; font-size: 1.1875rem; }
+  .places { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 3rem; max-width: calc(var(--wide) + 2 * var(--gutter)); margin-inline: auto; padding: 2.75rem var(--gutter); }
+  .places p { color: var(--ink-2); font-size: 1.125rem; }
+  .places ul { display: flex; flex: 1 1 34rem; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.75rem; max-width: 52rem; }
+  .places li { font-size: 1.375rem; font-weight: 500; letter-spacing: -.02em; }
+  .agents { padding-top: clamp(3.5rem, 6vw, 5.5rem); }
 
-  .may { margin-top: 1.75rem; border-top: 2px solid var(--ink); }
-  .may div { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: .25rem 1.25rem; padding-block: .875rem; border-bottom: 1px solid var(--line-8); line-height: 1.4; }
-  .may dt { display: flex; gap: .75rem; font-weight: 700; }
-  .may i { margin-top: .22em; }
+  .rules { display: grid; grid-template-columns: minmax(0, 27fr) minmax(0, 34fr); gap: 2rem 0; margin-top: clamp(4rem, 7vw, 6.5rem); }
+  .rules h3 { padding-inline-end: 3rem; }
+  .rules > div { padding-inline-start: 1.75rem; }
+  .rules dl div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: .25rem 1.5rem; padding-block: 1.125rem; border-top: 1px solid var(--line); }
+  .rules dl div:last-child { border-bottom: 1px solid var(--line); }
+  .rules dt { display: flex; align-items: baseline; gap: .75rem; font-weight: 600; }
+  .rules dd { color: var(--ink-2); }
 
-  .jobs { margin-top: 1.25rem; }
-  .jobs li { display: flex; align-items: center; gap: 1.25rem; padding-block: .625rem; font-size: 1.25rem; font-weight: 500; line-height: 1.3; }
-  .jobs li:first-child { padding-top: 0; }
-  .jobs :global(.paper) { flex: none; width: 3.75rem; height: 3.75rem; transform: rotate(-3deg); }
-  .jobs li:nth-child(even) :global(.paper) { transform: rotate(4deg); }
-  .jobs li:nth-child(3) :global(.paper) { transform: rotate(-6deg); }
+  .when { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(2rem, 6vw, 6rem); margin-top: clamp(3.5rem, 6vw, 5.5rem); }
+  .when p { max-width: 27em; font-size: 1.25rem; line-height: 1.42; letter-spacing: -.01em; color: var(--ink-2); }
+  .when strong { font-weight: 500; color: var(--ink); }
 
-  .ask { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: start; }
-  .ask .lead { margin-top: 1.5rem; }
-  .mailto { margin-top: 2.5rem; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); }
-  address { margin-top: 1.75rem; font-style: normal; line-height: 1.55; }
-  address strong { font-weight: 600; }
+  .own { display: grid; grid-template-columns: minmax(0, 21fr) minmax(0, 32fr); gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: center; }
+  .own h2 { font-size: clamp(1.625rem, 2.4vw, 2.125rem); }
+  .own h2 + p { max-width: 30em; margin-top: 1.25rem; color: var(--ink-2); }
+  .own :global(img) { border-radius: 8px; box-shadow: var(--shadow-page); }
+  .own .note { margin-top: 1rem; }
 
-  @media (min-width: 62rem) {
-    .first { --c: 2.5rem; --above: 29.25rem; }
-    .words { padding-block: 1.75rem 2.25rem; }
-    .under { grid-template-columns: minmax(0, 1fr) calc(8 * var(--c)); gap: calc(2 * var(--c)); align-items: start; margin-top: 1.75rem; }
-    .under .lead { font-size: 1.375rem; line-height: 1.5; }
-    .acts { gap: 1rem; }
-    .acts .btn { flex: 1 0 auto; }
-    .beside { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 2.5vw, 2.5rem); }
+  .talk { display: grid; grid-template-columns: minmax(0, 24fr) minmax(0, 34fr); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: start; }
+  .say { max-width: 24em; margin-top: 1.25rem; color: var(--ink-2); font-size: 1.1875rem; line-height: 1.45; }
+  .talk address { margin-top: 2.5rem; color: var(--ink-2); line-height: 1.6; }
+
+  .last { position: relative; height: clamp(15rem, 31vw, 34rem); overflow: hidden; }
+
+  @media (max-width: 74.99rem) {
+    .first { aspect-ratio: 1.12; min-height: 47rem; }
+    .words { top: 12.5%; }
+    .lead { max-width: 21em; margin-top: 1.25rem; font-size: 1.25rem; }
+    .lead span { display: inline; }
+    .first .ways { margin-top: 1.625rem; }
+    .first :global(.day) { left: auto; right: var(--gutter); top: 45%; width: min(39rem, 66%); }
+    .rules, .talk { grid-template-columns: minmax(0, 1fr); }
+    .rules > div { padding-inline-start: 0; }
   }
-  /* A low laptop window: the words draw closer, so that the mark still stands in the first view. */
-  @media (min-width: 62rem) and (max-height: 50rem) {
-    .first { --above: 26rem; }
-    .first h1 { font-size: min(1.35rem + 5.1vw, 5.25rem); }
-    .words { padding-block: .75rem 1.75rem; }
-    .under { margin-top: 1.5rem; }
-  }
-  /* Whole pixels keep the mat's lines sharp. */
-  @supports (width: round(down, 1svh, 1px)) {
-    .first { --c: round(down, calc(100vw / 19.5), 1px); }
-    @media (min-width: 62rem) { .first { --c: round(down, clamp(1.875rem, calc((100svh - var(--above)) / 10), 3.375rem), 1px); } }
-  }
-
-  @media (max-width: 61.99rem) {
-    .ask, .may div { grid-template-columns: minmax(0, 1fr); }
-    .may dd { padding-inline-start: 1.75rem; }
-  }
+  @media (max-width: 61.99rem) { .own { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 47.99rem) {
-    .two { grid-template-columns: minmax(0, 1fr); }
-    .first .btn { width: 100%; }
-    .under .lead { font-size: 1.1875rem; line-height: 1.45; }
+    .first { display: flex; flex-direction: column; aspect-ratio: auto; min-height: 0; padding-bottom: 2.5rem; }
+    /* the picture hangs on the lower edge, so that its loose squares always end above the window, however long the words run */
+    .first :global(.cloth) { inset: auto 0 0; aspect-ratio: .48; }
+    .words { position: relative; left: auto; top: auto; padding: 6.25rem var(--gutter) 0; }
+    .lead { max-width: none; margin-top: 1.125rem; font-size: 1.1875rem; }
+    .first .ways { margin-top: 1.5rem; }
+    /* above the window, where the thumb finds it and nothing is hidden */
+    .first :global(.hold) { position: relative; order: 1; align-self: flex-end; left: auto; top: auto; margin: 11rem var(--gutter) 0 0; }
+    .first :global(.day) { position: relative; order: 2; right: auto; top: auto; width: auto; margin: 1.25rem var(--gutter) 0; }
+    .places { display: block; padding-block: 2.25rem; }
+    .places ul { justify-content: flex-start; gap: .25rem 1.25rem; margin-top: .75rem; }
+    .places li { font-size: 1.1875rem; }
+    .rules h3 { padding-inline-end: 0; }
+    .rules dl div { grid-template-columns: minmax(0, 1fr); }
+    .rules dd { padding-inline-start: 1.5rem; }
+    .when { grid-template-columns: minmax(0, 1fr); }
+    .last { height: 62vw; }
   }
 </style>

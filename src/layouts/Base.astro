@@ -4,8 +4,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { COMPANY, DATASQUARES } from '../lib/site';
 
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; share?: string; hidden?: boolean }
+const { title, description, share, hidden = false } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const { address } = COMPANY;
 const company = {
@@ -36,16 +36,20 @@ const company = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={url} />
-    <link rel="preload" href="/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f1310" media="(prefers-color-scheme: dark)" />
+    {hidden ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={COMPANY.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
+    {share && <meta property="og:image" content={new URL(share, Astro.site).href} />}
+    {share && <meta name="twitter:card" content="summary_large_image" />}
     <script type="application/ld+json" is:inline set:html={JSON.stringify(company)} />
   </head>
   <body>

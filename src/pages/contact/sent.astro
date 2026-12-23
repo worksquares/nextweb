@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import Plain from '../../components/Plain.astro';
+import { COMPANY } from '../../lib/site';
+---
+<Base title="Sent | Digisquares" description="Your message has arrived." hidden>
+  <Plain title="Thank you. Your message has arrived." piece="contact">
+    <p>A person reads it and writes back to the address you gave.</p>
+    <p>If you want to add something, write to <a class="go" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.</p>
+    <p class="ways"><a class="go" href="/">Back to the first page</a></p>
+  </Plain>
+</Base>

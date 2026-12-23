@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cloth from '../../components/Cloth.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { COMPANY } from '../../lib/site';
+const { address, phones } = COMPANY;
+---
+<Base title="Contact | Digisquares" description="Tell us which job takes your people too long. Two or three sentences are enough. A person reads them and writes back to you.">
+  <section class="in talk" aria-labelledby="title">
+    <div>
+      <h1 id="title">Which job takes your people too long?</h1>
+      <p class="lead">Two or three sentences are enough. A person reads them and writes back to you.</p>
+      <dl>
+        <div><dt>Email</dt><dd><a class="go" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></dd></div>
+        <div><dt>Phone</dt><dd>{phones.map((n) => <a class="go" href={`tel:${n.dial}`}>{n.show}</a>)}</dd></div>
+        <div><dt>Address</dt><dd><address>{COMPANY.legalName}<br />{address.street}<br />{address.city} {address.postcode}<br />{address.region}, {address.country}</address></dd></div>
+      </dl>
+    </div>
+    <div>
+      <ContactForm />
+      <p class="note">Please don’t send confidential documents here. Tell us that you have some, and we agree on a safe way first.</p>
+    </div>
+  </section>
+  <div class="gap"><Cloth name="contact" film alt="A golden cloth with one gap in it. The square that belongs there finds its place." /></div>
+</Base>
+
+<style>
+  .talk { display: grid; grid-template-columns: minmax(0, 26fr) minmax(0, 34fr); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: start; padding-top: clamp(8.5rem, 12.5vw, 12rem); padding-bottom: clamp(4.5rem, 8vw, 7rem); }
+  h1 { max-width: 8em; font-size: clamp(2.5rem, 3.9vw, 4.25rem); }
+  .lead { max-width: 22em; margin-top: 1.5rem; color: var(--ink-2); font-size: 1.25rem; line-height: 1.45; }
+  dl { margin-top: clamp(2.5rem, 4vw, 4rem); }
+  dl div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+  dl div:last-child { border-bottom: 1px solid var(--line); }
+  dt { color: var(--ink-3); }
+  dd > a + a { margin-inline-start: 1.25rem; }
+  address { line-height: 1.6; }
+  .gap { position: relative; aspect-ratio: 3; min-height: 18rem; overflow: hidden; }
+  @media (max-width: 74.99rem) { .talk { grid-template-columns: minmax(0, 1fr); } h1 { max-width: 12em; } }
+  @media (max-width: 47.99rem) { .talk { padding-top: 6.5rem; } dd > a + a { display: block; width: fit-content; margin: .5rem 0 0; } .gap { aspect-ratio: 1.4; min-height: 0; } }
+</style>

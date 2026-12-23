@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Opening from '../components/Opening.astro';
+import Jobs from '../components/Jobs.astro';
+import Steps from '../components/Steps.astro';
+import Questions from '../components/Questions.astro';
+import Talk from '../components/Talk.astro';
+const safe = [
+  { is: 'Rights', text: 'It has an account of its own and sees only what that account may see. What you would not show a new colleague, it does not see either.' },
+  { is: 'Your yes', text: 'You say which steps wait for a person. At the start that is every step that leaves the house.' },
+  { is: 'Limits', text: 'A sum, a number of emails a day, a list of customers. Beyond them it stops and asks.' },
+  { is: 'A record', text: 'Every step is written down: what it read, what it did, who agreed.' },
+  { is: 'A stop button', text: 'One button stops it at once. What was not finished stays open, and you see it.' },
+];
+const questions = [
+  { q: 'Which systems can it work in?', a: 'In the ones your people use, as long as we can connect to them: email, spreadsheets, accounts, orders, your own database. We look at yours before we promise anything.' },
+  { q: 'What happens when it gets something wrong?', a: 'It will, sometimes. That is why the steps that matter wait for a person, and why every step is on record. What it got wrong becomes a new test case, so that it does not come back.' },
+  { q: 'Do we need a model of our own for it?', a: 'Often not. For many jobs a general model with your documents beside it is enough. Where your own words decide, we train one.', to: { href: '/custom-ai-training/', label: 'How we train a model on your data' } },
+  { q: 'Which languages does it speak?', a: 'It reads and writes the languages your customers write in. We test each language with your own people before it talks to a customer.' },
+  { q: 'What becomes of our people?', a: 'An agent takes over the looking up, the copying and the comparing. The decisions stay with your people, and so do the customers.' },
+];
+---
+<Base title="AI agents | Digisquares" description="Agents that do a whole job in the systems you already have: invoices, support emails, quotes, month-end checks. Where a person has to decide, they stop and ask.">
+  <Opening piece="agents" title="AI agents that finish the job" alt="A golden cloth in deep folds, row beside row of small silk squares.">
+    <p slot="lead">An agent is a program that is given a job, not a question. It looks things up, works in your systems with the rights you give it, and goes on until the job is done or until it needs you.</p>
+    <Jobs />
+    <p class="note">Six examples, with made-up figures. Copper marks the place where a person decides.</p>
+  </Opening>
+
+  <section class="part in" aria-labelledby="h-safe">
+    <h2 id="h-safe">You can leave it alone, <span>because it was told first what it may not do.</span></h2>
+    <dl class="more rows">{safe.map((s) => <div><dt>{s.is}</dt><dd>{s.text}</dd></div>)}</dl>
+  </section>
+
+  <section class="part mist" aria-labelledby="h-how">
+    <div class="in">
+      <h2 id="h-how">From one job to an agent at work. <span>Every step ends with a decision, and the decision is yours.</span></h2>
+      <div class="more"><Steps /></div>
+    </div>
+  </section>
+
+  <section class="part in" aria-labelledby="h-ask">
+    <h2 id="h-ask">What people ask us</h2>
+    <div class="more"><Questions list={questions} /></div>
+  </section>
+
+  <Talk title="Which job would you give it first?" />
+</Base>

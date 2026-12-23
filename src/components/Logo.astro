@@ -1,0 +1,18 @@
+---
+/**
+ * The logo, wherever it stands. The drawings lie in src/logo and nowhere else: change a file there, and the menu, the
+ * foot of the page, the product window, the browser's tab and the icons all change with it.
+ * At 16, 24, 32 and 48 points every edge of the mark falls on a whole pixel.
+ */
+import light from '../logo/logo.svg?raw';
+import dark from '../logo/logo-on-dark.svg?raw';
+import mark from '../logo/mark.svg?raw';
+import small from '../logo/mark-16.svg?raw';
+interface Props { as?: 'light' | 'dark' | 'mark'; size?: 16 | 24 | 32 | 48 }
+const { as = 'light', size = as === 'mark' ? 16 : 32 } = Astro.props;
+const svg = (as === 'mark' ? (size === 16 ? small : mark) : { light, dark }[as])
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/<svg([^>]*?)>/, (_, a) => `<svg${a.replace(/\s(width|height)="[^"]*"/g, '')} height="${size}" aria-hidden="true">`)
+  .trim();
+---
+<Fragment set:html={svg} />

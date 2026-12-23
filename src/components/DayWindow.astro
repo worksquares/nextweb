@@ -1,0 +1,86 @@
+---
+/** The product window of the first screen: an agent works through a day's invoices, reads one, and has stopped at another. */
+import Logo from './Logo.astro';
+const agents = ['Support mail', 'Quotes', 'Month-end check', 'Weekly report'];
+const before = [['317', 'Bearings', '62,186'], ['316', 'Transport', '7,350'], ['315', 'Cutting tools', '41,182']];
+---
+<figure class="win day" aria-label="An example: an agent works through a day’s invoices. It is reading one and has stopped at another, where a price differs">
+  <div class="side">
+    <p class="mine"><Logo as="mark" />Your agents</p>
+    <ul>
+      <li class="on">Invoices<b>1</b></li>
+      {agents.map((a) => <li>{a}</li>)}
+    </ul>
+    <p class="halt"><i></i>Stop all</p>
+  </div>
+  <div class="work">
+    <div class="bar"><strong>Invoices, today</strong><span class="you"><i class="sq"></i>1 waits for you</span></div>
+    <table>
+      <thead><tr><th scope="col">No.</th><th scope="col">For</th><th scope="col" class="n">Amount</th><th scope="col">Order</th><th scope="col">Goods</th><th scope="col">Price</th></tr></thead>
+      <tbody>
+        <tr class="reading"><th scope="row">319</th><td>Electricity</td><td class="n">₹&nbsp;23,364</td>{['order', 'goods', 'price'].map((w) => <td><i class="sq"></i><span class="vh">{w} being checked</span></td>)}</tr>
+        <tr class="now"><th scope="row">318</th><td>Castings</td><td class="n">₹&nbsp;1,18,295</td><td><i class="sq"></i><span class="vh">agrees</span></td><td><i class="sq"></i><span class="vh">agrees</span></td><td class="you"><i class="sq"></i><span class="vh">differs</span></td></tr>
+        <tr class="open"><td colspan="6">
+          <div class="ask">
+            <p>The housing was ordered at <b>₹&nbsp;1,890</b> and is billed at <b>₹&nbsp;1,980</b>. For 40&nbsp;pieces that is ₹&nbsp;3,600 too much, before tax.</p>
+            <p class="answers"><span>Pay as ordered</span><span>Pay as billed</span><span>Ask purchasing</span></p>
+          </div>
+        </td></tr>
+        {before.map(([no, what, sum]) => <tr><th scope="row">{no}</th><td>{what}</td><td class="n">₹&nbsp;{sum}</td>{[1, 2, 3].map(() => <td><i class="sq"></i><span class="vh">agrees</span></td>)}</tr>)}
+      </tbody>
+    </table>
+  </div>
+</figure>
+
+<style>
+  .day { display: grid; grid-template-columns: 11.75rem minmax(0, 1fr); overflow: hidden; }
+  .side { display: flex; flex-direction: column; padding: 1.125rem .625rem 1rem; background: var(--mist); border-inline-end: 1px solid var(--line-2); }
+  .side p { padding-inline: .75rem; }
+  .mine { display: flex; align-items: center; gap: .625rem; font-weight: 600; letter-spacing: -.01em; }
+  .mine :global(svg) { flex: none; width: 16px; height: 16px; }
+  .side ul { margin-top: 1.125rem; }
+  .side li { display: flex; align-items: center; justify-content: space-between; min-height: 2.375rem; padding-inline: .75rem; border-radius: var(--r); color: var(--ink-2); }
+  .side .on { background: #fff; box-shadow: 0 0 0 1px var(--line-2), 0 1px 2px rgb(3 22 28 / .06); color: var(--ink); font-weight: 500; }
+  .side .on b { color: var(--copper); }
+  .halt { display: flex; align-items: center; gap: .625rem; margin-top: auto; color: var(--ink-2); }
+  .halt i { width: .625rem; height: .625rem; border-radius: 1px; box-shadow: inset 0 0 0 1.5px currentColor; }
+  .work { min-width: 0; padding-bottom: .375rem; }
+  .bar { display: flex; align-items: baseline; justify-content: space-between; gap: 1.25rem; padding: 1.125rem 1.5rem 1rem; }
+  .bar strong { font-size: 1.125rem; letter-spacing: -.012em; }
+  .bar .you { display: inline-flex; align-items: center; gap: .5rem; font-weight: 500; }
+  th, td { white-space: nowrap; }
+  thead th { padding-block: .375rem !important; color: var(--ink-3); }
+  tbody tr > * { height: 2.625rem; border-top: 1px solid var(--line-2); }
+  th:first-child { width: 4.25rem; padding-inline-start: 1.5rem !important; color: var(--ink-3); }
+  .n { padding-inline-end: 2rem !important; }
+  tr:not(.open) > :nth-child(n + 4) { width: 4rem; }
+  .sq { vertical-align: -.04em; }
+  .now > * { font-weight: 600; color: var(--ink); }
+  .open > td { height: auto; padding: 0 .5rem .5rem !important; border-top: 0; white-space: normal; }
+  .open p:first-child { font-size: 1.0625rem; line-height: 1.45; text-wrap: pretty; }
+  .open .ask { font-weight: 400; }
+
+  /* the invoice being read: its three squares fill one after the other */
+  .reading .sq { background: none; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+  @media (prefers-reduced-motion: no-preference) {
+    .reading .sq { animation: checked .4s cubic-bezier(.2, .8, .2, 1) forwards 3.2s; }
+    .reading td:nth-child(5) .sq { animation-delay: 4.8s; }
+    .reading td:nth-child(6) .sq { animation-delay: 6.4s; }
+  }
+  @keyframes checked { to { background: var(--petrol); box-shadow: inset 0 0 0 .5rem var(--petrol); } }
+
+  @media (max-width: 74.99rem) {
+    .day { grid-template-columns: minmax(0, 1fr); }
+    .side { display: none; }
+  }
+  @media (max-width: 47.99rem) {
+    .bar { padding: 1rem 1rem .75rem; }
+    thead, th:first-child { display: none; }
+    td:nth-child(2) { padding-inline-start: 1rem !important; }
+    .n { padding-inline-end: 1.125rem !important; }
+    tr:not(.open) > :nth-child(n + 4) { width: 1.375rem; }
+    tr:not(.open) > :last-child { width: 2.125rem; }
+    .open > td { padding: 0 .375rem .375rem !important; }
+    .ask { padding: .875rem .75rem .75rem; }
+  }
+</style>

@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Opening from '../components/Opening.astro';
+import Training from '../components/Training.astro';
+import Questions from '../components/Questions.astro';
+import Talk from '../components/Talk.astro';
+const kinds = [
+  { is: 'Reading and sorting documents', text: 'Orders, drawings, test reports, contracts: which kind it is, what stands in it, where it belongs.' },
+  { is: 'Your own words and your tone', text: 'Part names, short forms, the way you write to a customer. It answers as your house does.' },
+  { is: 'A language or a trade', text: 'Tamil and English in one sentence, the words of a foundry, a clinic or a textile mill.' },
+  { is: 'Small models for one job', text: 'Small enough to run on a machine in your own building, without the internet.' },
+];
+const steps = [
+  { title: 'Choose the case', text: 'One job, and a sentence that says when the result is good. We write down together how that is measured.' },
+  { title: 'Prepare the data', text: 'We collect the examples, take out what is private or wrong, and put a part aside for the test.' },
+  { title: 'Train', text: 'We train a model on your examples. Which one, and how large, follows from the case and from where it has to run.' },
+  { title: 'Test', text: 'On cases from your own files that it has never seen. Your people judge the answers, not we.' },
+  { title: 'Put it to work', text: 'First beside your people, who see each answer before it counts. Then as far as you let it.' },
+  { title: 'Keep it right', text: 'Prices, products and words change. We watch the results, and what it got wrong goes into the next training.' },
+];
+const questions = [
+  { q: 'Where does our data go?', a: 'Where you say: into your own building, your own cloud account, or to a provider in the country you choose. You know the place before the first file moves.' },
+  { q: 'Who owns the model?', a: 'You do. The trained model, the cleaned data and the test cases are yours, and you can go on without us.' },
+  { q: 'How do we know that it is good?', a: 'By the test. It is made of your own cases, the model has never seen them, and your own people say what is right. You see the numbers of the general model beside it, so that you know what the training was worth.' },
+  { q: 'What happens when it is wrong?', a: 'It asks when it is unsure, and a person decides. What it got wrong is collected, checked by your people and used in the next training.' },
+  { q: 'How much data do we need?', a: 'It depends on the case. Send us a sample: then we can say something true about it.' },
+];
+---
+<Base title="Custom AI training | Digisquares" description="We train a model on your own emails, documents and decisions, test it on cases it has never seen, and hand it over: the model, the cleaned data and the test are yours.">
+  <Opening piece="training" title="A model that has read what your people have read" alt="Loose squares of silk on the left find their places, and on the right they are a golden cloth.">
+    <p slot="lead">Every company has words that nobody outside understands. We train a model on your emails, documents and decisions, until it reads them as your own people do.</p>
+    <Training />
+    <p class="note">An example with made-up figures. How far a training gets depends on the case; that is why we test before you decide.</p>
+  </Opening>
+
+  <section class="part in" aria-labelledby="h-need">
+    <h2 id="h-need">You may not need this. <span>Often a general model with the right documents beside it is enough. If that is so, we tell you, and you don’t pay for training.</span></h2>
+    <dl class="more rows">{kinds.map((k) => <div><dt>{k.is}</dt><dd>{k.text}</dd></div>)}</dl>
+    <p class="note">It pays when the words, the documents or the judgement are your own. These are the four kinds we train.</p>
+  </section>
+
+  <section class="part mist" aria-labelledby="h-way">
+    <div class="in">
+      <h2 id="h-way">From the first case to the model at work</h2>
+      <ol class="more way6">{steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="part in two" aria-labelledby="h-own">
+    <div>
+      <h2 id="h-own">What is yours at the end</h2>
+      <ul class="more"><li><i class="sq"></i>The trained model</li><li><i class="sq"></i>The cleaned data it learned from</li><li><i class="sq"></i>The test cases and every result</li></ul>
+    </div>
+    <div>
+      <h2>What we need from you</h2>
+      <ul class="more"><li><i class="sq you"></i>One case that is worth the work</li><li><i class="sq you"></i>A sample of the documents</li><li><i class="sq you"></i>Somebody who knows what the right answer is, and some of their time</li></ul>
+    </div>
+  </section>
+
+  <section class="part in asks" aria-labelledby="h-ask">
+    <h2 id="h-ask">What people ask us</h2>
+    <div class="more"><Questions list={questions} /></div>
+  </section>
+
+  <Talk title="Which words would it have to learn?" />
+</Base>
+
+<style>
+  .way6 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 3vw, 3rem); }
+  .way6 li { padding-block: 1.5rem 2.25rem; border-top: 1px solid var(--line); }
+  .way6 p { max-width: 26em; margin-top: .5rem; color: var(--ink-2); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem clamp(2rem, 6vw, 6rem); }
+  .two h2 { font-size: clamp(1.625rem, 2.4vw, 2.125rem); }
+  .two li { display: grid; grid-template-columns: .75rem minmax(0, 1fr); gap: .875rem; align-items: baseline; padding-block: .875rem; border-top: 1px solid var(--line); font-size: 1.125rem; }
+  .two li:last-child { border-bottom: 1px solid var(--line); }
+  .asks { padding-top: 0; }
+  @media (max-width: 74.99rem) { .way6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 47.99rem) { .way6, .two { grid-template-columns: minmax(0, 1fr); } .way6 li { padding-block: 1.25rem 1.5rem; } }
+</style>

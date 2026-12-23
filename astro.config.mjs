@@ -8,4 +8,6 @@ export default defineConfig({
   build: { format: 'directory', inlineStylesheets: 'always' },
   compressHTML: true,
   devToolbar: { enabled: false },
+  // Scripts stay files of their own: the page's security rules allow none inside it.
+  vite: { build: { assetsInlineLimit: 0 } },
 });

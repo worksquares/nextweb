@@ -10,7 +10,7 @@ import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.webm': 'video/webm', '.mp4': 'video/mp4' };
 
 /** The list as nginx reads it: "address" "target"; one a line, # for remarks. */
 export function readMap(file = join(ROOT, 'nginx/old-addresses.map')) {
@@ -44,7 +44,17 @@ export function standIn({ dist = join(ROOT, 'dist'), form } = {}) {
   return createServer(async (request, answer) => {
     const uri = decodeURIComponent(new URL(request.url, 'http://x').pathname);
     const forward = (to, status = 301) => { answer.writeHead(status, { location: to }); answer.end(); };
-    const file = async (path, status = 200) => { answer.writeHead(status, { 'content-type': TYPES[extname(path)] ?? 'application/octet-stream' }); answer.end(await readFile(path)); };
+    const file = async (path, status = 200) => {
+      const all = await readFile(path), type = TYPES[extname(path)] ?? 'application/octet-stream';
+      const [, from, to] = /^bytes=(\d+)-(\d*)$/.exec(request.headers.range ?? '') ?? [];
+      if (from !== undefined && +from < all.length) { // films are asked for in parts
+        const end = to ? Math.min(+to, all.length - 1) : all.length - 1;
+        answer.writeHead(206, { 'content-type': type, 'accept-ranges': 'bytes', 'content-range': `bytes ${from}-${end}/${all.length}`, 'content-length': end - from + 1 });
+        return answer.end(all.subarray(+from, end + 1));
+      }
+      answer.writeHead(status, { 'content-type': type, 'accept-ranges': 'bytes', 'content-length': all.length });
+      answer.end(all);
+    };
 
     const to = old.get((rules.bare.exec(uri)?.groups.front ?? uri).toLowerCase());
     if (to) return forward(to);

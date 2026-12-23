@@ -1,0 +1,48 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Opening from '../components/Opening.astro';
+import dashboard from '../images/datasquares-orders.webp';
+import phone from '../images/datasquares-iphone.webp';
+import { DATASQUARES } from '../lib/site';
+const facts = [
+  { is: 'One place', text: 'Connect your data, describe it once, and every dashboard, report and presentation counts the same way.' },
+  { is: 'An analyst that shows its work', text: 'Ask a question, and the answer comes with its chart and says where the numbers came from.' },
+  { is: 'Your yes', text: 'It can build a dashboard or a report for you. You see it before it is made, and nothing is changed until you approve.' },
+  { is: 'Everybody’s own view', text: 'Each person sees only the data their rights allow, in every chart and every answer.' },
+];
+---
+<Base title="DataSquares | Digisquares" description="DataSquares is our own product: a company’s figures in one place, with an AI analyst beside them. It has a site of its own, datasquares.ai.">
+  <Opening piece="datasquares" title="DataSquares, our own product" alt="The cloth seen across: petrol squares in the shade, golden ones in the light.">
+    <div slot="lead">
+      <p>It brings a company’s figures together in one place and puts an AI analyst beside them. It has a site of its own, and there you can try it.</p>
+      <p class="ways"><a class="btn" href={DATASQUARES}>Go to datasquares.ai</a></p>
+    </div>
+    <div class="shots">
+      <Picture src={dashboard} formats={['avif']} fallbackFormat="webp" widths={[640, 960, 1344, 2016]} sizes="(min-width: 90rem) 1180px, 92vw" quality={60} loading="lazy" decoding="async" class="big"
+        alt="A dashboard in DataSquares, “Orders and delivery”: 18.4K orders, 16.7K delivered, 94.6% on time, 2.3 days to deliver. Below, the hours in which orders come in, orders by region, and five carriers compared." />
+      <Picture src={phone} formats={['avif']} fallbackFormat="webp" widths={[280, 420, 560]} sizes="(min-width: 62rem) 260px, 44vw" quality={60} loading="lazy" decoding="async" class="hand"
+        alt="DataSquares on the iPhone: a question about the third quarter, answered in one sentence with a chart of revenue by month." />
+    </div>
+    <p class="note">Figures of an example company.</p>
+  </Opening>
+
+  <section class="part in" aria-labelledby="h-what">
+    <h2 id="h-what">What it does</h2>
+    <dl class="more rows">{facts.map((f) => <div><dt>{f.is}</dt><dd>{f.text}</dd></div>)}</dl>
+    <p class="note">On the web, iPhone, Android, TV and watch, and on the desktop. The apps speak 41 languages.</p>
+    <p class="ways"><a class="go" href={DATASQUARES}>Go to datasquares.ai</a></p>
+  </section>
+</Base>
+
+<style>
+  .shots { position: relative; }
+  .shots :global(.big) { width: 91%; border-radius: 8px; box-shadow: var(--shadow); }
+  .shots :global(.hand) { position: absolute; right: 0; bottom: -2.5rem; width: 19%; padding: .375rem; border-radius: clamp(1.25rem, 2.7vw, 2.25rem); background: #02090b; box-shadow: 0 0 0 1px rgb(255 255 255 / .16), 0 30px 50px -14px rgb(3 22 28 / .6); }
+  .shots + .note { margin-top: 2.5rem; }
+  @media (max-width: 47.99rem) {
+    .shots :global(.big) { width: 100%; }
+    .shots :global(.hand) { position: relative; bottom: auto; width: 56%; margin: -1.5rem 0 0 auto; }
+    .shots + .note { margin-top: 1.25rem; }
+  }
+</style>

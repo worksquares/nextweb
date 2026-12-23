@@ -1,0 +1,34 @@
+---
+/** The opening of an inner page: its words in the light, below them its own piece of the cloth, and on the cloth whatever the page shows. */
+import Cloth from './Cloth.astro';
+interface Props { piece: string; alt: string; title: string }
+const { piece, alt, title } = Astro.props;
+---
+<section class="opening" aria-labelledby="title">
+  <div class="in words">
+    <h1 id="title">{title}</h1>
+    <div class="lead"><slot name="lead" /></div>
+  </div>
+  <div class="band"><Cloth name={piece} first film alt={alt} /></div>
+  {Astro.slots.has('default') && <div class="in shows"><slot /></div>}
+</section>
+
+<style>
+  .words { display: grid; grid-template-columns: minmax(0, 34fr) minmax(0, 26fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: end; padding-top: clamp(8.5rem, 12.5vw, 12rem); padding-bottom: clamp(3rem, 4.5vw, 4.5rem); }
+  h1 { max-width: 11em; }
+  .lead { max-width: 27em; padding-bottom: .5rem; color: var(--ink-2); font-size: 1.25rem; line-height: 1.45; letter-spacing: -.008em; }
+  .band { position: relative; aspect-ratio: 3; min-height: 20rem; }
+  .shows { position: relative; margin-top: clamp(-16rem, -17vw, -8rem); }
+  /* half of the window stands on white: there a deep shadow would be dirt */
+  .shows :global(.win) { box-shadow: 0 0 0 1px rgb(3 22 28 / .07), 0 2px 4px rgb(3 22 28 / .06), 0 22px 44px -18px rgb(3 22 28 / .3); }
+  .band :global(.hold) { top: 1.5rem; }
+  .band:last-child :global(.hold) { top: calc(100% - 4.25rem); }
+  @media (max-width: 74.99rem) { .words { grid-template-columns: minmax(0, 1fr); } h1 { max-width: 13em; } }
+  @media (max-width: 47.99rem) {
+    .words { padding-top: 6.5rem; padding-bottom: 2.5rem; }
+    .lead { padding-bottom: 0; font-size: 1.1875rem; }
+    .band { aspect-ratio: auto; height: 17rem; min-height: 0; }
+    .shows { margin-top: -9rem; }
+    .band :global(.hold) { top: 1rem; }
+  }
+</style>
