@@ -15,8 +15,8 @@ const places = [
         {p.draw !== 'home' && <path class="way" d="M73 48h85" />}
         {p.draw === 'cloud' && <path class="house" d="M158 25h72v46h-72z" />}
         {p.draw === 'rent' && <path class="away" d="M158 25h72v46h-72z" />}
-        <rect class="own" x="31" y="42" width="12" height="12" rx="1.5" />
-        {p.draw === 'home' ? <rect class="copy" x="49" y="42" width="12" height="12" rx="1.5" /> : <rect class="copy" x="188" y="42" width="12" height="12" rx="1.5" />}
+        <rect class="own" x={p.draw === 'home' ? 20 : 31} y="42" width="12" height="12" rx="1.5" />
+        <rect class="copy" x={p.draw === 'home' ? 42 : 188} y="42" width="12" height="12" rx="1.5" />
       </svg>
       <h3>{p.name}</h3>
       <dl>{p.cells.map((text, i) => <div class:list={[i === 3 && 'against']}><dt>{rows[i]}</dt><dd>{text}</dd></div>)}</dl>

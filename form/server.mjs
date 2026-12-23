@@ -9,7 +9,7 @@
 import { createServer } from 'node:http';
 import { isIP } from 'node:net';
 
-export const ABOUT = ['Custom AI training', 'An AI agent', 'DataSquares', 'Something else'];
+export const ABOUT = ['I don’t know yet', 'Custom AI training', 'An AI agent', 'DataSquares', 'Something else'];
 
 const BODY_LIMIT = 64 * 1024;
 const HOUR = 60 * 60 * 1000;

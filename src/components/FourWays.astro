@@ -33,24 +33,23 @@ const ways: { name: string; no?: Partial<Record<Job, string>>; yes?: Partial<Rec
     name: 'A trained model',
     no: { orders: 'It would read better, but the typing stays with you.' },
     yes: { parts: 'Your people know it, and it learns it from them.' },
-    right: 'the words, the drawings or the judgement are your own, and you have many old cases.',
-    wrong: 'you have few cases, or what it has to know changes every week.',
-    needs: 'old cases with the right result, and people who judge.', change: 'it is trained again.',
+    right: 'the words, the drawings or the judgement are your own, and you have many old examples.',
+    wrong: 'you have few examples, or what it has to know changes every week.',
+    needs: 'old examples with the right result, and people who judge.', change: 'it is trained again.',
   },
   {
     name: 'An agent',
-    yes: { orders: 'It reads, looks up, fills in, and asks you.' },
+    yes: { orders: 'It reads, looks up, fills in, and asks you. For names that only you use, it works with a trained model.' },
     right: 'the work goes through several programs, and something is done at the end.',
     wrong: 'it is only one step, or nobody can decide the exceptions.',
-    needs: 'a user of its own with limited rights, and a person for the exceptions.', change: 'you change the list of what it may do.',
+    needs: 'its own login with limited rights, and a person for the exceptions.', change: 'you change the list of what it may do.',
   },
 ];
 ---
 <form class="win four" aria-label="Four ways to give a job to a machine">
-  {jobs.map((j, i) => <input type="radio" name="job" id={`job-${j.id}`} checked={i === 0} aria-label={j.label} />)}
   <div class="jobs">
     <p>Choose a job. The line stops at the first way that is enough.</p>
-    <div>{jobs.map((j) => <label for={`job-${j.id}`}>{j.label}</label>)}</div>
+    <div>{jobs.map((j, i) => <span><input type="radio" name="job" id={`job-${j.id}`} checked={i === 0} /><label for={`job-${j.id}`}>{j.label}</label></span>)}</div>
   </div>
   <div class="ways4">
     {ways.map((w) => (
@@ -73,7 +72,8 @@ const ways: { name: string; no?: Partial<Record<Job, string>>; yes?: Partial<Rec
 
 <style>
   .four { position: relative; }
-  .four > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .jobs span { position: relative; }
+  .jobs input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .jobs { padding: 1.5rem 1.75rem 1.75rem; }
   .jobs p { color: var(--ink-2); }
   .jobs div { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .875rem; }
@@ -94,18 +94,18 @@ const ways: { name: string; no?: Partial<Record<Job, string>>; yes?: Partial<Rec
   .v { display: none; max-width: 17em; color: var(--ink-2); }
   .v b { color: var(--ink); font-weight: 600; }
 
-  #job-manuals:checked ~ .ways4 .v-manuals, #job-orders:checked ~ .ways4 .v-orders, #job-parts:checked ~ .ways4 .v-parts, #job-invoices:checked ~ .ways4 .v-invoices { display: block; }
-  #job-manuals:checked ~ .jobs [for='job-manuals'], #job-orders:checked ~ .jobs [for='job-orders'], #job-parts:checked ~ .jobs [for='job-parts'], #job-invoices:checked ~ .jobs [for='job-invoices'] { background: var(--ink); color: #fff; box-shadow: none; }
-  #job-manuals:focus-visible ~ .jobs [for='job-manuals'], #job-orders:focus-visible ~ .jobs [for='job-orders'], #job-parts:focus-visible ~ .jobs [for='job-parts'], #job-invoices:focus-visible ~ .jobs [for='job-invoices'] { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .four:has(#job-manuals:checked) .ways4 .v-manuals, .four:has(#job-orders:checked) .ways4 .v-orders, .four:has(#job-parts:checked) .ways4 .v-parts, .four:has(#job-invoices:checked) .ways4 .v-invoices { display: block; }
+  #job-manuals:checked + label, #job-orders:checked + label, #job-parts:checked + label, #job-invoices:checked + label { background: var(--ink); color: #fff; box-shadow: none; }
+  #job-manuals:focus-visible + label, #job-orders:focus-visible + label, #job-parts:focus-visible + label, #job-invoices:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 3px; }
   /* passed */
-  #job-manuals:checked ~ .ways4 .no-manuals::before, #job-orders:checked ~ .ways4 .no-orders::before, #job-parts:checked ~ .ways4 .no-parts::before, #job-invoices:checked ~ .ways4 .no-invoices::before { background: var(--petrol); }
-  #job-manuals:checked ~ .ways4 .no-manuals::after, #job-orders:checked ~ .ways4 .no-orders::after, #job-parts:checked ~ .ways4 .no-parts::after, #job-invoices:checked ~ .ways4 .no-invoices::after { box-shadow: inset 0 0 0 1.5px var(--petrol); }
+  .four:has(#job-manuals:checked) .ways4 .no-manuals::before, .four:has(#job-orders:checked) .ways4 .no-orders::before, .four:has(#job-parts:checked) .ways4 .no-parts::before, .four:has(#job-invoices:checked) .ways4 .no-invoices::before { background: var(--petrol); }
+  .four:has(#job-manuals:checked) .ways4 .no-manuals::after, .four:has(#job-orders:checked) .ways4 .no-orders::after, .four:has(#job-parts:checked) .ways4 .no-parts::after, .four:has(#job-invoices:checked) .ways4 .no-invoices::after { box-shadow: inset 0 0 0 1.5px var(--petrol); }
   /* enough: here it ends */
-  #job-manuals:checked ~ .ways4 .yes-manuals::before, #job-orders:checked ~ .ways4 .yes-orders::before, #job-parts:checked ~ .ways4 .yes-parts::before, #job-invoices:checked ~ .ways4 .yes-invoices::before { background: linear-gradient(90deg, var(--petrol) 2.25rem, var(--line) 0); }
-  #job-manuals:checked ~ .ways4 .yes-manuals::after, #job-orders:checked ~ .ways4 .yes-orders::after, #job-parts:checked ~ .ways4 .yes-parts::after, #job-invoices:checked ~ .ways4 .yes-invoices::after { top: .3125rem; width: 1.125rem; height: 1.125rem; border-radius: 2px; background: var(--petrol); box-shadow: none; }
+  .four:has(#job-manuals:checked) .ways4 .yes-manuals::before, .four:has(#job-orders:checked) .ways4 .yes-orders::before, .four:has(#job-parts:checked) .ways4 .yes-parts::before, .four:has(#job-invoices:checked) .ways4 .yes-invoices::before { background: linear-gradient(90deg, var(--petrol) 2.25rem, var(--line) 0); }
+  .four:has(#job-manuals:checked) .ways4 .yes-manuals::after, .four:has(#job-orders:checked) .ways4 .yes-orders::after, .four:has(#job-parts:checked) .ways4 .yes-parts::after, .four:has(#job-invoices:checked) .ways4 .yes-invoices::after { top: .3125rem; width: 1.125rem; height: 1.125rem; border-radius: 2px; background: var(--petrol); box-shadow: none; }
   /* what comes after it is not needed */
-  #job-manuals:checked ~ .ways4 .late-manuals, #job-orders:checked ~ .ways4 .late-orders, #job-parts:checked ~ .ways4 .late-parts, #job-invoices:checked ~ .ways4 .late-invoices { color: var(--ink-3); }
-  #job-manuals:checked ~ .ways4 .late-manuals b, #job-orders:checked ~ .ways4 .late-orders b, #job-parts:checked ~ .ways4 .late-parts b, #job-invoices:checked ~ .ways4 .late-invoices b { color: var(--ink-3); font-weight: 500; }
+  .four:has(#job-manuals:checked) .ways4 .late-manuals, .four:has(#job-orders:checked) .ways4 .late-orders, .four:has(#job-parts:checked) .ways4 .late-parts, .four:has(#job-invoices:checked) .ways4 .late-invoices { color: var(--ink-3); }
+  .four:has(#job-manuals:checked) .ways4 .late-manuals b, .four:has(#job-orders:checked) .ways4 .late-orders b, .four:has(#job-parts:checked) .ways4 .late-parts b, .four:has(#job-invoices:checked) .ways4 .late-invoices b { color: var(--ink-3); font-weight: 500; }
 
   @media (max-width: 74.99rem) {
     .ways4 { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; row-gap: 1.5rem; }
@@ -115,7 +115,7 @@ const ways: { name: string; no?: Partial<Record<Job, string>>; yes?: Partial<Rec
   @media (max-width: 47.99rem) {
     .four { margin-inline: calc(-1 * var(--gutter) + .5rem); }
     .jobs { padding: 1.125rem; }
-    .jobs label { width: 100%; }
+    .jobs span, .jobs label { width: 100%; }
     .ways4 { display: block; padding-block: 0 .5rem; }
     .w { display: block; padding: .5rem 1.125rem 1.75rem 2.75rem; }
     .w + .w { border-inline-start: 0; }
@@ -123,7 +123,11 @@ const ways: { name: string; no?: Partial<Record<Job, string>>; yes?: Partial<Rec
     .w:last-child::before { bottom: auto; height: 0; }
     .w::after { left: 1.125rem; top: .875rem; }
     .says { min-height: 0; padding-bottom: .875rem; }
-    #job-manuals:checked ~ .ways4 .yes-manuals::before, #job-orders:checked ~ .ways4 .yes-orders::before, #job-parts:checked ~ .ways4 .yes-parts::before, #job-invoices:checked ~ .ways4 .yes-invoices::before { background: var(--line); }
-    #job-manuals:checked ~ .ways4 .yes-manuals::after, #job-orders:checked ~ .ways4 .yes-orders::after, #job-parts:checked ~ .ways4 .yes-parts::after, #job-invoices:checked ~ .ways4 .yes-invoices::after { left: .9375rem; top: .75rem; }
+    /* the four verdicts fit on one screen; what there is to know stands under the way that is enough */
+    .w { padding-bottom: 1rem; }
+    .w > p { display: none; }
+    .four:has(#job-manuals:checked) .yes-manuals > p, .four:has(#job-orders:checked) .yes-orders > p, .four:has(#job-parts:checked) .yes-parts > p, .four:has(#job-invoices:checked) .yes-invoices > p { display: block; }
+    .four:has(#job-manuals:checked) .ways4 .yes-manuals::before, .four:has(#job-orders:checked) .ways4 .yes-orders::before, .four:has(#job-parts:checked) .ways4 .yes-parts::before, .four:has(#job-invoices:checked) .ways4 .yes-invoices::before { background: var(--line); }
+    .four:has(#job-manuals:checked) .ways4 .yes-manuals::after, .four:has(#job-orders:checked) .ways4 .yes-orders::after, .four:has(#job-parts:checked) .ways4 .yes-parts::after, .four:has(#job-invoices:checked) .ways4 .yes-invoices::after { left: .9375rem; top: .75rem; }
   }
 </style>

@@ -7,7 +7,7 @@ import Answers from '../../components/Answers.astro';
 import Talk from '../../components/Talk.astro';
 const PRIVACY = 'privacy@digisquares.com';
 const law = [
-  { is: 'You stay in charge', text: 'When your documents contain personal data, you decide what happens with it. The law calls you the controller. We are your processor: we use the data only for the work agreed with you, and only as you instruct us.' },
+  { is: 'You stay in charge', text: 'When your documents contain personal data, you decide what happens with it. The law calls you the controller, in India the data fiduciary. We are your processor: we use the data only for the work agreed with you, and only as you instruct us.' },
   { is: 'It is agreed in writing', text: 'If you need a data processing agreement, with the European Commission’s Standard Contractual Clauses and the United Kingdom’s addendum to them, write to us at the address below.' },
   { is: 'We work in India', text: 'If the data is in another country, we open it from India. You should know that before you decide on the place.' },
 ];
@@ -16,7 +16,7 @@ const questions = [
   { q: 'Does anything go to the maker of a general model?', a: 'If the job uses a provider’s general model, then yes: what it has to read goes to that provider. You choose the provider and the country, and you know both before the first file moves. With a model inside your own building nothing goes out.' },
   { q: 'Can a trained model give away what it has read?', a: 'It can repeat pieces of what it learned. That is why names, salaries and everything else it can do without come out before the training begins, and why your model works for you and for nobody else.' },
   { q: 'How do we know that your copies are really gone?', a: 'You get it in writing. If the data was in your own building or in your own cloud account, you end our access yourselves, and you don’t have to take our word for it.' },
-  { q: 'What if Digisquares closes one day?', a: 'The trained model, the cleaned data and the test cases are yours. Somebody else can go on with them.' },
+  { q: 'What if Digisquares closes one day?', a: 'The trained model, the cleaned data and the test cases are yours. Your own IT people or another company can go on with them.' },
   { q: 'Our files contain things you must not see. Can we work together at all?', a: 'Often, yes. Take them out before we get a sample, or let the work happen inside your own building. If neither is possible, our advice is not to do it.' },
   { q: 'May we send you a sample by email?', a: 'Please don’t. Tell us what kind of files you have, and we agree on a safe way first.' },
   { q: 'When should we keep our data to ourselves?', a: 'When it is not yours to give, when nobody in your company can say what is in it, or when a general model with a few documents beside it is enough. Then there is no reason to hand it over.' },
@@ -24,7 +24,7 @@ const questions = [
 ---
 <Base title="Your data | Digisquares" description="What happens to a file you give us: where it is kept, what is taken out before the training, what it is used for, and how it is deleted.">
   <Opening piece="data" title="What happens to a file you give us" alt="One long, quiet fold of golden silk, with a little shade below it.">
-    <p slot="lead">We promise five things about your data. Here they are in the life of one file: a job card from a workshop, made up for this page.</p>
+    <p slot="lead">Six moments in the life of one file, and what we promise at each of them. The file is a job card from a workshop, made up for this page.</p>
     <FileDiary />
   </Opening>
 
@@ -45,7 +45,7 @@ const questions = [
   <section class="part in" aria-labelledby="h-ask">
     <h2 id="h-ask">Straight answers to the awkward questions</h2>
     <div class="more"><Answers list={questions} /></div>
-    <p class="ways"><a class="btn paper" href="/your-data/questions/">Ten questions to ask</a><span>anybody who sells you AI. One sheet to print, for your head of IT, your accountant and your lawyer.</span></p>
+    <p class="ways"><a class="btn paper" href="/your-data/questions/">Ten questions to print</a><span>One sheet for your head of IT, your accountant and your lawyer: what to ask anybody who sells you AI.</span></p>
   </section>
 
   <Talk title="Tell us which files you have, not what is in them" text="Two or three sentences are enough. No documents yet: we agree on a safe way first." />

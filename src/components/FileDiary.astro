@@ -24,8 +24,7 @@ const card = [
 ] as const;
 ---
 <form class="win diary" aria-label="The life of one file, in six moments">
-  {moments.map((m, i) => <input type="radio" name="moment" id={`m${i + 1}`} checked={i === 0} aria-label={m.name} />)}
-  <div class="strip">{moments.map((m, i) => <label for={`m${i + 1}`} class={`l${i + 1}`}>{m.name}</label>)}</div>
+  <div class="strip">{moments.map((m, i) => <span><input type="radio" name="moment" id={`m${i + 1}`} checked={i === 0} /><label for={`m${i + 1}`} class={`l${i + 1}`}>{m.name}</label></span>)}</div>
   <div class="told">
     <div class="texts" aria-live="polite">
       {moments.map((m, i) => (
@@ -65,7 +64,8 @@ const card = [
 
 <style>
   .diary { position: relative; display: grid; grid-template-columns: minmax(0, 33fr) minmax(0, 28fr); box-shadow: var(--shadow-page); overflow: hidden; }
-  .diary > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .strip span { position: relative; display: grid; }
+  .strip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 
   .strip { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: .75rem 1.75rem 0; border-bottom: 1px solid var(--line-2); }
   .strip::before { content: ''; position: absolute; left: 0; right: 0; top: 1.875rem; height: 1.5px; background: var(--line); }
@@ -98,15 +98,15 @@ const card = [
   /* the moment that is chosen */
   .t, .yours, .letter { display: none; }
   .texts .t { display: block; visibility: hidden; }
-  #m1:checked ~ .told .texts .t1, #m2:checked ~ .told .texts .t2, #m3:checked ~ .told .texts .t3, #m4:checked ~ .told .texts .t4, #m5:checked ~ .told .texts .t5, #m6:checked ~ .told .texts .t6 { visibility: visible; }
-  #m1:checked ~ * :is(.where, .top) .t1, #m2:checked ~ * :is(.where, .top) .t2, #m3:checked ~ * :is(.where, .top) .t3, #m4:checked ~ * :is(.where, .top) .t4, #m5:checked ~ * :is(.where, .top) .t5, #m6:checked ~ * :is(.where, .top) .t6 { display: inline; }
-  #m1:checked ~ .strip .l1, #m2:checked ~ .strip .l2, #m3:checked ~ .strip .l3, #m4:checked ~ .strip .l4, #m5:checked ~ .strip .l5, #m6:checked ~ .strip .l6 { color: var(--ink); }
-  #m1:checked ~ .strip .l1::before, #m2:checked ~ .strip :is(.l1, .l2)::before, #m3:checked ~ .strip :is(.l1, .l2, .l3)::before, #m4:checked ~ .strip :is(.l1, .l2, .l3, .l4)::before, #m5:checked ~ .strip label:not(.l6)::before, #m6:checked ~ .strip label::before { background: var(--petrol); box-shadow: 0 0 0 .375rem #fff; }
-  #m1:focus-visible ~ .strip .l1, #m2:focus-visible ~ .strip .l2, #m3:focus-visible ~ .strip .l3, #m4:focus-visible ~ .strip .l4, #m5:focus-visible ~ .strip .l5, #m6:focus-visible ~ .strip .l6 { outline: 2px solid var(--ink); outline-offset: -.25rem; border-radius: 4px; }
+  .diary:has(#m1:checked) .told .texts .t1, .diary:has(#m2:checked) .told .texts .t2, .diary:has(#m3:checked) .told .texts .t3, .diary:has(#m4:checked) .told .texts .t4, .diary:has(#m5:checked) .told .texts .t5, .diary:has(#m6:checked) .told .texts .t6 { visibility: visible; }
+  .diary:has(#m1:checked) :is(.where, .top) .t1, .diary:has(#m2:checked) :is(.where, .top) .t2, .diary:has(#m3:checked) :is(.where, .top) .t3, .diary:has(#m4:checked) :is(.where, .top) .t4, .diary:has(#m5:checked) :is(.where, .top) .t5, .diary:has(#m6:checked) :is(.where, .top) .t6 { display: inline; }
+  .diary:has(#m1:checked) .strip .l1, .diary:has(#m2:checked) .strip .l2, .diary:has(#m3:checked) .strip .l3, .diary:has(#m4:checked) .strip .l4, .diary:has(#m5:checked) .strip .l5, .diary:has(#m6:checked) .strip .l6 { color: var(--ink); }
+  .diary:has(#m1:checked) .strip .l1::before, .diary:has(#m2:checked) .strip :is(.l1, .l2)::before, .diary:has(#m3:checked) .strip :is(.l1, .l2, .l3)::before, .diary:has(#m4:checked) .strip :is(.l1, .l2, .l3, .l4)::before, .diary:has(#m5:checked) .strip label:not(.l6)::before, .diary:has(#m6:checked) .strip label::before { background: var(--petrol); box-shadow: 0 0 0 .375rem #fff; }
+  #m1:focus-visible + label, #m2:focus-visible + label, #m3:focus-visible + label, #m4:focus-visible + label, #m5:focus-visible + label, #m6:focus-visible + label { outline: 2px solid var(--ink); outline-offset: -.25rem; border-radius: 4px; }
   /* what the model does not need is gone: the place is there, the words are not */
-  :is(#m3, #m4):checked ~ .desk .out dd span { color: transparent; user-select: none; background: repeating-linear-gradient(135deg, var(--line) 0 1.5px, transparent 1.5px 6px); border-radius: 2px; }
-  :is(#m5, #m6):checked ~ .desk .card { display: none; }
-  #m5:checked ~ .desk .yours, #m6:checked ~ .desk .letter { display: block; }
+  .diary:has(:is(#m3, #m4):checked) .desk .out dd span { color: transparent; user-select: none; background: repeating-linear-gradient(135deg, var(--line) 0 1.5px, transparent 1.5px 6px); border-radius: 2px; }
+  .diary:has(:is(#m5, #m6):checked) .desk .card { display: none; }
+  .diary:has(#m5:checked) .desk .yours, .diary:has(#m6:checked) .desk .letter { display: block; }
 
   @media (max-width: 74.99rem) { .diary { grid-template-columns: minmax(0, 1fr); } .desk { border-inline-start: 0; border-top: 1px solid var(--line-2); min-height: 25rem; } .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } .strip::before { display: none; } }
   @media (max-width: 47.99rem) {
@@ -114,10 +114,10 @@ const card = [
     .strip { display: block; padding: .5rem 1.125rem; }
     .strip label { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; padding: 0; }
     .strip label::before { position: static; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
-    #m1:checked ~ .strip .l1::before, #m2:checked ~ .strip :is(.l1, .l2)::before, #m3:checked ~ .strip :is(.l1, .l2, .l3)::before, #m4:checked ~ .strip :is(.l1, .l2, .l3, .l4)::before, #m5:checked ~ .strip label:not(.l6)::before, #m6:checked ~ .strip label::before { box-shadow: none; }
+    .diary:has(#m1:checked) .strip .l1::before, .diary:has(#m2:checked) .strip :is(.l1, .l2)::before, .diary:has(#m3:checked) .strip :is(.l1, .l2, .l3)::before, .diary:has(#m4:checked) .strip :is(.l1, .l2, .l3, .l4)::before, .diary:has(#m5:checked) .strip label:not(.l6)::before, .diary:has(#m6:checked) .strip label::before { box-shadow: none; }
     .told { padding: 1.5rem 1.125rem 1.25rem; }
     .texts .t { display: none; }
-    #m1:checked ~ .told .texts .t1, #m2:checked ~ .told .texts .t2, #m3:checked ~ .told .texts .t3, #m4:checked ~ .told .texts .t4, #m5:checked ~ .told .texts .t5, #m6:checked ~ .told .texts .t6 { display: block; }
+    .diary:has(#m1:checked) .told .texts .t1, .diary:has(#m2:checked) .told .texts .t2, .diary:has(#m3:checked) .told .texts .t3, .diary:has(#m4:checked) .told .texts .t4, .diary:has(#m5:checked) .told .texts .t5, .diary:has(#m6:checked) .told .texts .t6 { display: block; }
     .where div { grid-template-columns: 9.5rem minmax(0, 1fr); gap: .75rem; }
     .desk { padding: 1rem; min-height: 23rem; }
     .card { padding: 1.25rem 1.125rem; }

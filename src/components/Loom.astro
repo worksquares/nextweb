@@ -22,15 +22,14 @@ const words = (w: (typeof ways)[number]) => w.line.filter((t): t is [string, str
 const y = (i: number) => 50 + i * 100;
 ---
 <form class="win loom" aria-label="One order, written in three ways, with one meaning">
-  {ways.map((w, i) => <input type="radio" name="way" id={`say-${w.id}`} checked={i === 0} aria-label={w.tab} />)}
-  <div class="tabs">{ways.map((w) => <label for={`say-${w.id}`} class={`tab-${w.id}`}>{w.tab}</label>)}</div>
+  <div class="tabs">{ways.map((w, i) => <span><input type="radio" name="way" id={`say-${w.id}`} checked={i === 0} /><label for={`say-${w.id}`} class={`tab-${w.id}`}>{w.tab}</label></span>)}</div>
   {ways.map((w) => (
     <div class={`one one-${w.id}`}>
       <p class="line" lang={w.lang}>“{w.line.map((t) => (Array.isArray(t) ? <b class:list={[t[1] === 'price' && 'asks']}>{t[0]}</b> : t))}”</p>
       <div class="weave">
         <ul lang={w.lang}>{words(w).map(([word, to]) => <li class:list={[to === 'price' && 'asks']}><span>{word}</span></li>)}</ul>
         <svg viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true">
-          {words(w).map(([, to], i) => { const j = means.findIndex((m) => m.id === to); return <path class:list={[to === 'price' && 'asks']} style={`--n:${i}`} pathLength="1" d={`M0 ${y(i)}C52 ${y(i)} 48 ${y(j)} 100 ${y(j)}`} />; })}
+          {words(w).map(([, to], i) => { const j = means.findIndex((m) => m.id === to); return <path class:list={[to === 'price' && 'asks']} d={`M0 ${y(i)}C52 ${y(i)} 48 ${y(j)} 100 ${y(j)}`} />; })}
         </svg>
         <ul class="means">{means.map((m) => <li class:list={[m.ask && 'you']}><i class:list={['sq', m.ask && 'you']} aria-hidden="true"></i><span>{m.text}</span></li>)}</ul>
       </div>
@@ -44,7 +43,8 @@ const y = (i: number) => 50 + i * 100;
 </style>
 <style>
   .loom { position: relative; box-shadow: var(--shadow-page); overflow: clip; }
-  .loom > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .tabs span { position: relative; }
+  .tabs input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .tabs { display: flex; gap: 2.25rem; padding: 0 2.25rem; border-bottom: 1px solid var(--line-2); }
   .tabs label { position: relative; display: flex; align-items: center; min-height: 3.75rem; color: var(--ink-3); font-size: 1.0625rem; font-weight: 500; letter-spacing: -.01em; cursor: pointer; transition: color .18s ease-out; }
   .tabs label:hover { color: var(--ink); }
@@ -68,14 +68,15 @@ const y = (i: number) => 50 + i * 100;
   .means .sq { margin-inline-start: -1.25rem; margin-inline-end: .375rem; }
   .you { font-weight: 500; }
 
-  #say-en:checked ~ .one-en, #say-ta:checked ~ .one-ta, #say-mix:checked ~ .one-mix { display: block; }
-  #say-en:checked ~ .tabs .tab-en, #say-ta:checked ~ .tabs .tab-ta, #say-mix:checked ~ .tabs .tab-mix { color: var(--ink); }
-  #say-en:checked ~ .tabs .tab-en::after, #say-ta:checked ~ .tabs .tab-ta::after, #say-mix:checked ~ .tabs .tab-mix::after { background: var(--petrol); }
-  #say-en:focus-visible ~ .tabs .tab-en, #say-ta:focus-visible ~ .tabs .tab-ta, #say-mix:focus-visible ~ .tabs .tab-mix { outline: 2px solid var(--ink); outline-offset: -.375rem; border-radius: 4px; }
+  .loom:has(#say-en:checked) .one-en, .loom:has(#say-ta:checked) .one-ta, .loom:has(#say-mix:checked) .one-mix { display: block; }
+  .loom:has(#say-en:checked) .tabs .tab-en, .loom:has(#say-ta:checked) .tabs .tab-ta, .loom:has(#say-mix:checked) .tabs .tab-mix { color: var(--ink); }
+  .loom:has(#say-en:checked) .tabs .tab-en::after, .loom:has(#say-ta:checked) .tabs .tab-ta::after, .loom:has(#say-mix:checked) .tabs .tab-mix::after { background: var(--petrol); }
+  #say-en:focus-visible + label, #say-ta:focus-visible + label, #say-mix:focus-visible + label { outline: 2px solid var(--ink); outline-offset: -.375rem; border-radius: 4px; }
   @media (prefers-reduced-motion: no-preference) {
-    path { stroke-dasharray: 1; animation: draw .7s cubic-bezier(.3, .6, .2, 1) calc(var(--n) * 70ms) backwards; }
+    .weave svg { animation: draw .7s cubic-bezier(.3, .6, .2, 1) backwards; }
   }
-  @keyframes draw { from { stroke-dashoffset: 1; } }
+  /* the threads come out from behind a curtain; dashes would break them, because the drawing is stretched */
+  @keyframes draw { from { clip-path: inset(-1rem 100% -1rem 0); } to { clip-path: inset(-1rem -2rem -1rem 0); } }
 
   @media (max-width: 47.99rem) {
     .loom { margin-inline: calc(-1 * var(--gutter) + .5rem); }
@@ -83,7 +84,7 @@ const y = (i: number) => 50 + i * 100;
     .tabs label { min-height: 2.75rem; }
     .tabs label::before { content: ''; width: .75rem; height: .75rem; margin-inline-end: .75rem; border-radius: 1.5px; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
     .tabs label::after { display: none; }
-    #say-en:checked ~ .tabs .tab-en::before, #say-ta:checked ~ .tabs .tab-ta::before, #say-mix:checked ~ .tabs .tab-mix::before { box-shadow: inset 0 0 0 .5rem var(--petrol); }
+    .loom:has(#say-en:checked) .tabs .tab-en::before, .loom:has(#say-ta:checked) .tabs .tab-ta::before, .loom:has(#say-mix:checked) .tabs .tab-mix::before { box-shadow: inset 0 0 0 .5rem var(--petrol); }
     .line { min-height: 0; padding: 1.375rem 1.125rem; }
     .weave { grid-template-columns: minmax(0, 10fr) minmax(0, 5fr) minmax(0, 12fr); padding: .75rem 1.125rem 1rem; }
     .weave li { height: 4.5rem; font-size: 1rem; }
