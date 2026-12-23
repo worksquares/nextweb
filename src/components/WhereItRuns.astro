@@ -1,0 +1,48 @@
+---
+/** Three places where data and model can be, compared, each with its drawback. The small drawings: your building, and where the file is. */
+const rows = ['Where the files are', 'Who can open them', 'What you need for it', 'The drawback'];
+const places = [
+  { name: 'Your own building', draw: 'home', cells: ['On a machine of yours. They never leave the building.', 'You, and us for as long as you give us access.', 'A machine that is strong enough, and somebody who looks after it.', 'You buy the machine and keep it running. When it stops, the work stops. Only a small model fits on it.'] },
+  { name: 'Your own cloud account', draw: 'cloud', cells: ['In the account you already have, in the country you set there.', 'Whoever you let in. You give us access, and you take it back.', 'An account, and somebody who can give us rights in it.', 'Your files are with a third party. Its bill grows with the work, and we have no say in it.'] },
+  { name: 'A provider in the country you choose', draw: 'rent', cells: ['On a rented machine in that country.', 'We do, for the work agreed with you. The provider runs the machine.', 'Only a decision: which country, and which provider.', 'Your files leave the building. You have to trust two companies, the provider and us.'] },
+];
+---
+<div class="places">
+  {places.map((p) => (
+    <section>
+      <svg viewBox="0 0 240 72" aria-hidden="true">
+        <path class="house" d="M1 71V25L37 5l36 20v46z" />
+        {p.draw !== 'home' && <path class="way" d="M73 48h85" />}
+        {p.draw === 'cloud' && <path class="house" d="M158 25h72v46h-72z" />}
+        {p.draw === 'rent' && <path class="away" d="M158 25h72v46h-72z" />}
+        <rect class="own" x="31" y="42" width="12" height="12" rx="1.5" />
+        {p.draw === 'home' ? <rect class="copy" x="49" y="42" width="12" height="12" rx="1.5" /> : <rect class="copy" x="188" y="42" width="12" height="12" rx="1.5" />}
+      </svg>
+      <h3>{p.name}</h3>
+      <dl>{p.cells.map((text, i) => <div class:list={[i === 3 && 'against']}><dt>{rows[i]}</dt><dd>{text}</dd></div>)}</dl>
+    </section>
+  ))}
+</div>
+
+<style>
+  .places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto repeat(4, auto); gap: 0 clamp(1.5rem, 3.4vw, 3.5rem); }
+  section { display: grid; grid-row: span 6; grid-template-rows: subgrid; }
+  svg { width: 15rem; height: 4.5rem; margin-bottom: 1.5rem; }
+  .house { fill: #fff; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+  .away { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 4 4; }
+  .way { stroke: var(--petrol); stroke-width: 1.5; }
+  .own { fill: none; stroke: var(--petrol); stroke-width: 1.5; }
+  .copy { fill: var(--petrol); }
+  h3 { max-width: 11em; padding-bottom: 1.25rem; }
+  dl { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+  dl div { padding-block: 1rem 1.125rem; border-top: 1px solid var(--line); }
+  dt { color: var(--ink-3); }
+  dd { max-width: 25em; margin-top: .25rem; }
+  .against dt { color: var(--ink); font-weight: 600; }
+  @media (max-width: 61.99rem) {
+    .places { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 3rem; }
+    section, dl { display: block; }
+    h3 { max-width: none; }
+    dl div:last-child { border-bottom: 1px solid var(--line); }
+  }
+</style>

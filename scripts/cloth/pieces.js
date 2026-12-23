@@ -12,7 +12,8 @@ const piece = ([aspect, across, x, y], change = {}, loose = {}) => {
 };
 const calm = { 'waves.0.amp': 3, 'waves.1.amp': 6 }, slow = { 'waves.0.amp': 4, 'waves.1.amp': 9 };
 const curtain = { 'cloth.dir': -12, 'cloth.len': 13, 'waves.0.amp': 4, 'waves.1.amp': 8, 'waves.1.dir': 4 }, across = { 'cloth.dir': -70, 'cloth.len': 11, 'waves.0.amp': 4, 'waves.1.amp': 8 };
-const thread = { ...calm, 'cloth.dir': -66, 'cloth.len': 10 }, lines = { ...calm, 'cloth.dir': -42 }, valley = { ...calm, 'cloth.dir': -62, 'cloth.len': 12 };
+const fold = { ...calm, 'cloth.dir': -62, 'cloth.len': 14 }, two = { ...calm, 'cloth.dir': -30, 'cloth.len': 9, 'cloth.amp0': 16, 'cloth.amp1': 16 };
+const shelter = { ...calm, 'cloth.dir': -62, 'cloth.len': 9, 'cloth.amp0': 26, 'cloth.amp1': 24 }, quiet = { ...calm, 'cloth.dir': -100, 'cloth.len': 12, 'cloth.amp0': 26, 'cloth.amp1': 26 };
 const coming = { scale: 13, whole: 0.7, fade: 1.1, spread: 0.3, rough: 1.1 };
 const leaving = { 'waves.0.amp': 2.5, 'waves.1.amp': 5, 'lift.group': 1.35, 'lift.rise': 0.25, 'lift.stay': 0.55, 'lift.fall': 0.85 }, alone = { open: 14, curl: 6, spin: 46, shrink: 0 };
 const near = (it, lens) => { it.cut.camera.lens = lens; return it; };
@@ -44,21 +45,21 @@ export const PIECES = {
   'contact-wide': near(piece([3, 6, -2.5, -3.1], leaving, { ...alone, lone: [0.64, 0.68, 13], wind: [0.06, 0.2, -0.12], part: 0.1 }), 0.18),
   'contact-hand': near(piece([1.4, 4.2, -2.9, -3], leaving, { ...alone, lone: [0.6, 0.64, 13], wind: [0.05, 0.3, -0.18], part: 0.14 }), 0.18),
   // how we work: one golden fold from the left to the right
-  'how-wide': piece([3, 14, 0, 0], thread),
-  'how-hand': piece([1.4, 7.5, 1, 0.5], thread),
+  'how-wide': piece([3, 14, 0, -1.6], fold),
+  'how-hand': piece([1.4, 8, 0.5, -1.4], fold),
   // documents: row under row, like the lines of a page
-  'documents-wide': piece([3, 7, 0, 1], lines),
-  'documents-hand': piece([1.4, 4.2, -0.6, 1], lines),
-  // language: the same row begins in gold and goes on in petrol, as a sentence does in two languages
-  'language-wide': near(piece([3, 9, 6, -5.5], calm), 0.14),
-  'language-hand': near(piece([1.4, 5, 5.4, -5.5], calm), 0.14),
-  // in-house: a sheltered place between two ridges
-  'inhouse-wide': piece([3, 14, 4, 4], valley),
-  'inhouse-hand': piece([1.4, 9.5, 3, 4], valley),
-  // your data: quiet, in the shade
-  'data-wide': piece([3, 14, 12, -6], calm),
-  'data-hand': piece([1.4, 8, 14, -6], calm),
-  // a page that isn't there: one square is missing
-  'gap-wide': near(piece([3, 4.6, -2.7, -3.1], leaving, { ...alone, lone: [0.62, 0.42, 13], wind: [0.4, 6, -3], part: 0.1 }), 0.18),
-  'gap-hand': near(piece([1.4, 3, -2.9, -3], leaving, { ...alone, lone: [0.6, 0.42, 13], wind: [0.4, 6, -3], part: 0.1 }), 0.18),
+  'documents-wide': near(piece([3, 8, -2, -2], calm), 0.24),
+  'documents-hand': near(piece([1.4, 4.4, -2, -2], calm), 0.24),
+  // language: so near that one sees the two threads which make one cloth
+  'language-wide': near(piece([3, 5, -3, -3], two), 0.12),
+  'language-hand': near(piece([1.4, 3, -3, -3], two), 0.12),
+  // in-house: a sheltered place between golden ridges
+  'inhouse-wide': piece([3, 16, 0, -0.6], shelter),
+  'inhouse-hand': piece([1.4, 10, 1, 0], shelter),
+  // your data: one long quiet fold
+  'data-wide': piece([3, 14, 0, -1.5], quiet),
+  'data-hand': piece([1.4, 8, 0, -1.5], quiet),
+  // a page that isn't there: one square is missing. A still, it has no film
+  'gap-wide': near(piece([3, 2, -2.7, -3.1], leaving, { ...alone, lone: [0.62, 0.42, 13], wind: [0.4, 6, -3], part: 0.1 }), 0.1),
+  'gap-hand': near(piece([1.4, 1.3, -2.8, -3.1], leaving, { ...alone, lone: [0.6, 0.42, 13], wind: [0.4, 6, -3], part: 0.1 }), 0.1),
 };

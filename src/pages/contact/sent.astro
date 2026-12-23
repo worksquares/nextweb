@@ -4,9 +4,9 @@ import Plain from '../../components/Plain.astro';
 import { COMPANY } from '../../lib/site';
 ---
 <Base title="Sent | Digisquares" description="Your message has arrived." hidden>
-  <Plain title="Thank you. Your message has arrived." piece="contact">
-    <p>A person reads it and writes back to the address you gave.</p>
-    <p>If you want to add something, write to <a class="go" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.</p>
-    <p class="ways"><a class="go" href="/">Back to the first page</a></p>
+  <Plain title="Thank you. Your message has arrived." piece="whole">
+    <p>A person reads it now and writes back to the address you gave: with two or three questions, or with an honest no.</p>
+    <p>Did you forget something? Write to <a class="go" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>. Please don’t send documents yet; we agree on a safe way first.</p>
+    <p class="ways"><a class="go" href="/how-we-work/">What comes next, step by step</a><a class="go" href="/">Back to the first page</a></p>
   </Plain>
 </Base>

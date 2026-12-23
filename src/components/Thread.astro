@@ -6,7 +6,7 @@
  */
 const steps = [
   { id: 'talk', title: 'The first talk', text: 'You write two or three sentences about a job that takes your people too long. A person reads them and writes back to you.',
-    need: 'Two or three sentences. No documents yet.', get: 'A first answer, also when it is “this is no job for a machine”.', decide: 'You decide if we talk on.' },
+    need: 'Two or three sentences. No documents yet.', get: 'A first answer, even if it is “this is not a job for a machine”.', decide: 'You decide if we talk on.' },
   { id: 'case', title: 'One case', text: 'Together we write down what a good result looks like, and how we will measure it. One job, not ten.',
     need: 'Somebody who does the job today.', get: 'The case, on one page.', decide: 'You decide which case.' },
   { id: 'data', title: 'Your data', text: 'We look at a sample before we promise anything. Then you hear what is missing, whether training is needed at all, and what it will cost.',
@@ -16,7 +16,7 @@ const steps = [
   { id: 'work', title: 'Daily work', text: 'It starts beside your people: it proposes, they approve. Prices and products change, so we keep watching, and what it gets wrong goes into the next training.',
     need: 'Somebody it may ask.', get: 'A record of what it did, and of what it got wrong.', decide: 'You decide how much it may do alone.' },
   { id: 'end', title: 'The end', text: 'The work ends when you say so. What we made is yours, and you can go on without us.',
-    need: 'Nothing more.', get: 'Everything that was made for you, and our word in writing that our copies are gone.', decide: '' },
+    need: 'Nothing more.', get: 'Everything we made for you, and a letter that says our copies are gone.', decide: '' },
 ];
 const wrong = [8, 21, 35, 40, 52], asked = [5, 17, 18, 31, 46, 58]; // of sixty
 ---
@@ -49,7 +49,7 @@ const wrong = [8, 21, 35, 40, 52], asked = [5, 17, 18, 31, 46, 58]; // of sixty
         {s.id === 'talk' && <div class="mail">
           <p class="to"><span>Our answer</span></p>
           <p>Good morning,</p>
-          <p>probably yes, for the orders that come as text. Two questions first. Is it kept what your people typed in for each email? And who knows which part is meant when a customer gives it another name?</p>
+          <p>probably yes, for the orders that come as text. Two questions first. Do you keep what your people type in for each email? And who knows which part is meant when a customer gives it another name?</p>
           <p>Digisquares</p>
         </div>}
         {s.id === 'case' && <>
@@ -70,7 +70,7 @@ const wrong = [8, 21, 35, 40, 52], asked = [5, 17, 18, 31, 46, 58]; // of sixty
           </ul>
           <dl class="fields">
             <div><dt>Is training needed?</dt><dd>For the part names, yes. For addresses and days a general model is enough.</dd></div>
-            <div><dt>The price</dt><dd>It stands here before you decide.</dd></div>
+            <div><dt>The price</dt><dd>It is on this page before you decide.</dd></div>
           </dl>
         </>}
         {s.id === 'test' && <>

@@ -346,3 +346,16 @@ test('an unknown subject becomes "Something else" and does not cost the enquiry'
   assert.equal(enquiry.about, 'Something else');
   assert.deepEqual(wrong, []);
 });
+
+test('the programs somebody works with are kept and sent; an empty field leaves no line in the email', async () => {
+  const mail = await mailServer();
+  const s = await service({ port: mail.port });
+  await s.post({ ...filled, programs: ' Tally,\n our own order book ' });
+  await until(() => mail.emails.length === 1);
+  assert.equal((await read(s.dir, 'enquiries.jsonl'))[0].programs, 'Tally, our own order book');
+  assert.match(open(mail.emails[0].raw).text, /^Programs: Tally, our own order book$/m);
+  await s.post();
+  await until(() => mail.emails.length === 2);
+  assert.doesNotMatch(open(mail.emails[1].raw).text, /Programs/);
+  assert.deepEqual(readEnquiry(new URLSearchParams({ ...filled, programs: 'x'.repeat(301) })).wrong, ['programs']);
+});
