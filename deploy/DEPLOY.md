@@ -1,6 +1,6 @@
 # DigiSquares website — direct OVH deployment
 
-GitHub stores source and tags only (owner ruling 2026-10-17): nothing runs there, so nothing on GitHub validates, publishes an image, creates a release or deploys this site. Validate locally on the exact candidate (`npm ci --legacy-peer-deps && npm run build && test -f out/index.html`). Production deployment is an operator action on the OVH host.
+GitHub stores source and tags only (owner ruling 2026-10-17): nothing runs there, so nothing on GitHub validates, publishes an image, creates a release or deploys this site. Validate locally on the exact candidate (`npm ci --ignore-scripts && npm run build && test -f dist/index.html && npm ci --prefix form --ignore-scripts && npm test`). Production deployment is an operator action on the OVH host.
 
 ## Live contract
 
@@ -37,13 +37,7 @@ The Azure Static Web Apps token is removed from the current tree, but it remains
 
 While the current `web` container is still running and healthy, edit `/opt/digisquares-web/docker-compose.yml` so the rendered service uses the stable image and no build context:
 
-```yaml
-services:
-  web:
-    image: worksquares/nextweb:ovh
-    ports:
-      - "127.0.0.1:4200:80"
-```
+`deploy/docker-compose.yml` in this repository is that file as it should be: the image, the one port, `form.env` with the mail settings (`deploy/form.env.example` shows their names) and `./enquiries`, the folder the contact form's enquiries are kept in.
 
 Remove the service's `build:` setting. Do **not** restart the service merely to make this file change: the first script run captures and tags the currently running immutable image before it builds a candidate, which supports the existing unlabelled first-cutover image. Other service settings may remain, but rendered Compose must contain exactly this image and port mapping.
 
@@ -68,6 +62,23 @@ bash /opt/digisquares-web/site/deploy/deploy-ovh.sh <40-character-sha>
 The script takes the estate-wide deployment lock; rejects a dirty checkout, unexpected origin, repository-local secrets, and an unsafe rendered Compose contract; fetches through the dedicated read-only key; and resolves the requested ref to a full commit SHA. It creates a temporary `git archive` of that SHA, records the archive SHA256, and builds `worksquares/nextweb:sha-<SHA>` directly from that archive. It never builds from or resets the mutable checkout.
 
 Before candidate build, it captures the running container's immutable image ID and tags that exact image as `worksquares/nextweb:rollback-<RUN_ID>`. Cutover retags the candidate as `worksquares/nextweb:ovh` and recreates only `web` with `--no-build --pull never`. Success requires HTTP 200 and the exact candidate image ID. Any command failure, `INT`, or `TERM` after mutation and before durable evidence automatically retags and restarts the exact captured image, verifies its image ID and health, and leaves the requested deployment failed.
+
+## The contact form
+
+The image holds a small service behind `/api/contact` (`form/`). It writes every enquiry to `enquiries/enquiries.jsonl` before it answers, sends it by email, and tries again until the mail server has taken it; `enquiries/sent.jsonl` lists the numbers of those that went out. Without mail settings it keeps them and sends them after the next start that has some. The folder belongs in the backup.
+
+```bash
+sudo docker logs --tail 20 digisquares-web | grep '^form:'
+sudo docker exec digisquares-web wget -q -O - http://127.0.0.1:3000/health   # {"ok":true,"sends":true,"waiting":0}
+```
+
+## The old addresses
+
+`nginx/old-addresses.map` says where each address of the old site leads. To ask a running container for all of them, from a checkout with its history:
+
+```bash
+node scripts/check-old-addresses.mjs http://127.0.0.1:4200
+```
 
 ## Verify
 

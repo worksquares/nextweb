@@ -1,0 +1,20 @@
+# Stands beside the checkout on the server. form.env holds the mail settings (form.env.example shows their names);
+# the enquiries are kept in ./enquiries, outside the container, and belong in the backup.
+services:
+  web:
+    image: worksquares/nextweb:ovh
+    container_name: digisquares-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4200:80"
+    env_file: form.env
+    volumes:
+      - ./enquiries:/var/lib/enquiries
+    extra_hosts:
+      # So that the mail server on this machine can be reached as host.docker.internal.
+      - "host.docker.internal:host-gateway"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
