@@ -98,4 +98,6 @@ const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll('
   @media (prefers-reduced-motion: no-preference) { .source > p, .then { transition: opacity .25s ease-out; } }
   @media (max-width: 61.99rem) { .reply { grid-template-columns: minmax(0, 1fr); } .from { border-inline-end: 0; border-bottom: 1px solid var(--line-2); } }
   @media (max-width: 47.99rem) { .reply { margin-inline: calc(-1 * var(--gutter) + .5rem); } .letter { padding: 1.125rem 1rem 1.25rem; } .says { font-size: 1.125rem; } }
+  /* a browser that does not know :has() shows the example as it stands at first */
+  @supports not selector(:has(a)) { .source > :nth-child(2) { visibility: visible; opacity: 1; } .reply .answers { display: none; } }
 </style>

@@ -90,4 +90,6 @@ const jobs: { id: string; name: string; asks: string; to?: string; steps: Step[]
     .show > section > .go { position: static; display: inline-block; margin-top: .75rem; }
     li.you { margin-inline: -.625rem; padding-inline: .625rem; }
   }
+  /* a browser that does not know :has() shows the example as it stands at first */
+  @supports not selector(:has(a)) { .show > :first-child { visibility: visible; opacity: 1; } }
 </style>

@@ -72,4 +72,6 @@ const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll('
   @media (prefers-reduced-motion: no-preference) { .texts > div { transition: opacity .25s ease-out; } }
   @media (max-width: 61.99rem) { .week { grid-template-columns: minmax(0, 1fr); } .beside { border-inline-start: 0; border-top: 1px solid var(--line-2); } }
   @media (max-width: 47.99rem) { .week { margin-inline: calc(-1 * var(--gutter) + .5rem); } .bar, .page { padding-inline: 1rem; } .beside { padding: 1.25rem 1rem; } .ask { margin-inline: -.5rem; } .who { gap: .25rem; } .who label { padding-inline: .75rem; } }
+  /* a browser that does not know :has() shows the example as it stands at first */
+  @supports not selector(:has(a)) { .texts > .board { visibility: visible; opacity: 1; } .week :is(.who, .answers) { display: none; } }
 </style>

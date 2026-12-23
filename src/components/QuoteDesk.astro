@@ -85,4 +85,6 @@ const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll('
   @media (prefers-reduced-motion: no-preference) { .remark p, .paper table, .when p { transition: opacity .25s ease-out; } }
   @media (max-width: 61.99rem) { .quote { grid-template-columns: minmax(0, 1fr); } .sheet { border-inline-start: 0; border-top: 1px solid var(--line-2); } }
   @media (max-width: 47.99rem) { .quote { margin-inline: calc(-1 * var(--gutter) + .5rem); } .desk { padding: 1.25rem 1rem; } .ask { margin-inline: -.5rem; padding-inline: .75rem; } .sheet { padding: .5rem; } .paper { padding: 1.125rem .875rem; } }
+  /* a browser that does not know :has() shows the example as it stands at first */
+  @supports not selector(:has(a)) { .quote :is(.four, .parts) { visibility: visible; opacity: 1; } .quote .answers { display: none; } }
 </style>

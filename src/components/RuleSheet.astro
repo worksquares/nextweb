@@ -16,7 +16,7 @@ const rules = [
       <li>
         <p class="step">{r.step}</p>
         <p class="set">{ways.map((w, i) => (r.means[i] ? <span class="opt"><input type="radio" name={`may-${r.id}`} id={`may-${r.id}-${i}`} checked={i === r.at} aria-label={`${r.step}: ${w}`} /><label for={`may-${r.id}-${i}`}><i class:list={['sq', signs[i]]}></i>{w}</label></span> : <span class="shut"><i class:list={['sq', signs[i]]}></i>{w}</span>))}</p>
-        <div class="means">{r.means.map((m) => <p>{m}</p>)}</div>
+        <div class="means">{r.means.map((m, i) => <p class:list={[i === r.at && 'first']}>{m}</p>)}</div>
       </li>
     ))}
   </ul>
@@ -48,4 +48,6 @@ const rules = [
     .set > * { flex: 1 1 auto; }
     .set label, .shut { justify-content: center; gap: .375rem; padding-inline: .375rem; }
   }
+  /* a browser that does not know :has() shows the example as it stands at first */
+  @supports not selector(:has(a)) { .means .first { visibility: visible; opacity: 1; } }
 </style>
