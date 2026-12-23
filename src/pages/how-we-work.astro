@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Opening from '../components/Opening.astro';
+import Thread from '../components/Thread.astro';
+import CaseReady from '../components/CaseReady.astro';
+import Questions from '../components/Questions.astro';
+import Talk from '../components/Talk.astro';
+const quote = [
+  { is: 'We quote after the first look at your data', text: 'Not before. A price without it would be a guess, and somebody would have to pay for the difference.' },
+  { is: 'What makes it more, what makes it less', text: 'How clean the examples are, how many kinds of paper there are, where it has to run, and how much it may do alone. You see each of them in the quote.' },
+  { is: 'If training is not needed', text: 'Then we tell you, and you don’t pay for it. Often a general model with the right documents beside it is enough.' },
+];
+const questions = [
+  { q: 'How long does it take?', a: 'It depends on the case and on the state of the data. After the first look we can say something true about it, and then it stands in the quote.' },
+  { q: 'Can we begin with several cases at once?', a: 'You can, but we advise you not to. The first case shows how your data, your people and we work together. The second one is easier because of it.' },
+  { q: 'What if we have no data worth the name?', a: 'Then you hear it at the second step, before you have paid for a training. We tell you what to keep from now on, so that there is something to learn from later.' },
+  { q: 'Where do our documents go meanwhile?', a: 'Where you say, and you know the place before the first file moves.', to: { href: '/your-data/', label: 'What happens to your data' } },
+];
+---
+<Base title="How we work | Digisquares" description="From the first two or three sentences to daily work: what we need at each step, what you get, and what you decide. You can stop after every step.">
+  <Opening piece="how" title="You can stop after every step" alt="One golden fold of the cloth runs from the left to the right, and on both sides of it lies petrol shade.">
+    <p slot="lead">We start with one case. Every step ends with a page in your hand and a decision that is yours. Try it: the buttons below do what they say.</p>
+  </Opening>
+  <div class="in"><Thread /></div>
+
+  <section class="part mist" id="ready" aria-labelledby="h-ready">
+    <div class="in">
+      <h2 id="h-ready">Is your case ready? <span>Seven questions. What you choose stays on this page.</span></h2>
+      <div class="more"><CaseReady /></div>
+    </div>
+  </section>
+
+  <section class="part in" aria-labelledby="h-quote">
+    <h2 id="h-quote">What it costs, <span>and when you know it</span></h2>
+    <dl class="more rows">{quote.map((s) => <div><dt>{s.is}</dt><dd>{s.text}</dd></div>)}</dl>
+  </section>
+
+  <section class="part in asks" aria-labelledby="h-ask">
+    <h2 id="h-ask">What people ask before they start</h2>
+    <div class="more"><Questions list={questions} /></div>
+  </section>
+
+  <Talk title="It begins with two or three sentences" text="Write them now, in your own words. A person reads them and writes back to you." />
+</Base>
+
+<style>
+  .asks { padding-top: 0; }
+</style>
