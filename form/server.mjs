@@ -49,19 +49,23 @@ function visitor(headers) {
   return isIP(last) ? last : null;
 }
 
-/** Counts in memory only: no address is ever written down. Visitors without an address share one larger limit. */
-function limiter({ perVisitor, perHourUnknown }, now) {
+/**
+ * Counts in memory only, and forgets an address an hour after its last enquiry: the privacy statement says so.
+ * No address is ever written down. Visitors without one share a larger limit.
+ */
+export function limiter({ perVisitor, perHourUnknown }, now = Date.now, later = setTimeout) {
   const times = new Map();
-  return (address) => {
-    const from = now() - HOUR;
-    if (times.size > 5000) for (const [key, list] of times) if (list.at(-1) < from) times.delete(key);
+  const forget = () => { for (const [key, list] of times) if (list.at(-1) <= now() - HOUR) times.delete(key); };
+  const free = (address) => {
     const key = address ?? 'unknown';
-    const recent = (times.get(key) ?? []).filter((t) => t > from);
-    const free = recent.length < (address ? perVisitor : perHourUnknown);
-    if (free) recent.push(now());
-    times.set(key, recent);
-    return free;
+    const recent = (times.get(key) ?? []).filter((t) => t > now() - HOUR);
+    if (recent.length >= (address ? perVisitor : perHourUnknown)) return false;
+    times.set(key, [...recent, now()]);
+    later(forget, HOUR)?.unref?.();
+    return true;
   };
+  free.remembers = () => times.size;
+  return free;
 }
 
 function readBody(request) {

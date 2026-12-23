@@ -13,7 +13,8 @@ npm test                                   # the form's service, and every old a
 | Folder | What |
 | --- | --- |
 | `src/pages` | the pages |
-| `src/legal` | the legal texts, word for word; `scripts/compare-legal.mjs` compares them with another copy of the site |
+| `src/legal` | the legal texts; a page exists as soon as its text does |
+| `legal-drafts` | drafts of those texts, not part of the site |
 | `src/lib/site.ts` | the facts about the company, once, for every page |
 | `form` | the service that takes the contact form: it keeps every enquiry, then sends it by email until it has arrived |
 | `nginx` | the web server's set-up, and `old-addresses.map`, where each address of the old site leads |

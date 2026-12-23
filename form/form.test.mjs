@@ -10,7 +10,7 @@ import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { Enquiries } from './enquiries.mjs';
 import { mailer } from './mail.mjs';
-import { contactServer, readEnquiry } from './server.mjs';
+import { contactServer, limiter, readEnquiry } from './server.mjs';
 
 const cleanUp = [];
 after(async () => { for (const step of cleanUp.reverse()) await step(); });
@@ -270,6 +270,22 @@ test('five an hour for a visitor, counted by the address the proxy gives, never 
   time += 60 * 60 * 1000 + 1;
   assert.deepEqual(goesTo(await from('203.0.113.7')), [303, '/contact/sent/']);
   for (let i = 0; i < 20; i++) assert.deepEqual(goesTo(await from(null)), [303, '/contact/sent/'], 'without an address nobody is shut out after five');
+});
+
+test('an address is forgotten an hour after its last enquiry', () => {
+  let time = 0;
+  const waiting = [];
+  const free = limiter({ perVisitor: 2, perHourUnknown: 9 }, () => time, (what, ms) => { waiting.push({ what, at: time + ms }); });
+  const pass = (ms) => { time += ms; for (const step of waiting.filter((w) => w.at <= time)) step.what(); };
+  const minute = 60 * 1000;
+  assert.equal(free('203.0.113.7'), true);
+  pass(30 * minute);
+  assert.equal(free('203.0.113.7'), true);
+  assert.equal(free('203.0.113.7'), false);
+  pass(30 * minute);
+  assert.equal(free.remembers(), 1, 'the second enquiry is only half an hour old');
+  pass(30 * minute);
+  assert.equal(free.remembers(), 0);
 });
 
 test('letters of every script arrive, and nobody can write a header of his own', async () => {
