@@ -14,11 +14,12 @@ import { readMap } from './stand-in.mjs';
 const DIST = process.argv[2] ?? fileURLToPath(new URL('../dist', import.meta.url)), SITE = 'https://digisquares.com';
 const walk = (dir) => readdirSync(dir).flatMap((name) => { const path = join(dir, name); return statSync(path).isDirectory() ? walk(path) : [path]; });
 const decode = (text) => text.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'");
-const files = walk(DIST), pages = new Map(), wrong = [], outside = new Map(), old = new Set(readMap().map((r) => r.from.toLowerCase()));
+// The proof files of the search engines are not pages. The legal texts stand word for word as they were agreed, with their links.
+const PROOF = /^(google[0-9a-f]+|BingSiteAuth)\./, AGREED = /^\/legal\//;
+const files = walk(DIST).filter((f) => !PROOF.test(relative(DIST, f))), pages = new Map(), wrong = [], outside = new Map(), old = new Set(readMap().map((r) => r.from.toLowerCase()));
 for (const file of files.filter((f) => f.endsWith('.html'))) {
   const at = '/' + relative(DIST, file).replaceAll('\\', '/').replace(/(^|\/)index\.html$/, '$1');
   const html = readFileSync(file, 'utf8');
-  if (!/<html/.test(html)) continue; // a search engine's file that proves the site is ours
   pages.set(at, { html, ids: new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => decode(m[1]))) });
 }
 const isThere = (path) => (pages.has(path) ? 'page' : !path.endsWith('/') && existsSync(join(DIST, decodeURIComponent(path))) && statSync(join(DIST, decodeURIComponent(path))).isFile() ? 'file' : null);
@@ -28,11 +29,10 @@ function follow(from, target) {
   asked++;
   if (/^(mailto|tel|data):/.test(target)) return;
   const url = new URL(target, SITE + from);
-  if (url.origin !== SITE) { if (url.protocol !== 'https:' && !from.startsWith('/legal/')) wrong.push(`${from}: ${target} is not https`); outside.set(url.href, [...(outside.get(url.href) ?? []), from]); return; }
+  if (url.origin !== SITE) { if (url.protocol !== 'https:' && !AGREED.test(from)) wrong.push(`${from}: ${target} is not https`); outside.set(url.href, [...(outside.get(url.href) ?? []), from]); return; }
   if (url.pathname === '/api/contact') return;
-  const former = old.has(url.pathname.replace(/(.)\/$/, '$1').toLowerCase());
-  if (former && from.startsWith('/legal/')) return; // today's legal words keep the links they had; the list takes them on
-  if (!isThere(url.pathname)) return wrong.push(`${from}: ${target} leads nowhere${former ? ' but through the list of old addresses' : ''}`);
+  if (!isThere(url.pathname) && AGREED.test(from) && old.has(url.pathname.replace(/(.)\/$/, '$1').toLowerCase())) return;
+  if (!isThere(url.pathname)) return wrong.push(`${from}: ${target} leads nowhere${old.has(url.pathname.replace(/(.)\/$/, '$1').toLowerCase()) ? ' but through the list of old addresses' : ''}`);
   if (url.hash.length > 1 && !url.hash.includes('=') && !pages.get(url.pathname)?.ids.has(decodeURIComponent(url.hash.slice(1)))) wrong.push(`${from}: there is no ${url.hash} on ${url.pathname}`);
 }
 
@@ -55,7 +55,7 @@ for (const [at, { html, ids }] of pages) {
     if (picture) follow(at, picture);
     for (const [seen, what] of [[titles, title], [words, text]]) seen.set(what, [...(seen.get(what) ?? []), at]);
   }
-  for (const [tag] of body.matchAll(/<img\b[^>]*>/g)) if (!/\salt[\s=>]/.test(tag)) wrong.push(`${at}: a picture without words: ${tag.slice(0, 90)}`);
+  for (const [tag] of body.matchAll(/<img\b[^>]*>/g)) if (!/\salt=/.test(tag)) wrong.push(`${at}: a picture without words: ${tag.slice(0, 90)}`);
   const all = [...body.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   for (const id of new Set(all)) if (all.filter((x) => x === id).length > 1) wrong.push(`${at}: the id "${id}" is there twice`);
   for (const [, id] of body.matchAll(/<label\b[^>]*\sfor="([^"]+)"/g)) if (!ids.has(id)) wrong.push(`${at}: a label for "${id}", which isn't there`);

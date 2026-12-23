@@ -24,7 +24,6 @@
 html { color-scheme: light; -webkit-text-size-adjust: 100%; }
 /* on very wide screens everything grows a little with the picture */
 @media (min-width: 100rem) { html { font-size: clamp(1rem, 1rem + (100vw - 100rem) * .0075, 1.375rem); } }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { margin: 0; background: #fff; color: var(--ink); font: 400 1.0625rem/1.5 'Schibsted Grotesk', system-ui, sans-serif; font-synthesis: none; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 h1, h2, h3, p, figure, table, dl, dd, ol, ul, fieldset, legend, address { margin: 0; padding: 0; border: 0; }
 ol, ul { list-style: none; }
@@ -75,6 +74,8 @@ h2 span, h3 span { color: var(--ink-3); }
 /* ---- sections */
 .in { max-width: calc(var(--wide) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
 .part { padding-block: clamp(5rem, 9.5vw, 8.5rem); }
+/* what is far below the first screen is laid out when somebody comes near it: a long page then starts as fast as a short one */
+@media screen { main > :is(section, div):nth-of-type(n + 3) { content-visibility: auto; contain-intrinsic-size: auto 60rem; } }
 .mist { background: var(--mist); }
 .more { margin-top: clamp(2.25rem, 3.4vw, 3rem); }
 /* a list of facts between hairlines: what it is, and what there is to say about it */
