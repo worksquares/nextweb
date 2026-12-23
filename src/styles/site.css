@@ -61,7 +61,9 @@ h2 span, h3 span { color: var(--ink-3); }
 .btn.paper:hover { background: var(--glow); }
 .go { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; text-decoration: underline; text-decoration-color: rgb(10 20 24 / .3); text-decoration-thickness: 1px; text-underline-offset: .32em; cursor: pointer; transition: text-decoration-color .18s ease-out; }
 .go:hover { text-decoration-color: currentColor; }
-.ways { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: 2rem; }
+.ways { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; margin-top: 2rem; }
+/* tall enough for a finger */
+.ways .go { padding-block: .25rem; }
 
 /* ---- a product window */
 .win { background: #fff; border-radius: 8px; box-shadow: var(--shadow); color: var(--ink); font-size: 1rem; line-height: 1.4; }
