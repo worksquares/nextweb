@@ -1,20 +1,30 @@
 ---
-/** Is your case ready? Seven questions, five honest answers. Which one is shown is worked out by CSS; nothing is sent or kept. */
+/** Is your case ready? Seven questions, six honest answers. CSS works out which one fits, and shows it as soon as it is certain. */
 import { READY } from '../lib/ready';
-const first = [
-  { id: 'often', text: 'Choose a job that comes up every day. One that comes up now and then won’t pay for the work.' },
-  { id: 'agree', text: 'Write down what is right. As long as two people answer differently, a model learns both.' },
-  { id: 'kept', text: 'Keep both from today: what comes in, and what your people make of it. That is what a model learns from.' },
-  { id: 'seen', text: 'Decide who looks at the results before they count.' },
+/** What is added to an answer that means work: where a person is needed, the square is copper. */
+const more = [
+  { id: 'test', you: true, text: 'First write down a few dozen cases with the right result. They are the test.' },
+  { id: 'calls', you: false, text: 'First it has to understand your callers. That is the first test.' },
+  { id: 'agent', you: false, text: 'An agent does the rest, with a user of its own and a person for the exceptions.' },
+  { id: 'money', you: true, text: 'It proposes and a person approves, until the test says otherwise.' },
+  { id: 'harm', you: true, text: 'A person decides every single time. AI may only prepare.' },
+];
+const answers = [
+  { id: 'rare', title: 'Not worth it', text: 'By hand it costs less. Take a job that comes up every day.' },
+  { id: 'software', title: 'Ordinary software', text: 'A fixed rule in the program you have is cheaper, and it never guesses. Ask its maker first.' },
+  { id: 'general', title: 'A general model with your documents', text: 'That is enough. You don’t need training.', to: '/custom-ai-training/', way: 'The four ways, compared' },
+  { id: 'trained', title: 'A trained model', text: 'Your words and your judgement are not on the internet. You have the cases to teach them.', to: '/custom-ai-training/#way', way: 'How a case becomes a model' },
+  { id: 'first', title: 'A general model first', text: 'With your documents, and a person who corrects it. The corrections become the cases for a later training.', to: '/custom-ai-training/', way: 'The four ways, compared' },
+  { id: 'later', title: 'Not yet', text: 'From today, keep each case together with the right result. Without them nobody can prove that it works. You don’t need us for that.' },
 ];
 ---
 <form class="win ready" aria-label="Seven questions about your case">
   <ol class="asks">
     {READY.map((q) => (
-      <li>
+      <li class={`q-${q.id}`}>
         <fieldset>
           <legend>{q.ask}</legend>
-          <div class="two">
+          <div class="say">
             {q.say.map((say, i) => <span><input type="radio" name={q.id} id={`${q.id}-${i + 1}`} value={i + 1} /><label for={`${q.id}-${i + 1}`}>{say}</label></span>)}
           </div>
         </fieldset>
@@ -24,42 +34,25 @@ const first = [
   <div class="says">
     <div class="stay" aria-live="polite">
       <p class="dots" aria-hidden="true">{READY.map((q) => <i class={`sq no d-${q.id}`}></i>)}</p>
-      <p class="wait">The answer appears here when you have answered all seven. It may well be “not yet”.</p>
-
-      <div class="answer a-general">
-        <h3>A general model with your documents is enough</h3>
-        <p>What the job needs is written down, and the machine only has to find it. You don’t need a training. You need somebody who keeps the documents up to date.</p>
-        <p><a class="go" href="/custom-ai-training/">The four ways, compared</a></p>
-      </div>
-      <div class="answer a-trained">
-        <h3>Training a model pays</h3>
-        <p>Your people know something that is not written down. There are examples of it, and everybody agrees on what is right. That can be learned.</p>
-        <p><a class="go" href="/custom-ai-training/#way">How a case becomes a trained model</a></p>
-      </div>
-      <div class="answer a-agent">
-        <h3>This is a job for an agent</h3>
-        <p>It ends with something done in your programs. An agent reads, looks up, fills in, and asks you where it isn’t sure. <span class="plus">What only your people know, it learns from your past cases first.</span></p>
-        <p><a class="go" href="/ai-agents/">What an agent does</a></p>
-      </div>
-      <div class="answer a-software">
-        <h3>Ordinary software may do it</h3>
-        <p>What comes in always looks the same, and the rules are written down. Ask the maker of your program first. That is cheaper than we are.</p>
-      </div>
-      <div class="answer a-later">
-        <h3>Not yet. This comes first:</h3>
-        <ul>{first.map((f) => <li class={`f-${f.id}`}><i class="sq you" aria-hidden="true"></i><p>{f.text}</p></li>)}</ul>
-        <p>All of this you can do without us.</p>
-      </div>
-      <p class="ways end"><a class="btn" href="/contact/" data-carry>Write to us with these answers</a><button class="go" type="reset">Again</button></p>
+      <p class="wait">The answer appears here as soon as it is certain. It may well be “not worth it” or “not yet”.</p>
+      {answers.map((a) => (
+        <div class={`answer a-${a.id}`}>
+          <h3>{a.title}</h3>
+          <p>{a.text}</p>
+          {a.to && <p><a class="go" href={a.to}>{a.way}</a></p>}
+        </div>
+      ))}
+      <ul class="more-of">{more.map((m) => <li class={`f-${m.id}`}><i class:list={['sq', m.you && 'you']} aria-hidden="true"></i><p>{m.text}</p></li>)}</ul>
+      <p class="ways end"><a class="btn" href="/contact/" data-carry>Put these answers into a message</a><button class="go" type="reset">Again</button></p>
     </div>
   </div>
 </form>
 
 <script>
-  // The answers travel behind the # of the address, so no server sees them; without a script the button simply leads to the form.
+  // Without a script the button simply leads to the form.
   import { CARRY, READY } from '../lib/ready';
   const form = document.querySelector<HTMLFormElement>('.ready')!, link = form.querySelector<HTMLAnchorElement>('[data-carry]')!;
-  const note = () => { const data = new FormData(form), all = READY.map((q) => data.get(q.id)); link.hash = all.every(Boolean) ? CARRY + all.join('') : ''; };
+  const note = () => { const data = new FormData(form), digits = READY.map((q) => data.get(q.id) ?? 0).join(''); link.hash = /[1-9]/.test(digits) ? CARRY + digits : ''; };
   form.addEventListener('change', note);
   form.addEventListener('reset', () => setTimeout(note));
   note();
@@ -69,51 +62,56 @@ const first = [
   .ready { display: grid; grid-template-columns: minmax(0, 36fr) minmax(0, 25fr); box-shadow: var(--shadow-page); }
   .asks { padding: .5rem 1.75rem; }
   .asks li + li { border-top: 1px solid var(--line-2); }
-  fieldset { padding-block: 1.25rem 1.375rem; }
-  legend { float: left; width: 100%; max-width: 32em; margin-bottom: .75rem; font-size: 1.125rem; font-weight: 500; line-height: 1.35; letter-spacing: -.01em; text-wrap: pretty; }
-  .two { clear: both; display: flex; flex-wrap: wrap; gap: .5rem; }
-  .two span { position: relative; }
-  .two input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .two label { display: flex; align-items: center; gap: .625rem; min-height: 2.75rem; padding: .375rem 1.125rem .375rem .875rem; border-radius: var(--r); box-shadow: inset 0 0 0 1px #7d898e; cursor: pointer; transition: box-shadow .18s ease-out; }
-  .two label::before { content: ''; flex: none; width: .75rem; height: .75rem; border-radius: 1.5px; box-shadow: inset 0 0 0 1.5px var(--ink-3); transition: box-shadow .18s ease-out; }
-  .two label:hover { box-shadow: inset 0 0 0 1px var(--ink); }
-  .two input:checked + label { box-shadow: inset 0 0 0 1.5px var(--ink); font-weight: 500; }
-  .two input:checked + label::before { box-shadow: inset 0 0 0 .5rem var(--petrol); }
-  .two input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .asks li { transition: opacity .25s ease-out; }
+  fieldset { padding-block: 1.125rem 1.25rem; }
+  legend { float: left; width: 100%; max-width: 34em; margin-bottom: .6875rem; font-size: 1.125rem; font-weight: 500; line-height: 1.35; letter-spacing: -.01em; text-wrap: pretty; }
+  .say { clear: both; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .say span { position: relative; }
+  .say input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .say label { display: flex; align-items: center; gap: .625rem; min-height: 2.75rem; padding: .375rem 1.125rem .375rem .875rem; border-radius: var(--r); box-shadow: inset 0 0 0 1px #7d898e; line-height: 1.3; cursor: pointer; transition: box-shadow .18s ease-out; }
+  .say label::before { content: ''; flex: none; width: .75rem; height: .75rem; border-radius: 1.5px; box-shadow: inset 0 0 0 1.5px var(--ink-3); transition: box-shadow .18s ease-out; }
+  .say label:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+  .say input:checked + label { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .say input:checked + label::before { box-shadow: inset 0 0 0 .5rem var(--petrol); }
+  .say input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
 
   .says { padding: 2.25rem; border-radius: 0 8px 8px 0; background: var(--mist); border-inline-start: 1px solid var(--line-2); }
   .stay { position: sticky; top: 2.25rem; }
   .dots { display: flex; gap: .375rem; margin-bottom: 1.75rem; }
   .dots .sq { width: 1.25rem; height: 1.25rem; border-radius: 2px; transition: box-shadow .25s ease-out; }
-  .wait { max-width: 19em; color: var(--ink-2); font-size: 1.1875rem; line-height: 1.45; }
-  .answer, .end, .plus, .answer li { display: none; }
+  .wait { max-width: 20em; color: var(--ink-2); font-size: 1.1875rem; line-height: 1.45; }
+  .answer, .more-of, .more-of li, .end { display: none; }
   .answer h3 { max-width: 12em; font-size: clamp(1.625rem, 2.4vw, 2.125rem); line-height: 1.12; letter-spacing: -.026em; }
-  .answer > p { max-width: 27em; margin-top: 1rem; color: var(--ink-2); font-size: 1.0625rem; line-height: 1.5; }
-  .answer ul { margin-top: 1.25rem; }
-  .answer li { grid-template-columns: .75rem minmax(0, 1fr); gap: .875rem; align-items: baseline; padding-block: .875rem; border-top: 1px solid var(--line); }
-  .answer li p { max-width: 26em; }
+  .answer p { max-width: 27em; margin-top: 1rem; color: var(--ink-2); font-size: 1.125rem; line-height: 1.5; }
+  .more-of { margin-top: 1.5rem; }
+  .more-of li { grid-template-columns: .75rem minmax(0, 1fr); gap: .875rem; align-items: baseline; padding-block: .8125rem; border-top: 1px solid var(--line); }
+  .more-of p { max-width: 26em; }
   .end { margin-top: 1.75rem; }
 
-  .ready:has([name='often']:checked) .d-often, .ready:has([name='comes']:checked) .d-comes, .ready:has([name='does']:checked) .d-does, .ready:has([name='stands']:checked) .d-stands,
-  .ready:has([name='kept']:checked) .d-kept, .ready:has([name='agree']:checked) .d-agree, .ready:has([name='seen']:checked) .d-seen { box-shadow: inset 0 0 0 1rem var(--petrol); }
+  .ready:has([name='often']:checked) .d-often, .ready:has([name='rule']:checked) .d-rule, .ready:has([name='comes']:checked) .d-comes, .ready:has([name='stranger']:checked) .d-stranger,
+  .ready:has([name='cases']:checked) .d-cases, .ready:has([name='end']:checked) .d-end, .ready:has([name='cost']:checked) .d-cost { box-shadow: inset 0 0 0 1rem var(--petrol); }
 
-  /* all seven are chosen: exactly one of each pair is, so nothing is left without a choice */
-  .ready:has([name='often']:checked):has([name='comes']:checked):has([name='does']:checked):has([name='stands']:checked):has([name='kept']:checked):has([name='agree']:checked):has([name='seen']:checked) {
-    .wait { display: none; }
-    .end { display: flex; }
-    .a-general { display: block; }
-    /* the knowledge stands in heads: a trained model */
-    &:has(#stands-2:checked) { .a-trained { display: block; } .a-general { display: none; } .plus { display: inline; } }
-    /* something has to be done: an agent */
-    &:has(#does-2:checked) { .a-agent { display: block; } .a-general, .a-trained { display: none; } }
-    /* always the same file, and the rules are written: ordinary software */
-    &:has(#comes-2:checked):has(#stands-1:checked) { .a-software { display: block; } .a-general, .a-agent { display: none; } }
-    /* and before all of them: what has to come first */
-    &:is(:has(#often-2:checked), :has(#agree-2:checked), :has(#seen-2:checked), :has(#stands-2:checked):has(#kept-2:checked)) { .a-later { display: block; } .a-general.a-general, .a-trained.a-trained, .a-agent.a-agent, .a-software.a-software { display: none; } }
-    &:has(#often-2:checked) .f-often, &:has(#agree-2:checked) .f-agree, &:has(#seen-2:checked) .f-seen, &:has(#stands-2:checked):has(#kept-2:checked) .f-kept { display: grid; }
+  /* a few times a month: that alone decides */
+  .ready:has(#often-3:checked) { .wait { display: none; } .a-rare { display: block; } .end { display: flex; } .asks li:not(.q-often) { opacity: .62; } }
+  .ready:has(:is(#often-1, #often-2):checked) {
+    /* a fixed rule, and fields of a program: these two decide */
+    &:has(#rule-1:checked):has(#comes-1:checked) { .wait { display: none; } .a-software { display: block; } .end { display: flex; } .asks li:is(.q-stranger, .q-cases, .q-end, .q-cost) { opacity: .62; } }
+    /* everything else needs all seven */
+    &:has([name='rule']:checked):has([name='comes']:checked):has([name='stranger']:checked):has([name='cases']:checked):has([name='end']:checked):has([name='cost']:checked):not(:has(#rule-1:checked):has(#comes-1:checked)) {
+      .wait { display: none; }
+      .end { display: flex; }
+      &:has(#stranger-1:checked) { .a-general { display: block; } }
+      &:has(#stranger-2:checked):has(#cases-1:checked) { .a-trained { display: block; } }
+      &:has(#stranger-2:checked):has(#cases-2:checked) { .a-first { display: block; } }
+      &:has(#stranger-2:checked):has(#cases-3:checked) { .a-later { display: block; } }
+      &:not(:has(#stranger-2:checked):has(#cases-3:checked)) {
+        .more-of { display: block; }
+        &:has(#stranger-1:checked):has(#cases-3:checked) .f-test, &:has(#comes-3:checked) .f-calls, &:has(#end-2:checked) .f-agent, &:has(#cost-2:checked) .f-money, &:has(#cost-3:checked) .f-harm { display: grid; }
+      }
+    }
   }
   /* a browser that can't work it out shows all the answers */
-  @supports not selector(:has(a)) { .wait, .dots { display: none; } .answer { display: block; } .answer + .answer { margin-top: 2rem; } .answer li { display: grid; } }
+  @supports not selector(:has(a)) { .wait, .dots { display: none; } .answer, .more-of { display: block; } .more-of li { display: grid; } .answer + .answer { margin-top: 2rem; } }
 
   @media (max-width: 61.99rem) { .ready { grid-template-columns: minmax(0, 1fr); } .says { border-inline-start: 0; border-top: 1px solid var(--line-2); border-radius: 0 0 8px 8px; min-height: 18rem; } }
   @media (max-width: 47.99rem) {

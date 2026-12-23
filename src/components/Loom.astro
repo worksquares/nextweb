@@ -1,0 +1,95 @@
+---
+/**
+ * One order, written in three ways: the words change, their order changes, and every thread ends at the same meaning. On the
+ * left the words as they come in the sentence, on the right what the order book needs, always in the same order. The rows have
+ * one height, so the threads need no measuring. Radio buttons and CSS, no script. The Tamil has its own small typeface.
+ */
+const means = [
+  { id: 'pump', text: 'Pump 2214, bronze impeller' },
+  { id: 'count', text: '10 pieces' },
+  { id: 'flange', text: 'Flange, drawing 7' },
+  { id: 'place', text: 'Customer 1187, second address' },
+  { id: 'day', text: 'Must leave by 11 January' },
+  { id: 'price', text: '₹\u00a08,450 in October, or ₹\u00a08,900 today?', ask: true },
+];
+/** The sentence in pieces: a plain string is only said, a pair is a word that means something. */
+const ways: { id: string; tab: string; lang: string; line: (string | [string, string])[] }[] = [
+  { id: 'en', tab: 'In English', lang: 'en', line: ['Need ', ['10 nos', 'count'], ' of ', ['2214-B', 'pump'], ' at ', ['Erode', 'place'], ' ', ['before Pongal', 'day'], ', with the ', ['old flange', 'flange'], '. ', ['Same price as last time', 'price'], '.'] },
+  { id: 'ta', tab: 'In Tamil', lang: 'ta', line: [['2214-B பம்ப்', 'pump'], ' ', ['10 பீஸ்', 'count'], ' ', ['பொங்கலுக்கு முன்னாடி', 'day'], ' ', ['ஈரோட்டுக்கு', 'place'], ' வேணும். ', ['பழைய ஃபிளேஞ்ச்', 'flange'], ' போடுங்க. ', ['விலை போன தடவை மாதிரியே', 'price'], '.'] },
+  { id: 'mix', tab: 'In both, as people type', lang: 'ta-Latn', line: [['Pazhaya flange', 'flange'], ' potta ', ['2214-B', 'pump'], ' ', ['10 nos', 'count'], ', ', ['Pongal-ku munnadi', 'day'], ' ', ['Erode-ku', 'place'], ' anuppunga. ', ['Rate pona thadava mathiri', 'price'], '.'] },
+];
+const words = (w: (typeof ways)[number]) => w.line.filter((t): t is [string, string] => Array.isArray(t));
+const y = (i: number) => 50 + i * 100;
+---
+<form class="win loom" aria-label="One order, written in three ways, with one meaning">
+  {ways.map((w, i) => <input type="radio" name="way" id={`say-${w.id}`} checked={i === 0} aria-label={w.tab} />)}
+  <div class="tabs">{ways.map((w) => <label for={`say-${w.id}`} class={`tab-${w.id}`}>{w.tab}</label>)}</div>
+  {ways.map((w) => (
+    <div class={`one one-${w.id}`}>
+      <p class="line" lang={w.lang}>“{w.line.map((t) => (Array.isArray(t) ? <b class:list={[t[1] === 'price' && 'asks']}>{t[0]}</b> : t))}”</p>
+      <div class="weave">
+        <ul lang={w.lang}>{words(w).map(([word, to]) => <li class:list={[to === 'price' && 'asks']}><span>{word}</span></li>)}</ul>
+        <svg viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true">
+          {words(w).map(([, to], i) => { const j = means.findIndex((m) => m.id === to); return <path class:list={[to === 'price' && 'asks']} style={`--n:${i}`} pathLength="1" d={`M0 ${y(i)}C52 ${y(i)} 48 ${y(j)} 100 ${y(j)}`} />; })}
+        </svg>
+        <ul class="means">{means.map((m) => <li class:list={[m.ask && 'you']}><i class:list={['sq', m.ask && 'you']} aria-hidden="true"></i><span>{m.text}</span></li>)}</ul>
+      </div>
+    </div>
+  ))}
+</form>
+
+<style is:global>
+  @font-face { font-family: 'Anek Tamil'; src: url('/fonts/anek-tamil.woff2') format('woff2'); font-weight: 400 600; font-display: swap; unicode-range: U+0B80-0BFF, U+200C-200D, U+25CC; }
+  [lang='ta'] { font-family: 'Schibsted Grotesk', 'Anek Tamil', 'Noto Sans Tamil', 'Nirmala UI', 'Tamil MN', sans-serif; }
+</style>
+<style>
+  .loom { position: relative; box-shadow: var(--shadow-page); overflow: clip; }
+  .loom > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .tabs { display: flex; gap: 2.25rem; padding: 0 2.25rem; border-bottom: 1px solid var(--line-2); }
+  .tabs label { position: relative; display: flex; align-items: center; min-height: 3.75rem; color: var(--ink-3); font-size: 1.0625rem; font-weight: 500; letter-spacing: -.01em; cursor: pointer; transition: color .18s ease-out; }
+  .tabs label:hover { color: var(--ink); }
+  .tabs label::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: transparent; }
+  .one { display: none; }
+  .line { max-width: 36em; min-height: calc(2.9em + 4.75rem); padding: 2.25rem 2.25rem 2rem; font-size: clamp(1.25rem, 1.9vw, 1.6875rem); line-height: 1.45; letter-spacing: -.015em; }
+  .line b { font-weight: 500; text-decoration: underline; text-decoration-color: var(--petrol); text-decoration-thickness: 1.5px; text-underline-offset: .28em; }
+  .line .asks { text-decoration-color: var(--copper); }
+  .line[lang='ta'] { letter-spacing: 0; line-height: 1.65; }
+  .line[lang='ta'] b { text-underline-offset: .42em; }
+  .weave { display: grid; grid-template-columns: minmax(0, 22fr) minmax(0, 18fr) minmax(0, 21fr); padding: 1rem 2.25rem 1.5rem; background: var(--mist); border-top: 1px solid var(--line-2); }
+  .weave li { display: flex; align-items: center; height: 3.75rem; font-size: 1.125rem; line-height: 1.3; }
+  .weave ul:first-child li { gap: 1rem; font-weight: 500; }
+  /* the thread begins right behind the word */
+  .weave ul:first-child li::after { content: ''; flex: 1; height: 1.75px; background: var(--petrol); }
+  .weave ul:first-child .asks::after { background: var(--copper); }
+  .weave svg { width: 100%; height: 22.5rem; padding-inline-end: 1.25rem; overflow: visible; }
+  path { fill: none; stroke: var(--petrol); stroke-width: 1.75; vector-effect: non-scaling-stroke; }
+  path.asks { stroke: var(--copper); }
+  .means li { gap: .875rem; }
+  .means .sq { margin-inline-start: -1.25rem; margin-inline-end: .375rem; }
+  .you { font-weight: 500; }
+
+  #say-en:checked ~ .one-en, #say-ta:checked ~ .one-ta, #say-mix:checked ~ .one-mix { display: block; }
+  #say-en:checked ~ .tabs .tab-en, #say-ta:checked ~ .tabs .tab-ta, #say-mix:checked ~ .tabs .tab-mix { color: var(--ink); }
+  #say-en:checked ~ .tabs .tab-en::after, #say-ta:checked ~ .tabs .tab-ta::after, #say-mix:checked ~ .tabs .tab-mix::after { background: var(--petrol); }
+  #say-en:focus-visible ~ .tabs .tab-en, #say-ta:focus-visible ~ .tabs .tab-ta, #say-mix:focus-visible ~ .tabs .tab-mix { outline: 2px solid var(--ink); outline-offset: -.375rem; border-radius: 4px; }
+  @media (prefers-reduced-motion: no-preference) {
+    path { stroke-dasharray: 1; animation: draw .7s cubic-bezier(.3, .6, .2, 1) calc(var(--n) * 70ms) backwards; }
+  }
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+
+  @media (max-width: 47.99rem) {
+    .loom { margin-inline: calc(-1 * var(--gutter) + .5rem); }
+    .tabs { flex-direction: column; gap: 0; padding: .375rem 1.125rem; }
+    .tabs label { min-height: 2.75rem; }
+    .tabs label::before { content: ''; width: .75rem; height: .75rem; margin-inline-end: .75rem; border-radius: 1.5px; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+    .tabs label::after { display: none; }
+    #say-en:checked ~ .tabs .tab-en::before, #say-ta:checked ~ .tabs .tab-ta::before, #say-mix:checked ~ .tabs .tab-mix::before { box-shadow: inset 0 0 0 .5rem var(--petrol); }
+    .line { min-height: 0; padding: 1.375rem 1.125rem; }
+    .weave { grid-template-columns: minmax(0, 10fr) minmax(0, 5fr) minmax(0, 12fr); padding: .75rem 1.125rem 1rem; }
+    .weave li { height: 4.5rem; font-size: 1rem; }
+    .weave svg { height: 27rem; padding-inline-end: 1rem; }
+    .weave ul:first-child li { gap: .5rem; }
+    .means li { gap: .5rem; }
+    .means .sq { margin-inline-start: -1rem; margin-inline-end: 0; }
+  }
+</style>

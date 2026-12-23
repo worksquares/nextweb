@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import Opening from '../../components/Opening.astro';
+import Cable from '../../components/Cable.astro';
+import Talk from '../../components/Talk.astro';
+const why = [
+  { is: 'Papers that must not leave', text: 'Contracts, drawings, the files of patients. What never goes out can’t be lost outside.' },
+  { is: 'A line that fails', text: 'When the internet is gone, and in the monsoon it sometimes is, the work goes on.' },
+  { is: 'A cost that does not grow', text: 'The machine costs the same if it reads ten papers a day or a thousand.' },
+];
+const fits = [
+  { is: 'One clear job fits', text: 'Sorting papers, reading fields, understanding your words: for one of these a small model can be enough, and a small model runs on one machine.' },
+  { is: 'Ten jobs don’t', text: 'Long texts, open conversations and many different jobs want a large model. For them your own cloud account, or a provider in the country you choose, is the better place.' },
+  { is: 'It wants somebody who looks after it', text: 'Power, backups, and now and then a new version of the model. If nobody has the time, don’t put it in your building.' },
+  { is: 'The machine is part of the quote', text: 'How strong it has to be follows from the job. You know it before you decide.' },
+];
+---
+<Base title="A model that runs in your building | Digisquares" description="A small model for one clear job can run on a machine in your own building. Pull out the internet cable, and it goes on working. When that is the right place for it, and when it isn’t.">
+  <Opening piece="inhouse" title="Pull out the cable, and it goes on working" alt="A sheltered, shaded hollow between golden folds of silk.">
+    <p slot="lead">A small model for one clear job can run on a machine in your own building. Your papers never leave, and it needs no internet. Try it.</p>
+    <Cable />
+    <p class="note after">Every square is one paper: hollow on its way to the model, full on its way back.</p>
+  </Opening>
+
+  <section class="part mist" aria-labelledby="h-why">
+    <div class="in">
+      <h2 id="h-why">Three reasons to keep it in the building</h2>
+      <ul class="more why">{why.map((w) => <li><h3>{w.is}</h3><p>{w.text}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="part in" aria-labelledby="h-fits">
+    <h2 id="h-fits">What fits in, <span>and what doesn’t</span></h2>
+    <dl class="more rows">{fits.map((f) => <div><dt>{f.is}</dt><dd>{f.text}</dd></div>)}</dl>
+    <p class="ways"><a class="btn paper" href="/your-data/#where">Three places compared, with the drawback of each</a><a class="go" href="/custom-ai-training/documents/">A model that reads documents</a><a class="go" href="/custom-ai-training/language/">A model that knows your words</a></p>
+  </section>
+
+  <Talk title="Which papers must never leave your building?" />
+</Base>
+
+<style>
+  .after { padding-bottom: clamp(3rem, 5vw, 4.5rem); }
+  .why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 3.4vw, 3.5rem); }
+  .why li { padding-block: 1.5rem 0; border-top: 1px solid var(--line); }
+  .why p { max-width: 24em; margin-top: .625rem; color: var(--ink-2); }
+  @media (max-width: 61.99rem) { .why { grid-template-columns: minmax(0, 1fr); } .why li { padding-block: 1.25rem; } }
+</style>

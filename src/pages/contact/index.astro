@@ -6,9 +6,9 @@ import { COMPANY } from '../../lib/site';
 const { address, phones } = COMPANY;
 /** What happens after somebody has written. The person who answers can stand here too: a name, a photograph, two sentences. */
 const after = [
-  { is: 'A person reads it', text: 'No machine answers you, and your address goes on no mailing list.' },
-  { is: 'You get two or three questions, or an honest no', text: 'If it is not a job for a machine, or not one for us, we tell you why. That costs you nothing.' },
-  { is: 'Then we look at a sample', text: 'First we agree on a safe way to send it. After that you know what we would build, and what it would cost.' },
+  { is: 'A person reads it', text: 'No machine answers you. There is no newsletter, and we don’t pass your address on.' },
+  { is: 'You get two or three questions, or an honest no', text: 'If it is not a job for a machine, or not one for us, we tell you why.' },
+  { is: 'Then we look at a sample', text: 'First we agree on a safe way to send it. Then you hear whether it can work, what is missing, and what it costs. You decide.' },
 ];
 ---
 <Base title="Contact | Digisquares" description="Tell us which job takes your people too long. Two or three sentences are enough. A person reads them and writes back to you.">
@@ -18,7 +18,7 @@ const after = [
       <p class="lead">Two or three sentences are enough. A person reads them and writes back to you.</p>
     </div>
     <div class="write">
-      <p class="carried" hidden>Your seven answers are at the end of the message below. Write a sentence or two above them, and change what you like.</p>
+      <p class="carried" hidden>Your answers are at the end of the message below. Write a sentence or two above them, and change what you like.</p>
       <ContactForm />
       <p class="note">Please don’t send confidential documents here. Tell us that you have some, and we agree on a safe way first.</p>
     </div>
@@ -41,10 +41,10 @@ const after = [
 
 <script>
   // The seven answers from "Is your case ready?" come behind the # of the address. Here they are written into the message, where the visitor sees them and can change them.
-  import { CARRY, READY } from '../../lib/ready';
+  import { CARRY, inWords } from '../../lib/ready';
   const message = document.querySelector<HTMLTextAreaElement>('#f-message')!, digits = location.hash.slice(1 + CARRY.length);
-  if (location.hash.startsWith('#' + CARRY) && /^[12]{7}$/.test(digits) && !message.value) {
-    message.value = '\n\nMy answers to your seven questions:\n' + READY.map((q, i) => `${q.ask} ${q.say[+digits[i] - 1]}.`).join('\n');
+  if (location.hash.startsWith('#' + CARRY) && /^[0-3]{7}$/.test(digits) && !message.value) {
+    message.value = '\n\nMy answers to your questions:\n' + inWords(digits).join('\n');
     message.rows = 12;
     message.focus({ preventScroll: true });
     message.setSelectionRange(0, 0);

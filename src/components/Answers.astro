@@ -1,0 +1,16 @@
+---
+/** Questions with their answers in plain view, for the ones nobody should have to look for. */
+interface Props { list: { q: string; a: string; to?: { href: string; label: string } }[] }
+const { list } = Astro.props;
+---
+<dl class="answers8">
+  {list.map(({ q, a, to }) => <div><dt>{q}</dt><dd>{a}{to && <> <a class="go" href={to.href}>{to.label}</a></>}</dd></div>)}
+</dl>
+
+<style>
+  .answers8 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 6vw, 6rem); }
+  .answers8 > div { padding-block: 1.625rem 2rem; border-top: 1px solid var(--line); }
+  dt { max-width: 20em; font-size: clamp(1.1875rem, 1.6vw, 1.375rem); font-weight: 500; line-height: 1.3; letter-spacing: -.018em; text-wrap: pretty; }
+  dd { max-width: 35em; margin-top: .625rem; color: var(--ink-2); }
+  @media (max-width: 61.99rem) { .answers8 { grid-template-columns: minmax(0, 1fr); } .answers8 > div { padding-block: 1.375rem 1.5rem; } }
+</style>

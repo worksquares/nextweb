@@ -1,0 +1,113 @@
+---
+/**
+ * A wall, and a cable through it. Two models answer the same papers: a small one in the building and a large one outside. The
+ * visitor pulls the cable out: the large one stands still, the small one goes on. Every square moves exactly to the place of
+ * the next one, so the drawing is the same with movement and without. A tick box and CSS, no script.
+ */
+const S = 20, gap = 48;
+const out1 = [0, 1, 2, 3, 4].map((i) => 96 + i * gap), out2 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => 96 + i * gap);
+const small = Array.from({ length: 9 }, (_, i) => [352 + (i % 3) * 23, 152 + Math.floor(i / 3) * 23]);
+const large = Array.from({ length: 30 }, (_, i) => [600 + (i % 5) * 21, 262 + Math.floor(i / 5) * 21]);
+const rows = [
+  { who: 'The large model outside', on: 'answers', off: 'stands still, and the papers wait', stops: true },
+  { who: 'The small one in your building', on: 'answers', off: 'goes on answering' },
+  { who: 'Your papers', on: 'some travel out and back, some never leave', off: 'none leave the building' },
+];
+---
+<form class="win cable" aria-label="A model in your building, and one outside. Pull the cable out.">
+  <input type="checkbox" id="cable" />
+  <div class="told">
+    <h2><span class="in">The cable is in</span><span class="out">The cable is out</span></h2>
+    <p class="go-on"><label for="cable" class="btn"><span class="in">Pull it out</span><span class="out">Plug it in again</span></label></p>
+    <dl aria-live="polite">
+      {rows.map((r) => <div><dt>{r.who}</dt><dd><span class="in"><i class="sq"></i>{r.on}</span><span class="out"><i class:list={['sq', r.stops && 'no']}></i>{r.off}</span></dd></div>)}
+    </dl>
+  </div>
+  <svg class="scene" viewBox="0 0 740 430" role="img" aria-label="A building with papers and a small model in it. A cable goes through the wall to a large model outside.">
+    <path class="ground" d="M0 412h740" />
+    <path class="building" d="M26 412V122L256 30l230 92v290" />
+    {/* the way to the small model and back */}
+    <path class="line" d="M96 180h236M332 216H96" />
+    {out1.map((x) => <rect class="ask" x={x} y={180 - S / 2} width={S} height={S} rx="2" />)}
+    {out1.map((x) => <rect class="say" x={x} y={216 - S / 2} width={S} height={S} rx="2" />)}
+    <path class="box" d="M334 134h102v104H334z" />
+    {small.map(([x, y]) => <rect class="model" x={x} y={y} width="20" height="20" rx="2" />)}
+    {/* the way out through the wall, and back */}
+    <g class="far">
+      <path class="line" d="M96 306h488M584 342H96" />
+      {out2.map((x) => <rect class="ask" x={x} y={306 - S / 2} width={S} height={S} rx="2" />)}
+      {out2.map((x) => <rect class="say" x={x} y={342 - S / 2} width={S} height={S} rx="2" />)}
+    </g>
+    <g class="stuck">
+      <path class="line" d="M96 306h384M480 342H96" />
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => <rect class="ask" x={452 - i * 25} y={306 - S / 2} width={S} height={S} rx="2" />)}
+      <path class="loose" d="M584 324c-30 0-22 78-52 78h-10" /><path class="plug" d="M524 393h-16v18h16zM508 397h-9M508 407h-9" />
+    </g>
+    <path class="box other" d="M584 246h134v144H584z" />
+    {large.map(([x, y]) => <rect class="model" x={x} y={y} width="18" height="18" rx="2" />)}
+    <path class="wall" d="M486 122v290" />
+    <path class="socket" d="M478 292h16v64h-16z" />
+    {/* the desk where the papers come in */}
+    {[0, 1, 2].map((i) => <><rect class="pile" x={52 + i * 3} y={170 - i * 5} width="26" height="34" rx="2" /><rect class="pile" x={52 + i * 3} y={296 - i * 5} width="26" height="34" rx="2" /></>)}
+  </svg>
+</form>
+
+<style>
+  .cable { position: relative; display: grid; grid-template-columns: minmax(0, 23fr) minmax(0, 37fr); box-shadow: var(--shadow-page); overflow: clip; }
+  #cable { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .told { display: flex; flex-direction: column; padding: 2rem 2rem 1.75rem 1.75rem; }
+  h2 { font-size: clamp(1.75rem, 2.7vw, 2.375rem); line-height: 1.1; }
+  h2 span { color: inherit; }
+  .go-on { margin-top: 1.25rem; }
+  .btn { min-width: 11rem; }
+  #cable:focus-visible ~ .told .btn { outline: 2px solid var(--ink); outline-offset: 3px; }
+  dl { margin-top: auto; padding-top: 2rem; }
+  dl div { padding-block: .8125rem; border-top: 1px solid var(--line-2); }
+  dt { color: var(--ink-3); }
+  dd { margin-top: .125rem; font-size: 1.125rem; font-weight: 500; }
+  dd .sq { margin-inline-end: .625rem; }
+  .out { display: none; }
+  #cable:checked ~ .told .in { display: none; }
+  #cable:checked ~ .told .out { display: inline; }
+
+  .scene { display: block; width: 100%; height: auto; padding: 1.5rem 1.5rem 0; background: var(--mist); border-inline-start: 1px solid var(--line-2); }
+  .scene path { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  .scene .ground { stroke: var(--line); }
+  .scene .building { fill: #fff; }
+  .scene .wall { stroke-width: 6; stroke-linecap: butt; }
+  .scene .socket { fill: #fff; stroke-width: 1.75; }
+  .scene .line { stroke: var(--line); }
+  .scene .box { fill: #fff; }
+  .scene .other { stroke: var(--ink-3); stroke-dasharray: 5 5; fill: var(--mist); }
+  .scene .plug { fill: var(--ink); }
+  .scene .loose { stroke-width: 3; }
+  rect { stroke-width: 1.5; }
+  .ask { fill: #fff; stroke: var(--ink-3); }
+  .say, .model { fill: var(--petrol); }
+  .pile { fill: #fff; stroke: var(--ink); }
+  .stuck { opacity: 0; }
+  #cable:checked ~ .scene .far { opacity: 0; }
+  #cable:checked ~ .scene .stuck { opacity: 1; }
+  #cable:checked ~ .scene .socket { stroke-dasharray: 3 3; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ask { animation: to 1.6s linear infinite; }
+    .say { animation: back 1.6s linear infinite; }
+    .stuck .ask { animation: none; }
+    .far, .stuck { transition: opacity .2s linear; }
+  }
+  @keyframes to { to { transform: translateX(48px); } }
+  @keyframes back { from { transform: translateX(48px); } to { transform: none; } }
+
+  @media (max-width: 74.99rem) { .cable { grid-template-columns: minmax(0, 1fr); } .scene { border-inline-start: 0; border-top: 1px solid var(--line-2); } dl { padding-top: 1.5rem; } }
+  @media (max-width: 47.99rem) {
+    .cable { margin-inline: calc(-1 * var(--gutter) + .5rem); }
+    .told { display: contents; }
+    .told > * { order: 2; margin-inline: 1.125rem; }
+    h2 { order: 0 !important; margin-top: 1.375rem; }
+    .go-on { order: 0 !important; margin-block: 1rem 1.25rem; }
+    .btn { width: 100%; }
+    .scene { order: 1; padding: .75rem .75rem 0; }
+    dl { margin-block: 0 1rem; padding-top: 0; }
+    dl div:first-child { border-top: 0; }
+  }
+</style>

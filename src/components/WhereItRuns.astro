@@ -1,10 +1,10 @@
 ---
 /** Three places where data and model can be, compared, each with its drawback. The small drawings: your building, and where the file is. */
-const rows = ['Where the files are', 'Who can open them', 'What you need for it', 'The drawback'];
+const rows = ['Where the files are', 'What you need for it', 'What it suits', 'The drawback'];
 const places = [
-  { name: 'Your own building', draw: 'home', cells: ['On a machine of yours. They never leave the building.', 'You, and us for as long as you give us access.', 'A machine that is strong enough, and somebody who looks after it.', 'You buy the machine and keep it running. When it stops, the work stops. Only a small model fits on it.'] },
-  { name: 'Your own cloud account', draw: 'cloud', cells: ['In the account you already have, in the country you set there.', 'Whoever you let in. You give us access, and you take it back.', 'An account, and somebody who can give us rights in it.', 'Your files are with a third party. Its bill grows with the work, and we have no say in it.'] },
-  { name: 'A provider in the country you choose', draw: 'rent', cells: ['On a rented machine in that country.', 'We do, for the work agreed with you. The provider runs the machine.', 'Only a decision: which country, and which provider.', 'Your files leave the building. You have to trust two companies, the provider and us.'] },
+  { name: 'Your own building', draw: 'home', cells: ['On a machine of yours. They never leave the building.', 'A machine that is strong enough, and somebody who looks after it.', 'Files that must not leave, and steady work.', 'You pay for the machine when it stands still, and if it breaks, the work waits.'] },
+  { name: 'Your own cloud account', draw: 'cloud', cells: ['In the account you already have, in the country you set there.', 'An account, and somebody who watches the bill.', 'Companies that already work in the cloud.', 'Your files are with a third party, and the bill grows with the use.'] },
+  { name: 'A provider in the country you choose', draw: 'rent', cells: ['On a rented machine in that country.', 'A contract with the provider.', 'Work that comes and goes.', 'Your files leave the building, even if not the country. You have to trust one more company.'] },
 ];
 ---
 <div class="places">

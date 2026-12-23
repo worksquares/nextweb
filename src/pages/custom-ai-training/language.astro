@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import Opening from '../../components/Opening.astro';
+import Loom from '../../components/Loom.astro';
+import Talk from '../../components/Talk.astro';
+const tds = [
+  { where: 'In a hospital', what: 'three times a day' },
+  { where: 'In the accounts', what: 'tax deducted at source' },
+  { where: 'In a water plant', what: 'total dissolved solids' },
+];
+const y = (i: number) => 50 + i * 100;
+---
+<Base title="A model that knows your words | Digisquares" description="Part numbers, short forms, Tamil and English in one sentence: a model can learn the words that only your people use. One order written in three ways, with one meaning.">
+  <Opening piece="language" title="“The old one” is drawing 7" alt="Golden silk in soft folds.">
+    <p slot="lead">Every company has words that nobody outside understands. A model learns them from your own emails, and from what your people made of them. Here is one order, written in three ways.</p>
+    <Loom />
+    <p class="note after">We made this order up, but people really do write like this. The words change places, the meaning stays. Copper is where a person decides.</p>
+  </Opening>
+
+  <section class="part mist" aria-labelledby="h-tds">
+    <div class="in three">
+      <div>
+        <h2 id="h-tds">And the other way round: <span>three letters, and what they mean depends on where you work.</span></h2>
+        <p>A general model has to guess from the words around it. Often it guesses right. A model of your own knows where it works.</p>
+      </div>
+      <div class="fan">
+        <p class="word">TDS</p>
+        <svg viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">{tds.map((_, i) => <path d={`M0 150C52 150 48 ${y(i)} 100 ${y(i)}`} />)}</svg>
+        <dl>{tds.map((t) => <div><dt>{t.where}</dt><dd>{t.what}</dd></div>)}</dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="part in" aria-labelledby="h-tone">
+    <h2 id="h-tone">It learns how you write, too</h2>
+    <div class="more letters">
+      <figure>
+        <blockquote>Dear valued customer, thank you so much for your kind enquiry! We are delighted to inform you that your esteemed order is being processed and will be dispatched at the earliest.</blockquote>
+        <figcaption>As a general model likes to write</figcaption>
+      </figure>
+      <figure>
+        <blockquote>Hello Selvam, the 10 pumps leave us on 9 January, with the old flange. Price as in October, without tax. Ravi</blockquote>
+        <figcaption>As you would write</figcaption>
+      </figure>
+    </div>
+    <dl class="more rows">
+      <div><dt>What it picks up from your emails</dt><dd>If you say “Dear Sir” or “Hello Selvam”. If a price is with tax or without. And that you never name a day before the store has confirmed it.</dd></div>
+      <div><dt>When you don’t need this</dt><dd>For plain English and plain Tamil a general model is enough. Training pays for the words that only your people use, and when there are enough emails to learn them from.</dd></div>
+    </dl>
+    <p class="ways"><a class="go" href="/custom-ai-training/documents/">A model that reads documents</a><a class="go" href="/custom-ai-training/in-house/">A model that runs in your building</a><a class="go" href="/custom-ai-training/">All about training</a></p>
+  </section>
+
+  <Talk title="Which word does every new colleague have to ask about?" />
+</Base>
+
+<style>
+  .after { padding-bottom: clamp(3rem, 5vw, 4.5rem); }
+  .three { display: grid; grid-template-columns: minmax(0, 27fr) minmax(0, 33fr); gap: 3rem clamp(2rem, 6vw, 6rem); align-items: center; }
+  .three h2 + p { max-width: 27em; margin-top: 1.5rem; color: var(--ink-2); font-size: 1.125rem; }
+  /* one word on the left, three threads, three meanings */
+  .fan { display: grid; grid-template-columns: auto minmax(3rem, 1fr) auto; align-items: stretch; }
+  .word { align-self: center; font-size: clamp(3rem, 6.4vw, 5.75rem); font-weight: 500; line-height: 1; letter-spacing: -.05em; }
+  .fan svg { width: 100%; height: 18rem; padding-inline: 1.25rem .75rem; overflow: visible; }
+  path { fill: none; stroke: var(--petrol); stroke-width: 1.75; vector-effect: non-scaling-stroke; }
+  .fan dl > div { display: flex; flex-direction: column; justify-content: center; height: 6rem; }
+  .fan dt { color: var(--ink-2); }
+  .fan dd { font-size: 1.25rem; font-weight: 500; line-height: 1.3; letter-spacing: -.015em; }
+
+  .letters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 3rem); align-items: start; }
+  figure { display: flex; flex-direction: column; margin: 0; }
+  blockquote { margin: 0; padding: 1.75rem 2rem 2rem; background: #fff; border-radius: 3px; box-shadow: var(--shadow-page); font-size: clamp(1.1875rem, 1.6vw, 1.375rem); line-height: 1.45; letter-spacing: -.012em; }
+  figure:first-child blockquote { color: var(--ink-3); }
+  figcaption { margin-top: 1rem; color: var(--ink-3); }
+  @media (max-width: 74.99rem) { .three { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 47.99rem) { .letters { grid-template-columns: minmax(0, 1fr); } blockquote { padding: 1.375rem 1.25rem 1.5rem; } .fan svg { padding-inline: .5rem .625rem; } .fan dd { max-width: 8em; font-size: 1.125rem; } }
+</style>

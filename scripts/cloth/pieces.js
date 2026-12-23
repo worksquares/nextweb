@@ -12,10 +12,11 @@ const piece = ([aspect, across, x, y], change = {}, loose = {}) => {
 };
 const calm = { 'waves.0.amp': 3, 'waves.1.amp': 6 }, slow = { 'waves.0.amp': 4, 'waves.1.amp': 9 };
 const curtain = { 'cloth.dir': -12, 'cloth.len': 13, 'waves.0.amp': 4, 'waves.1.amp': 8, 'waves.1.dir': 4 }, across = { 'cloth.dir': -70, 'cloth.len': 11, 'waves.0.amp': 4, 'waves.1.amp': 8 };
-const fold = { ...calm, 'cloth.dir': -62, 'cloth.len': 14 }, two = { ...calm, 'cloth.dir': -30, 'cloth.len': 9, 'cloth.amp0': 16, 'cloth.amp1': 16 };
+const fold = { ...calm, 'cloth.dir': -62, 'cloth.len': 14 };
 const shelter = { ...calm, 'cloth.dir': -62, 'cloth.len': 9, 'cloth.amp0': 26, 'cloth.amp1': 24 }, quiet = { ...calm, 'cloth.dir': -100, 'cloth.len': 12, 'cloth.amp0': 26, 'cloth.amp1': 26 };
 const coming = { scale: 13, whole: 0.7, fade: 1.1, spread: 0.3, rough: 1.1 };
 const leaving = { 'waves.0.amp': 2.5, 'waves.1.amp': 5, 'lift.group': 1.35, 'lift.rise': 0.25, 'lift.stay': 0.55, 'lift.fall': 0.85 }, alone = { open: 14, curl: 6, spin: 46, shrink: 0 };
+const silk = { 'cloth.dir': -58, 'cloth.len': 13, 'cloth.amp0': 28, 'cloth.amp1': 26 }, broad = { ...calm, 'cloth.dir': -150, 'cloth.len': 12, 'cloth.amp0': 26, 'cloth.amp1': 26 }, folds = { ...calm, 'cloth.dir': -10, 'cloth.len': 7, 'cloth.amp0': 20, 'cloth.amp1': 20 };
 const near = (it, lens) => { it.cut.camera.lens = lens; return it; };
 const still = structuredClone(SCENE); still.grade.grain = 0;
 
@@ -38,21 +39,21 @@ export const PIECES = {
   // DataSquares: the same cloth across, mostly in the shade
   'datasquares-wide': piece([3, 15, -4, -8], across),
   'datasquares-hand': piece([1.4, 8, -1, -8.5], across),
-  // the company: so near that one sees the threads
-  'company-wide': near(piece([3, 3.6, -1.5, -3.4], { 'waves.0.amp': 2.5, 'waves.1.amp': 6 }), 0.16),
-  'company-hand': near(piece([1.4, 2.5, -1.7, -3.4], { 'waves.0.amp': 2.5, 'waves.1.amp': 6 }), 0.16),
-  // contact: one square leaves its place in the whole cloth, and finds it again
-  'contact-wide': near(piece([3, 6, -2.5, -3.1], leaving, { ...alone, lone: [0.64, 0.68, 13], wind: [0.06, 0.2, -0.12], part: 0.1 }), 0.18),
-  'contact-hand': near(piece([1.4, 4.2, -2.9, -3], leaving, { ...alone, lone: [0.6, 0.64, 13], wind: [0.05, 0.3, -0.18], part: 0.14 }), 0.18),
+  // the company: one broad fold that comes from the other side
+  'company-wide': near(piece([3, 13, 1, -1], broad), 0.28),
+  'company-hand': near(piece([1.4, 7.5, 1, -1], broad), 0.28),
+  // contact: the whole silk, and one square which leaves its place and finds it again
+  'contact-wide': near(piece([3, 12, 2, -1], { ...leaving, ...silk }, { ...alone, lone: [0.6, 0.55, 13], wind: [0.1, 0.5, -0.3], part: 0.3 }), 0.26),
+  'contact-hand': near(piece([1.4, 7, 2, -1.2], { ...leaving, ...silk }, { ...alone, lone: [0.62, 0.5, 13], wind: [0.1, 0.5, -0.3], part: 0.3 }), 0.26),
   // how we work: one golden fold from the left to the right
   'how-wide': piece([3, 14, 0, -1.6], fold),
   'how-hand': piece([1.4, 8, 0.5, -1.4], fold),
   // documents: row under row, like the lines of a page
-  'documents-wide': near(piece([3, 8, -2, -2], calm), 0.24),
-  'documents-hand': near(piece([1.4, 4.4, -2, -2], calm), 0.24),
-  // language: so near that one sees the two threads which make one cloth
-  'language-wide': near(piece([3, 5, -3, -3], two), 0.12),
-  'language-hand': near(piece([1.4, 3, -3, -3], two), 0.12),
+  'documents-wide': near(piece([3, 13, -3, -2.4], calm), 0.28),
+  'documents-hand': near(piece([1.4, 7, -3.2, -2.4], calm), 0.28),
+  // language: soft folds side by side, no two alike
+  'language-wide': near(piece([3, 13, 2, 1], folds), 0.28),
+  'language-hand': near(piece([1.4, 7.5, 1, 1], folds), 0.28),
   // in-house: a sheltered place between golden ridges
   'inhouse-wide': piece([3, 16, 0, -0.6], shelter),
   'inhouse-hand': piece([1.4, 10, 1, 0], shelter),
