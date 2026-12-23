@@ -3,9 +3,9 @@
 import { READY } from '../lib/ready';
 /** What is added to an answer that means work: where a person is needed, the square is copper. */
 const more = [
-  { id: 'test', you: true, text: 'First write down a few dozen cases with the right result. They are the test.' },
+  { id: 'test', you: true, text: 'First write down a few dozen examples with the right result. They are the test.' },
   { id: 'calls', you: false, text: 'First it has to understand your callers. That is the first test.' },
-  { id: 'agent', you: false, text: 'An agent does the rest, with a user of its own and a person for the exceptions.' },
+  { id: 'agent', you: false, text: 'An agent does the rest, with its own login and a person for the exceptions.' },
   { id: 'money', you: true, text: 'It proposes and a person approves, until the test says otherwise.' },
   { id: 'harm', you: true, text: 'A person decides every single time. AI may only prepare.' },
 ];
@@ -13,9 +13,9 @@ const answers = [
   { id: 'rare', title: 'Not worth it', text: 'Doing it by hand costs less. Pick a job that comes up every day.' },
   { id: 'software', title: 'Ordinary software', text: 'A fixed rule in the program you already have is cheaper, and it never guesses. Ask the company that makes it first.' },
   { id: 'general', title: 'A general model with your documents', text: 'That is enough. You don’t need training.', to: '/custom-ai-training/', way: 'The four ways, compared' },
-  { id: 'trained', title: 'A trained model', text: 'Your words and your judgement are not on the internet. You have the cases to teach them.', to: '/custom-ai-training/#way', way: 'How a case becomes a model' },
+  { id: 'trained', title: 'A trained model', text: 'Your words and your judgement are not on the internet. You have the examples to teach a model both.', to: '/custom-ai-training/#way', way: 'How a case becomes a model' },
   { id: 'first', title: 'A general model first', text: 'With your documents, and a person who corrects it. The corrections become the examples for training it later.', to: '/custom-ai-training/', way: 'The four ways, compared' },
-  { id: 'later', title: 'Not yet', text: 'From today, keep each case together with the right result. Without those cases nobody can prove that it works. You don’t need us for that.' },
+  { id: 'later', title: 'Not yet', text: 'From today, keep each example together with the right result. Without examples nobody can prove that it works. You don’t need us for that.' },
 ];
 ---
 <form class="win ready" aria-label="Seven questions about your case">
@@ -119,5 +119,7 @@ const answers = [
     .asks { padding: .25rem 1.125rem; }
     .says { padding: 1.5rem 1.125rem 1.75rem; }
     .end .btn { width: 100%; white-space: normal; }
+    /* what does not matter any more goes, so that the answer stands right below the question that decided */
+    .ready:has(#often-3:checked) .asks li:not(.q-often), .ready:has(:is(#often-1, #often-2):checked):has(#rule-1:checked):has(#comes-1:checked) .asks li:is(.q-stranger, .q-cases, .q-end, .q-cost) { display: none; }
   }
 </style>

@@ -40,23 +40,21 @@ const second: Line[] = [
 const Rows = [{ at: 'one', lines: first }, { at: 'two', lines: second }];
 ---
 <form class="sheet" aria-label="A made-up test sheet">
-  <input type="radio" name="round" id="r-good" aria-label="Good enough" /><input type="radio" name="round" id="r-again" aria-label="One more round" /><input type="radio" name="round" id="r-stop" aria-label="Stop here" />
-  <input type="radio" name="last" id="l-good" aria-label="Good enough" /><input type="radio" name="last" id="l-stop" aria-label="Stop here" />
   <header>
     <h3>Reading orders from emails: <span class="one">the first test</span><span class="two">the second test</span></h3>
-    <p class="one">100 emails of the past. The model had never seen them, and the sales desk had said what was right. Twelve of them:</p>
+    <p class="one">100 past emails. The model had never seen them, and the sales desk had said what was right. Twelve of them:</p>
     <p class="two">100 other emails. The first hundred are examples now, so they can’t test it any more. Twelve of the new ones:</p>
   </header>
   <table>
     <thead><tr><th scope="col">The email says</th><th scope="col">Correct answer</th><th scope="col">The model said</th><th scope="col"><span class="vh">Result</span></th></tr></thead>
     {Rows.map(({ at, lines }) => (
       <tbody class={at}>{lines.map(([mail, right, state = 'yes', said]) => (
-        <tr class={`is-${state}`}><th scope="row">“{mail}”</th><td>{right}</td><td class:list={['said', !said && 'same']}>{said ?? 'The same'}</td><td class:list={['state', state === 'ask' && 'you']}><i class:list={['sq', state === 'no' && 'no', state === 'ask' && 'you']}></i>{word[state]}</td></tr>
+        <tr class={`is-${state}`}><th scope="row">“{mail}”</th><td>{right}</td><td class:list={['said', !said && 'same']}>{said ?? 'The same'}</td><td class:list={['state', state === 'ask' && 'you']}><i class:list={['sq', state === 'no' && 'bad', state === 'ask' && 'you']}></i>{word[state]}</td></tr>
       ))}</tbody>
     ))}
   </table>
   <div class="sum">
-    <div class="bar" role="img" aria-label="A hundred squares, one for each email. A line marks the goal, 95.">{Array.from({ length: 100 }, (_, i) => <i class:list={['sq', i >= 97 ? 'no' : i >= 91 && 'later', i === 94 && 'goal']}></i>)}</div>
+    <div class="bar" role="img" aria-label="A hundred squares, one for each email. A line marks the goal, 95.">{Array.from({ length: 100 }, (_, i) => <i class:list={['sq', i >= 97 ? 'bad' : i >= 91 && 'later', i === 94 && 'goal']}></i>)}</div>
     <dl>
       <div><dt>The goal, written down before</dt><dd>95 of 100 right. Asking when it isn’t sure counts as right.</dd></div>
       <div class="one"><dt>The first test</dt><dd>91 of 100. The goal is missed.</dd></div>
@@ -67,8 +65,8 @@ const Rows = [{ at: 'one', lines: first }, { at: 'two', lines: second }];
   </div>
   <div class="ask">
     <p class="you"><i class="sq" aria-hidden="true"></i>Your decision</p>
-    <p class="answers one"><label for="r-good">Good enough</label><label for="r-again">One more round</label><label for="r-stop">Stop here</label></p>
-    <p class="answers two"><label for="l-good">Good enough</label><label for="l-stop">Stop here</label></p>
+    <p class="answers one"><span><input type="radio" name="round" id="r-good" /><label for="r-good">Good enough</label></span><span><input type="radio" name="round" id="r-again" /><label for="r-again">One more round</label></span><span><input type="radio" name="round" id="r-stop" /><label for="r-stop">Stop here</label></span></p>
+    <p class="answers two"><span><input type="radio" name="last" id="l-good" /><label for="l-good">Good enough</label></span><span><input type="radio" name="last" id="l-stop" /><label for="l-stop">Stop here</label></span></p>
     <div aria-live="polite">
       <p class="so good">Then it starts beside your people. They see every order before it is booked, and nine in a hundred need correcting.</p>
       <p class="so good2">Then it starts beside your people. They see every order before it is booked, and three in a hundred need correcting.</p>
@@ -80,7 +78,8 @@ const Rows = [{ at: 'one', lines: first }, { at: 'two', lines: second }];
 
 <style>
   .sheet { position: relative; padding: clamp(1.375rem, 3vw, 2.5rem); background: #fff; border-radius: 3px; box-shadow: var(--shadow-page); }
-  .sheet > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .answers > span { position: relative; padding: 0 !important; background: none !important; box-shadow: none !important; }
+  .answers input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   h3 { max-width: none; font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.2; }
   h3 span { color: inherit; }
   header p { max-width: 38em; margin-top: .625rem; color: var(--ink-2); }
@@ -98,7 +97,10 @@ const Rows = [{ at: 'one', lines: first }, { at: 'two', lines: second }];
   /* a hundred squares, one an email; the frame closes at the goal */
   .bar { display: grid; grid-template-columns: repeat(50, 1fr); gap: clamp(1px, .24vw, .1875rem); }
   .bar .sq { width: 100%; height: auto; aspect-ratio: 1; border-radius: 1px; }
-  .bar .later { background: none; box-shadow: inset 0 0 0 1.5px var(--ink-3); transition: background-color .3s ease-out, box-shadow .3s ease-out; }
+  /* wrong is no pale sign: a heavy, dark frame */
+  .bad { background: none; box-shadow: inset 0 0 0 2.5px var(--ink); }
+  .bar .bad { box-shadow: inset 0 0 0 2px var(--ink); }
+  .bar .later { background: none; box-shadow: inset 0 0 0 2px var(--ink); transition: background-color .3s ease-out, box-shadow .3s ease-out; }
   .bar .goal { position: relative; }
   .bar .goal::after { content: ''; position: absolute; right: -.1875rem; top: -.3125rem; bottom: -.3125rem; width: 2px; background: var(--ink); }
   dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 2.5rem; margin-top: 1.5rem; }
@@ -110,27 +112,27 @@ const Rows = [{ at: 'one', lines: first }, { at: 'two', lines: second }];
   .ask { margin-top: 1.5rem; padding: 1.25rem 1.375rem 1.375rem; }
   .ask > .you { display: flex; align-items: baseline; gap: .625rem; font-weight: 600; }
   .answers { margin-top: .875rem; }
-  .answers label { min-height: 2.75rem; padding-inline: 1.125rem; background: #fff !important; color: var(--ink) !important; box-shadow: inset 0 0 0 1px rgb(10 20 24 / .22) !important; cursor: pointer; }
+  .answers label { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 2.75rem; padding-inline: 1.125rem; border-radius: var(--r); font-weight: 500; background: #fff !important; color: var(--ink) !important; box-shadow: inset 0 0 0 1px rgb(10 20 24 / .22) !important; cursor: pointer; }
   .answers label:hover { box-shadow: inset 0 0 0 1px var(--ink) !important; }
   .so { max-width: 40em; margin-top: 1rem; color: var(--ink-2); }
 
   /* which test, and what was decided */
   .two, .so { display: none; }
-  #r-again:checked ~ * .one { display: none; }
-  #r-again:checked ~ * p.two, #r-again:checked ~ * div.two { display: block; }
-  #r-again:checked ~ * :is(h3, .back) .two { display: inline; }
-  #r-again:checked ~ * .answers.two { display: flex; }
-  #r-again:checked ~ table tbody.two { display: table-row-group; }
-  #r-again:checked ~ .sum .later { background: var(--petrol); box-shadow: none; }
-  #r-good:checked ~ .ask .good, #r-again:checked ~ #l-good:checked ~ .ask .good2, #r-stop:checked ~ .ask .stop, #r-again:checked ~ #l-stop:checked ~ .ask .stop, .sheet > input:checked ~ .ask .back { display: block; }
-  #r-good:checked ~ .ask [for='r-good'], #r-stop:checked ~ .ask [for='r-stop'], #l-good:checked ~ .ask [for='l-good'], #l-stop:checked ~ .ask [for='l-stop'] { background: var(--ink) !important; color: #fff !important; box-shadow: none !important; }
-  #r-good:focus-visible ~ .ask [for='r-good'], #r-again:focus-visible ~ .ask [for='r-again'], #r-stop:focus-visible ~ .ask [for='r-stop'], #l-good:focus-visible ~ .ask [for='l-good'], #l-stop:focus-visible ~ .ask [for='l-stop'] { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .sheet:has(#r-again:checked) .one { display: none; }
+  .sheet:has(#r-again:checked) p.two, .sheet:has(#r-again:checked) div.two { display: block; }
+  .sheet:has(#r-again:checked) :is(h3, .back) .two { display: inline; }
+  .sheet:has(#r-again:checked) .answers.two { display: flex; }
+  .sheet:has(#r-again:checked) table tbody.two { display: table-row-group; }
+  .sheet:has(#r-again:checked) .sum .later { background: var(--petrol); box-shadow: none; }
+  .sheet:has(#r-good:checked) .ask .good, .sheet:has(#r-again:checked):has(#l-good:checked) .good2, .sheet:has(#r-stop:checked) .ask .stop, .sheet:has(#r-again:checked):has(#l-stop:checked) .stop, .sheet:has(:checked) .back { display: block; }
+  #r-good:checked + label, #r-stop:checked + label, #l-good:checked + label, #l-stop:checked + label { background: var(--ink) !important; color: #fff !important; box-shadow: none !important; }
+  #r-good:focus-visible + label, #r-again:focus-visible + label, #r-stop:focus-visible + label, #l-good:focus-visible + label, #l-stop:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 3px; }
 
   @media (max-width: 47.99rem) {
     .sheet { margin-inline: calc(-1 * var(--gutter) + .5rem); padding: 1.375rem 1.125rem 1.125rem; }
     /* each email becomes a small block: what it says, what is right, what the model said */
-    table, tbody.one, #r-again:checked ~ table tbody.two { display: block; }
-    #r-again:checked ~ table tbody.one { display: none; }
+    table, tbody.one, .sheet:has(#r-again:checked) table tbody.two { display: block; }
+    .sheet:has(#r-again:checked) table tbody.one { display: none; }
     thead { display: none; }
     tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .125rem 1rem; padding-block: .8125rem; border-top: 1px solid var(--line-2); }
     tbody tr > * { padding: 0; border: 0; width: auto; }

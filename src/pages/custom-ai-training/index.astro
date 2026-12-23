@@ -15,7 +15,7 @@ const questions = [
   { q: 'How much data do we need?', a: 'It depends on the job: sorting documents needs less than writing the way you write. We count after we have seen a sample, and tell you what is missing.' },
   { q: 'Our files are a mess. Is it too early?', a: 'No. Putting them in order is part of the work, and the cleaned files are yours.' },
   { q: 'What makes it cost more?', a: 'Many kinds of paper instead of a few, untidy examples, a strict test, and the place where it has to run. The quote says how much each of them counts.' },
-  { q: 'Who owns the model?', a: 'You do: the model, the cleaned data and the test cases. You can go on without us, and you could even if we closed one day.' },
+  { q: 'Who owns the model?', a: 'You do: the model, the cleaned data and the test cases. Your own IT people or another company can go on with them, even if we closed one day.' },
   { q: 'What if our prices or products change?', a: 'What changes every week doesn’t belong in a model. It stays in your programs, and the model looks it up there. For the rest, it is trained again when the test says so.' },
   { q: 'Can it tell one employee what another may not know?', a: 'A model can’t keep a secret from the people who use it. So what only some may know doesn’t go into it.' },
   { q: 'What if it is wrong?', a: 'It will be, now and then. That is why it asks when it isn’t sure, why a person checks it at the beginning, and why its mistakes go into the next training.' },
@@ -26,7 +26,7 @@ const questions = [
   <Opening piece="training" title="Do you need a model of your own?" alt="Loose squares of silk on the left find their places, and on the right they are a golden cloth.">
     <p slot="lead">Often you don’t. There are four ways to give a job to a machine. We begin with the cheapest and stop at the first one that is enough.</p>
     <FourWays />
-    <p class="note after">An agent is a model that also acts: it opens, compares, enters and sends, within the limits you set. <a class="go" href="/how-we-work/#ready">Is your case ready? Seven questions</a></p>
+    <p class="note after">A general model is the kind behind the chat assistants everybody knows. It has read the internet, but never your price list. An agent is a model that also acts: it opens, compares, enters and sends, within the limits you set. <a class="go" href="/how-we-work/#ready">Is your case ready? Seven questions</a></p>
   </Opening>
 
   <section class="part mist" id="way" aria-labelledby="h-way">
@@ -79,7 +79,7 @@ const questions = [
 </Base>
 
 <style>
-  .after { padding-bottom: clamp(3rem, 5vw, 4.5rem); }
+  .after { max-width: 58em; padding-bottom: clamp(3rem, 5vw, 4.5rem); }
   .after .go { margin-inline-start: .75rem; color: var(--ink); }
   .test { display: grid; grid-template-columns: minmax(0, 20fr) minmax(0, 40fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; }
   .beside { position: sticky; top: 2.5rem; }

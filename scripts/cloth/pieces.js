@@ -57,9 +57,9 @@ export const PIECES = {
   // the company: one broad fold that comes from the other side
   'company-wide': near(piece([3, 13, 1, -1], broad), 0.28),
   'company-hand': near(piece([1.4, 7.5, 1, -1], broad), 0.28),
-  // contact: the whole silk, and one square which leaves its place and finds it again
-  'contact-wide': near(piece([3, 12, 2, -1], { ...leaving, ...silk }, { ...alone, lone: [0.6, 0.55, 13], wind: [0.1, 0.5, -0.3], part: 0.3 }), 0.26),
-  'contact-hand': near(piece([1.4, 7, 2, -1.2], { ...leaving, ...silk }, { ...alone, lone: [0.62, 0.5, 13], wind: [0.1, 0.5, -0.3], part: 0.3 }), 0.26),
+  // contact: the whole silk in one long fold
+  'contact-wide': near(piece([3, 12, 2, -1], { ...calm, ...silk }), 0.26),
+  'contact-hand': near(piece([1.4, 7, 2, -1.2], { ...calm, ...silk }), 0.26),
   // how we work: one golden fold from the left to the right
   'how-wide': piece([3, 14, 0, -1.6], fold),
   'how-hand': piece([1.4, 8, 0.5, -1.4], fold),

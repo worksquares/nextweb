@@ -13,14 +13,14 @@ const asks = [
   { ask: 'What is ours at the end?', why: 'If only the seller can run it, you have rented it.', our: 'The model, the cleaned data and the test cases. You can go on without us.' },
   { ask: 'What happens when it is wrong?', why: 'It will be. The question is who notices.', our: 'Every step is on record. A person puts it right, and it goes into the next training.' },
   { ask: 'What does it cost, and when do we know?', why: 'A price that grows with the use can surprise you.', our: 'You know it after our first look at a sample, before you decide.' },
-  { ask: 'What do you keep when we part?', why: 'Copies live longer than contracts.', our: 'Nothing. We delete our copies and confirm it in writing.' },
+  { ask: 'What do you keep when we part?', why: 'Copies live longer than contracts.', our: 'None of your files. We delete our copies and confirm it in writing. We keep what the law asks for: the contract and the invoices.' },
 ];
 ---
 <Base title="Ten questions to ask anybody who sells you AI | Digisquares" description="One sheet to print for your head of IT, your accountant and your lawyer: ten questions to ask anybody who sells you AI, why they matter, and what we answer.">
   <section class="in top" aria-labelledby="title">
     <h1 id="title">Ten questions to ask anybody who sells you AI</h1>
     <div>
-      <p class="lead">For your head of IT, your accountant and your lawyer. Ask us, and ask the others. The empty column is for their answers.</p>
+      <p class="lead">For your head of IT, your accountant and your lawyer. Ask us, and ask the others. The printed sheet has an empty column for their answers.</p>
       <p class="print"><button class="btn" type="button" hidden>Print the sheet</button><span>It fits on one sheet of A4.</span></p>
     </div>
   </section>
@@ -77,7 +77,8 @@ const asks = [
     tr { padding-block: 1rem; border-top: 1px solid var(--line); }
     tr:first-child { border-top: 0; padding-top: 0; }
     tbody tr > * { padding: 0 0 0 2rem; border: 0; }
-    tbody td { margin-top: .625rem; padding-block: .625rem; border-radius: var(--r); font-weight: 500; }
+    tbody td { margin-top: .625rem; font-weight: 500; }
+    tbody td::before { content: 'Our answer'; display: block; color: var(--ink-3); font-weight: 400; }
   }
   /* on paper: the sheet alone, black on white, one side of A4 */
   @media print {

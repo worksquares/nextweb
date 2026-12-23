@@ -9,11 +9,10 @@ const ring = (from: number, to: number) => `M${m + from * unit} ${m + from * uni
 const rings = [{ d: ring(0, 1), up: true }, { d: ring(1, 2), up: false }, { d: ring(2, 3), up: true }];
 ---
 <form class="win draft" aria-label="Our mark, on squared paper and as cloth">
-  <input type="radio" name="draft" id="d-paper" checked aria-label="On squared paper" /><input type="radio" name="draft" id="d-cloth" aria-label="As cloth" />
   <div class="told">
     <h2>Our mark, as a weaver would draw it</h2>
     <p>Before a loom starts, the pattern is drawn on squared paper. A dark square means that the upright thread lies on top there. That is how squares become cloth.</p>
-    <p class="choose"><label for="d-paper">On squared paper</label><label for="d-cloth">As cloth</label></p>
+    <p class="choose"><span><input type="radio" name="draft" id="d-paper" checked /><label for="d-paper">On squared paper</label></span><span><input type="radio" name="draft" id="d-cloth" /><label for="d-cloth">As cloth</label></span></p>
     <p class="city">Coimbatore is a city of looms and foundries. That is where the cloth on these pages comes from, and the pumps in our examples.</p>
   </div>
   <svg viewBox="0 0 320 320" role="img" aria-label="Three nested squares, drawn thread by thread">
@@ -39,7 +38,8 @@ const rings = [{ d: ring(0, 1), up: true }, { d: ring(1, 2), up: false }, { d: r
 
 <style>
   .draft { position: relative; display: grid; grid-template-columns: minmax(0, 33fr) minmax(0, 28fr); box-shadow: var(--shadow-page); overflow: clip; }
-  .draft > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .choose span { position: relative; }
+  .choose input { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .told { display: flex; flex-direction: column; padding: clamp(1.75rem, 3.4vw, 3rem); }
   h2 { max-width: 11em; font-size: clamp(1.75rem, 2.9vw, 2.625rem); line-height: 1.1; }
   .told p { max-width: 31em; margin-top: 1.25rem; color: var(--ink-2); font-size: 1.125rem; line-height: 1.5; }
@@ -49,9 +49,9 @@ const rings = [{ d: ring(0, 1), up: true }, { d: ring(1, 2), up: false }, { d: r
   .told .city { margin-top: auto; padding-top: 2.5rem; color: var(--ink); }
   svg { display: block; width: 100%; height: auto; border-inline-start: 1px solid var(--line-2); }
   .cloth { opacity: 0; transition: opacity .6s ease-out; }
-  #d-cloth:checked ~ svg .cloth { opacity: 1; }
-  #d-paper:checked ~ .told [for='d-paper'], #d-cloth:checked ~ .told [for='d-cloth'] { background: var(--ink); color: #fff; box-shadow: none; }
-  #d-paper:focus-visible ~ .told [for='d-paper'], #d-cloth:focus-visible ~ .told [for='d-cloth'] { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .draft:has(#d-cloth:checked) svg .cloth { opacity: 1; }
+  #d-paper:checked + label, #d-cloth:checked + label { background: var(--ink); color: #fff; box-shadow: none; }
+  #d-paper:focus-visible + label, #d-cloth:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 3px; }
   @media (max-width: 61.99rem) { .draft { grid-template-columns: minmax(0, 1fr); } svg { border-inline-start: 0; border-top: 1px solid var(--line-2); } .told .city { margin-top: 1.5rem; padding-top: 0; } }
   @media (max-width: 47.99rem) { .draft { margin-inline: calc(-1 * var(--gutter) + .5rem); } .told { padding: 1.5rem 1.125rem; } }
 </style>

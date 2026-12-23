@@ -26,7 +26,7 @@ const wrong = [8, 21, 35, 40, 52], asked = [5, 17, 18, 31, 46, 58]; // of sixty
       <div class="words">
         <h2 id={`t-${s.id}`}><i class="sq" aria-hidden="true"></i>{s.title}</h2>
         <p class="text">{s.text}</p>
-        <dl><div><dt>We need</dt><dd>{s.need}</dd></div><div><dt>You get</dt><dd>{s.get}</dd></div></dl>
+        <dl><div><dt>We need</dt><dd>{s.need}</dd></div><div><dt>You get</dt><dd>{s.id === 'end' ? <><span class="with">{s.get}</span><span class="without">What we have written so far. You have sent us no documents, so there is nothing to delete.</span></> : s.get}</dd></div></dl>
         {s.decide && (
           <fieldset class="ask">
             <legend class="you"><i class="sq" aria-hidden="true"></i>{s.decide}</legend>
@@ -58,7 +58,7 @@ const wrong = [8, 21, 35, 40, 52], asked = [5, 17, 18, 31, 46, 58]; // of sixty
             <div><dt>The job</dt><dd>Orders that come by email go into the order book.</dd></div>
             <div><dt>Good means</dt><dd>The right part, the right address, the right quantity and date, for every line of the order.</dd></div>
             <div><dt>Measured on</dt><dd>Past orders, against what your people typed in.</dd></div>
-            <div><dt>Not part of it</dt><dd>Prices and discounts. They stay with your sales desk.</dd></div>
+            <div><dt>Not part of it</dt><dd>Discounts. They stay with your sales desk.</dd></div>
           </dl>
         </>}
         {s.id === 'data' && <>
@@ -66,7 +66,7 @@ const wrong = [8, 21, 35, 40, 52], asked = [5, 17, 18, 31, 46, 58]; // of sixty
           <ul class="found">
             <li><i class="sq"></i><p><b>Orders in the email itself.</b> Good examples, and the right entry for each.</p></li>
             <li><i class="sq"></i><p><b>Orders as an attachment.</b> Also good. Three old forms are left out; nobody uses them any more.</p></li>
-            <li><i class="sq no"></i><p><b>Orders as photographs.</b> Nobody kept what was typed in from them, so they are not in the first step.</p></li>
+            <li><i class="sq no"></i><p><b>Orders as photographs.</b> Few good examples. Expect mistakes here at first.</p></li>
           </ul>
           <dl class="fields">
             <div><dt>Is training needed?</dt><dd>For part names, yes. For addresses and dates a general model is enough.</dd></div>
@@ -75,8 +75,8 @@ const wrong = [8, 21, 35, 40, 52], asked = [5, 17, 18, 31, 46, 58]; // of sixty
         </>}
         {s.id === 'test' && <>
           <h3>The test</h3>
-          <p class="sixty" role="img" aria-label="Sixty orders the model had never seen. Most answers were right, a few were wrong, and in a few cases it asked a person.">{Array.from({ length: 60 }, (_, i) => <i class:list={['sq', wrong.includes(i) && 'no', asked.includes(i) && 'you']}></i>)}</p>
-          <p class="key"><span><i class="sq"></i>right</span><span><i class="sq no"></i>wrong</span><span><i class="sq you"></i>asked a person</span></p>
+          <p class="sixty" role="img" aria-label="Sixty orders the model had never seen. Most answers were right, a few were wrong, and in a few cases it asked a person.">{Array.from({ length: 60 }, (_, i) => <i class:list={['sq', wrong.includes(i) && 'bad', asked.includes(i) && 'you']}></i>)}</p>
+          <p class="key"><span><i class="sq"></i>right</span><span><i class="sq bad"></i>wrong</span><span><i class="sq you"></i>asked a person</span></p>
           <p>Every square is one order that it had never seen. Where it was wrong:</p>
           <ul class="dash"><li>Two customers with the same name in one town.</li><li>“The old one” from a customer who had never bought one.</li></ul>
           <p><a class="go" href="/custom-ai-training/#test-sheet">Read a whole test sheet</a></p>
@@ -109,6 +109,19 @@ const wrong = [8, 21, 35, 40, 52], asked = [5, 17, 18, 31, 46, 58]; // of sixty
     </section>
   ))}
 </form>
+
+<script>
+  // Pressed with a finger or a mouse, "Go on" and "Stop here" also take the page to what comes next. With the keyboard, and without a script, it stays where it is.
+  const thread = document.querySelector<HTMLFormElement>('.thread')!;
+  thread.addEventListener('click', (event) => {
+    const label = (event.target as Element).closest('.answers label');
+    if (!label || !event.detail) return;
+    setTimeout(() => {
+      const next = label.getAttribute('for')!.endsWith('-stop') ? thread.querySelector('.s-end')! : label.closest('.step')!.nextElementSibling!;
+      scrollTo({ top: next.getBoundingClientRect().top + scrollY - 32, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+</script>
 
 <style>
   .s-talk { padding-top: clamp(3.5rem, 5vw, 4.5rem) !important; }
@@ -156,6 +169,7 @@ const wrong = [8, 21, 35, 40, 52], asked = [5, 17, 18, 31, 46, 58]; // of sixty
   .found li { display: grid; grid-template-columns: .75rem minmax(0, 1fr); gap: .875rem; align-items: baseline; padding-block: .625rem; border-top: 1px solid var(--line-2); }
   .found p { color: var(--ink-2); }
   .s-end .found p { color: var(--ink); font-weight: 500; }
+  .bad { background: none; box-shadow: inset 0 0 0 2.5px var(--ink); }
   .sixty { display: grid; grid-template-columns: repeat(12, 1fr); gap: .5rem; max-width: 27rem; }
   .sixty .sq { width: 100%; height: auto; aspect-ratio: 1; border-radius: 2px; }
   .key { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
@@ -171,7 +185,10 @@ const wrong = [8, 21, 35, 40, 52], asked = [5, 17, 18, 31, 46, 58]; // of sixty
   .gone { padding-top: 1.125rem; border-top: 1px solid var(--line-2); }
 
   /* stopped: the thread goes straight to the end, and the end holds what exists by then */
-  .again, .found .only-talk { display: none; }
+  .again, .found .only-talk, .without { display: none; }
+  .thread:has(:is(#talk-stop, #case-stop):checked) .with { display: none; }
+  .thread:has(:is(#talk-stop, #case-stop):checked) .without { display: inline; }
+  .thread:has(#case-stop:checked) .gone { display: none; }
   .thread:has(#talk-stop:checked) :is(.s-case, .s-data, .s-test, .s-work),
   .thread:has(#case-stop:checked) :is(.s-data, .s-test, .s-work),
   .thread:has(#data-stop:checked) :is(.s-test, .s-work),

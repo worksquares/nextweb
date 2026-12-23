@@ -15,15 +15,14 @@ const rows = [
 ];
 ---
 <form class="win cable" aria-label="A model in your building, and one outside. Pull the cable out.">
-  <input type="checkbox" id="cable" />
   <div class="told">
     <h2><span class="plugged">The cable is in</span><span class="pulled">The cable is out</span></h2>
-    <p class="go-on"><label for="cable" class="btn"><span class="plugged">Pull it out</span><span class="pulled">Plug it in again</span></label></p>
+    <p class="go-on"><input type="checkbox" id="cable" aria-label="Pull the cable out" /><label for="cable" class="btn"><span class="plugged">Pull it out</span><span class="pulled">Plug it in again</span></label></p>
     <dl aria-live="polite">
       {rows.map((r) => <div><dt>{r.who}</dt><dd><span class="plugged"><i class="sq"></i>{r.on}</span><span class="pulled"><i class:list={['sq', r.stops && 'no']}></i>{r.off}</span></dd></div>)}
     </dl>
   </div>
-  <svg class="scene" viewBox="0 0 740 430" role="img" aria-label="A building with papers and a small model in it. A cable goes through the wall to a large model outside.">
+  <svg class="scene" viewBox="0 0 740 430" role="img" aria-label="A building with papers and a small model in it. A network cable goes through the wall to a large model outside.">
     <path class="ground" d="M0 412h740" />
     <path class="building" d="M26 412V122L256 30l230 92v290" />
     {/* the way to the small model and back */}
@@ -41,12 +40,13 @@ const rows = [
     <g class="stuck">
       <path class="line" d="M96 306h384M480 342H96" />
       {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => <rect class="ask" x={452 - i * 25} y={306 - S / 2} width={S} height={S} rx="2" />)}
-      <path class="loose" d="M584 324c-30 0-22 78-52 78h-10" /><path class="plug" d="M524 393h-16v18h16zM508 397h-9M508 407h-9" />
+      <path class="loose" d="M584 324c-30 0-22 75-50 75h-6" /><path class="plug" d="M528 390h-17v18h17z" /><path class="pins" d="M511 394h6M511 399h6M511 404h6" /><path class="clip" d="M526 390l-9-5" />
     </g>
     <path class="box other" d="M584 246h134v144H584z" />
     {large.map(([x, y]) => <rect class="model" x={x} y={y} width="18" height="18" rx="2" />)}
     <path class="wall" d="M486 122v290" />
     <path class="socket" d="M478 292h16v64h-16z" />
+    <text x="334" y="122">small model</text><text x="584" y="234">large model</text>
     {/* the desk where the papers come in */}
     {[0, 1, 2].map((i) => <><rect class="pile" x={52 + i * 3} y={170 - i * 5} width="26" height="34" rx="2" /><rect class="pile" x={52 + i * 3} y={296 - i * 5} width="26" height="34" rx="2" /></>)}
   </svg>
@@ -54,21 +54,22 @@ const rows = [
 
 <style>
   .cable { position: relative; display: grid; grid-template-columns: minmax(0, 23fr) minmax(0, 37fr); box-shadow: var(--shadow-page); overflow: clip; }
+  .go-on { position: relative; }
   #cable { position: absolute; opacity: 0; width: 1px; height: 1px; }
   .told { display: flex; flex-direction: column; padding: 2rem 2rem 1.75rem 1.75rem; }
   h2 { font-size: clamp(1.75rem, 2.7vw, 2.375rem); line-height: 1.1; }
   h2 span { color: inherit; }
   .go-on { margin-top: 1.25rem; }
   .btn { min-width: 11rem; }
-  #cable:focus-visible ~ .told .btn { outline: 2px solid var(--ink); outline-offset: 3px; }
+  #cable:focus-visible + .btn { outline: 2px solid var(--ink); outline-offset: 3px; }
   dl { margin-top: auto; padding-top: 2rem; }
   dl div { padding-block: .8125rem; border-top: 1px solid var(--line-2); }
   dt { color: var(--ink-3); }
   dd { margin-top: .125rem; font-size: 1.125rem; font-weight: 500; }
   dd .sq { margin-inline-end: .625rem; }
   .pulled { display: none; }
-  #cable:checked ~ .told .plugged { display: none; }
-  #cable:checked ~ .told .pulled { display: inline; }
+  .cable:has(#cable:checked) .told .plugged { display: none; }
+  .cable:has(#cable:checked) .told .pulled { display: inline; }
 
   .scene { display: block; width: 100%; height: auto; padding: 1.5rem 1.5rem 0; background: var(--mist); border-inline-start: 1px solid var(--line-2); }
   .scene path { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
@@ -80,15 +81,18 @@ const rows = [
   .scene .box { fill: #fff; }
   .scene .other { stroke: var(--ink-3); stroke-dasharray: 5 5; fill: var(--mist); }
   .scene .plug { fill: var(--ink); }
+  .scene .pins { stroke: var(--glow); }
+  .scene .clip { stroke-width: 2; }
+  .scene text { fill: var(--ink-2); font-size: 15px; }
   .scene .loose { stroke-width: 3; }
   rect { stroke-width: 1.5; }
   .ask { fill: #fff; stroke: var(--ink-3); }
   .say, .model { fill: var(--petrol); }
   .pile { fill: #fff; stroke: var(--ink); }
   .stuck { opacity: 0; }
-  #cable:checked ~ .scene .far { opacity: 0; }
-  #cable:checked ~ .scene .stuck { opacity: 1; }
-  #cable:checked ~ .scene .socket { stroke-dasharray: 3 3; }
+  .cable:has(#cable:checked) .scene .far { opacity: 0; }
+  .cable:has(#cable:checked) .scene .stuck { opacity: 1; }
+  .cable:has(#cable:checked) .scene .socket { stroke-dasharray: 3 3; }
   @media (prefers-reduced-motion: no-preference) {
     .ask { animation: to 1.6s linear infinite; }
     .say { animation: back 1.6s linear infinite; }
@@ -107,6 +111,8 @@ const rows = [
     .go-on { order: 0 !important; margin-block: 1rem 1.25rem; }
     .btn { width: 100%; }
     .scene { order: 1; padding: .75rem .75rem 0; }
+    /* too small to read here; the rows below name both */
+    .scene text { display: none; }
     dl { margin-block: 0 1rem; padding-top: 0; }
     dl div:first-child { border-top: 0; }
   }
