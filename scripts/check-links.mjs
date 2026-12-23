@@ -14,7 +14,9 @@ import { readMap } from './stand-in.mjs';
 const DIST = process.argv[2] ?? fileURLToPath(new URL('../dist', import.meta.url)), SITE = 'https://digisquares.com';
 const walk = (dir) => readdirSync(dir).flatMap((name) => { const path = join(dir, name); return statSync(path).isDirectory() ? walk(path) : [path]; });
 const decode = (text) => text.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'");
-const files = walk(DIST), pages = new Map(), wrong = [], outside = new Map(), old = new Set(readMap().map((r) => r.from.toLowerCase()));
+// The proof files of the search engines are not pages. The legal texts stand word for word as they were agreed, with their links.
+const PROOF = /^(google[0-9a-f]+|BingSiteAuth)\./, AGREED = /^\/legal\//;
+const files = walk(DIST).filter((f) => !PROOF.test(relative(DIST, f))), pages = new Map(), wrong = [], outside = new Map(), old = new Set(readMap().map((r) => r.from.toLowerCase()));
 for (const file of files.filter((f) => f.endsWith('.html'))) {
   const at = '/' + relative(DIST, file).replaceAll('\\', '/').replace(/(^|\/)index\.html$/, '$1');
   const html = readFileSync(file, 'utf8');
