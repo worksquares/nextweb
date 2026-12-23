@@ -8,27 +8,27 @@
 type Sign = '' | 'you' | 'no';
 const papers: { id: string; no: string; from: string; sum: string; sign: Sign; state: string; lines: [string, string, string][]; net: string; tax: [string, string]; found: [Sign, string, string][]; end: string; ask?: [label: string, then: string][] }[] = [
   { id: 'agrees', no: '317', from: 'Bearings', sum: '62,186', sign: '', state: 'Entered', lines: [['Bearing 6205', '340 × 155', '52,700']], net: '52,700', tax: ['18 %', '9,486'],
-    found: [['', 'Order 5108:', '340 pieces at ₹ 155.'], ['', 'Goods:', '340 pieces came in on Friday.'], ['', 'Tax and account:', 'as on file.']],
-    end: 'Everything agrees. It is entered and will be paid on the usual day. Nobody had to look at it.' },
+    found: [['', 'Order 5108:', '340 pieces at ₹ 155.'], ['', 'Goods:', '340 pieces arrived on Friday.'], ['', 'Tax and account:', 'as on file.']],
+    end: 'Everything matches. It is entered and will be paid on the usual day. Nobody had to look at it.' },
   { id: 'price', no: '318', from: 'Castings', sum: '1,18,295', sign: 'you', state: 'Asks you', lines: [['Pump housing 2214', '40 × 1,980', '79,200'], ['Flange, drawing 9', '80 × 245', '19,600'], ['Transport', '', '1,450']], net: '1,00,250', tax: ['18 %', '18,045'],
-    found: [['', 'Goods:', 'all came in on Monday.'], ['you', 'Order 5120:', 'the housing was ordered at ₹ 1,890, not at ₹ 1,980.']],
-    end: 'That is ₹ 3,600 too much, before tax.', ask: [['Pay as ordered', '₹ 1,14,047 is paid on the usual day. The supplier is asked for a credit note of ₹ 4,248, tax included.'], ['Pay as billed', '₹ 1,18,295 is paid. The next invoice is checked against ₹ 1,980.']] },
+    found: [['', 'Goods:', 'everything arrived on Monday.'], ['you', 'Order 5120:', 'the housing was ordered at ₹ 1,890, not at ₹ 1,980.']],
+    end: 'That is ₹ 3,600 too much, before tax.', ask: [['Pay as ordered', '₹ 1,14,047 will be paid on the usual day. The supplier is asked for a credit note for ₹ 4,248, including tax.'], ['Pay as billed', '₹ 1,18,295 will be paid. The next invoice will be checked against ₹ 1,980.']] },
   { id: 'no-order', no: '320', from: 'Office chairs', sum: '28,320', sign: 'you', state: 'Asks you', lines: [['Office chair', '6 × 4,000', '24,000']], net: '24,000', tax: ['18 %', '4,320'],
-    found: [['no', 'Order:', 'there is none.'], ['', 'A trace:', 'on 2 December the front desk asked for six chairs, by email.'], ['no', 'Goods:', 'nobody has confirmed them yet.']],
-    end: 'Somebody ordered them without writing an order.', ask: [['Ask the front desk', 'They get one question: did the six chairs come? Until they answer, nothing is paid.'], ['Send it back', 'The supplier gets a polite reply: which order is this for?']] },
+    found: [['no', 'Order:', 'there is none.'], ['', 'A clue:', 'on 2 December the front desk asked for six chairs, by email.'], ['no', 'Goods:', 'nobody has confirmed them yet.']],
+    end: 'Somebody ordered them without a purchase order.', ask: [['Ask the front desk', 'They get one question: did the six chairs arrive? Until they answer, nothing is paid.'], ['Send it back', 'The supplier gets a polite reply: which order is this for?']] },
   { id: 'twice', no: '321', from: 'Transport', sum: '7,350', sign: 'no', state: 'Held back', lines: [['Coimbatore to Erode', '1', '7,000']], net: '7,000', tax: ['5 %', '350'],
-    found: [['', 'Order and goods:', 'both agree.'], ['no', 'The same trip', 'is already in the accounts, as number 316: same day, same sum.']],
-    end: 'It is held back and not entered a second time.', ask: [['Ask the carrier', 'They get both numbers and the question. Nothing is paid until they answer.'], ['They drove twice', 'Then it is entered, with your name and your reason beside it.']] },
+    found: [['', 'Order and goods:', 'both match.'], ['no', 'The same trip', 'is already in the accounts as number 316: same day, same amount.']],
+    end: 'It is held back, not entered a second time.', ask: [['Ask the carrier', 'They get both invoice numbers and the question. Nothing is paid until they answer.'], ['There were two trips', 'Then it is entered, with your name and your reason next to it.']] },
   { id: 'account', no: '322', from: 'Packing', sum: '41,300', sign: 'no', state: 'Stopped', lines: [['Cartons, printed', '700 × 50', '35,000']], net: '35,000', tax: ['18 %', '6,300'],
-    found: [['', 'Order and goods:', 'both agree.'], ['no', 'Bank account:', 'it is not the one on file for this supplier.']],
-    end: 'It stops here: an agent never enters a new account. Call the supplier, on the number you know and not on the one on the invoice.', ask: [['They confirm it', 'Then you enter the new account yourself, and the agent goes on from there.'], ['They know nothing of it', 'Nothing is paid. The invoice is kept as it came, for whoever looks into it.']] },
+    found: [['', 'Order and goods:', 'both match.'], ['no', 'Bank account:', 'not the one on file for this supplier.']],
+    end: 'It stops here: an agent never enters a new account. Call the supplier on the number you know, not the one on the invoice.', ask: [['They confirm it', 'Then you enter the new account yourself, and the agent carries on from there.'], ['They know nothing about it', 'Nothing is paid. The invoice is kept as it came, for whoever looks into it.']] },
 ];
 const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0');
 ---
 <form class="win tray">
   {papers.map((p, i) => <input type="radio" name="paper" id={`paper-${p.id}`} checked={i === 1} aria-label={`Invoice ${p.no}, ${p.from}, ${p.state}`} />)}
   <div class="pile">
-    <p>This morning, 5 invoices</p>
+    <p>This morning: 5 invoices</p>
     {papers.map((p) => <label for={`paper-${p.id}`}><span class="no">{p.no}</span><span class="from">{p.from}</span><span class:list={['state', p.sign]}><i class:list={['sq', p.sign]}></i>{p.state}</span></label>)}
   </div>
   <div class="open">
@@ -106,5 +106,8 @@ const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0');
     .pile label { min-height: 2.875rem; }
     .open > section { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1rem; padding: 1rem .75rem; }
     .end { margin: .75rem 0 0; }
+    .paper th, .paper td { padding-inline-start: .5rem !important; }
+    .paper tr > :first-child { padding-inline-start: .75rem !important; }
+    .paper tr > :last-child { padding-inline-end: .75rem !important; }
   }
 </style>

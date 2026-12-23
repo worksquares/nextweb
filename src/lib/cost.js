@@ -14,7 +14,7 @@ for (const box of document.querySelectorAll('[data-cost]')) {
     if (!(hours > 0)) { out.textContent = words; return; }
     const time = document.createElement('b'), rest = [`${show(hours, hours < 20 ? 1 : 0)} hours a month`];
     if (h > 0) rest.push(`${show(hours * h)} a month`);
-    time.textContent = rest.at(-1); out.replaceChildren(time, h > 0 ? `${rest[0]}, and ${show(hours * h * 12)} in a year.` : 'Now the cost of an hour.');
+    time.textContent = rest.at(-1); out.replaceChildren(time, h > 0 ? `${rest[0]}, and ${show(hours * h * 12)} a year.` : 'Now add what an hour costs you.');
   };
   box.addEventListener('input', sum);
 }

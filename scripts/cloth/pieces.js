@@ -14,7 +14,7 @@ const curtain = { 'cloth.dir': -12, 'cloth.len': 13, 'waves.0.amp': 2.5, 'waves.
 const pleats = { 'cloth.dir': -24, 'cloth.len': 5.2, 'cloth.amp0': 30, 'cloth.amp1': 27, 'waves.0.amp': 3, 'waves.0.dir': 60, 'waves.1.amp': 6, 'waves.1.len': 15 };
 const ending = { 'cloth.dir': -140, 'waves.0.amp': 4, 'waves.1.amp': 8 };
 const meeting = { 'cloth.dir': 0, 'cloth.len': 15, 'cloth.phase': 3.1, 'cloth.phaseC': 0, 'cloth.phaseC2': 0.1, 'cloth.amp0': 38, 'cloth.amp1': 38, 'waves.0.amp': 2, 'waves.1.amp': 4.5, 'waves.1.dir': 0 };
-const dunes = { 'cloth.dir': -90, 'cloth.len': 6.5, 'cloth.amp0': 28, 'cloth.amp1': 26, 'waves.0.amp': 3, 'waves.0.dir': 70, 'waves.1.amp': 7, 'waves.1.len': 13, 'waves.1.dir': 10 };
+const dunes = { 'cloth.dir': -90, 'cloth.len': 6.5, 'cloth.amp0': 17, 'cloth.amp1': 16, 'waves.0.amp': 3, 'waves.0.dir': 70, 'waves.1.amp': 6, 'waves.1.len': 13, 'waves.1.dir': 10 };
 const fold = { ...calm, 'cloth.dir': -62, 'cloth.len': 14 };
 const shelter = { ...calm, 'cloth.dir': -62, 'cloth.len': 9, 'cloth.amp0': 26, 'cloth.amp1': 24 }, quiet = { ...calm, 'cloth.dir': -100, 'cloth.len': 12, 'cloth.amp0': 26, 'cloth.amp1': 26 };
 const coming = { scale: 13, whole: 0.7, fade: 1.1, spread: 0.3, rough: 1.1 };
@@ -46,8 +46,8 @@ export const PIECES = {
   // the five jobs: papers in pleats, half light and half shade, an edge still open, two halves that meet, long waves
   'invoices-wide': piece([3, 15, 0, -2], pleats),
   'invoices-hand': piece([1.4, 8, 0.5, -2], pleats),
-  'support-wide': piece([3, 8, 17.5, -4.6], calm),
-  'support-hand': piece([1.4, 5, 17, -4.6], calm),
+  'support-wide': piece([3, 8, 20, -6], calm),
+  'support-hand': piece([1.4, 5, 20, -6], calm),
   'quotes-wide': piece([3, 15, 3, -1], ending, { ...coming, whole: 0.6, spread: 0.25, edge: [[0.3, -1.2], [0.55, -0.45], [0.72, 0.2], [0.85, 0.75], [1, 1.4]] }),
   'quotes-hand': piece([1.4, 8, 4, -1], ending, { ...coming, whole: 0.6, spread: 0.25, edge: [[0.1, -1.2], [0.4, -0.35], [0.62, 0.2], [0.85, 0.8], [1, 1.2]] }),
   'month-wide': piece([3, 14, 0, -1], meeting),

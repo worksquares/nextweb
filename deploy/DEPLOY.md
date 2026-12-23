@@ -63,6 +63,30 @@ The script takes the estate-wide deployment lock; rejects a dirty checkout, unex
 
 Before candidate build, it captures the running container's immutable image ID and tags that exact image as `worksquares/nextweb:rollback-<RUN_ID>`. Cutover retags the candidate as `worksquares/nextweb:ovh` and recreates only `web` with `--no-build --pull never`. Success requires HTTP 200 and the exact candidate image ID. Any command failure, `INT`, or `TERM` after mutation and before durable evidence automatically retags and restarts the exact captured image, verifies its image ID and health, and leaves the requested deployment failed.
 
+## What the server needs besides the image
+
+| What | Where | Note |
+|---|---|---|
+| Mail settings | `/opt/digisquares-web/form.env`, mode `600`, owned by root | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_TLS_NAME` (only if the certificate has another name), `MAIL_FROM`, `MAIL_TO`. Names and notes: `deploy/form.env.example`. The file must exist, even empty, or Compose does not start the service. Without `SMTP_HOST` and `MAIL_TO` the enquiries are kept and go out later |
+| The enquiries' folder | `/opt/digisquares-web/enquiries` → `/var/lib/enquiries` | Outside the container, in the backup. It holds names and addresses: readable by root and the service only |
+| Port in | `127.0.0.1:4200` → `80` | The only one. The form's service listens on `127.0.0.1:3000` inside the container and is not published |
+| Way out | to the mail server, `host.docker.internal:587` | Set as `extra_hosts` in the Compose file; the firewall has to let the container's network reach it |
+| The proxy in front | ends TLS, hands on `Host`, and sets `X-Real-IP` or `X-Forwarded-For` | Without one of the two, all visitors share one limit for the form. It must let `Range` requests through and must not hold back large answers: the films are up to 5.5 MB |
+| Room | about 70 MB more than before, in the image | The films of the cloth |
+
+Nothing else: no database, no key in the image, no address outside that a page asks for. The security rules are in `nginx/headers.conf`; `media-src` allows `blob:` because the page strings the loops of a film together itself.
+
+**The legal pages.** The five texts in `src/legal` are word for word those that were live on digisquares.com on 23 December 2026, at the same addresses with the same capitals. `legal-drafts/` holds the newer drafts; they are not built. To change a text, replace the file in `src/legal` and build again: a text with an open mark (`<mark>`) stops the build.
+
+**After the first start**, look at one page with a film and at the form:
+
+```bash
+curl -fsS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:4200/legal/Terms/                     # 200, and so the other four
+curl -fsSI http://127.0.0.1:4200/ | grep -i content-security-policy                               # media-src 'self' blob:
+film=$(curl -fsS http://127.0.0.1:4200/ | grep -o '/_astro/home-wide-h264[^"&]*mp4' | head -1)
+curl -fsS -o /dev/null -r 0-99 -w '%{http_code} %{content_type}\n' "http://127.0.0.1:4200$film"   # 206 video/mp4
+```
+
 ## The contact form
 
 The image holds a small service behind `/api/contact` (`form/`). It writes every enquiry to `enquiries/enquiries.jsonl` before it answers, sends it by email, and tries again until the mail server has taken it; `enquiries/sent.jsonl` lists the numbers of those that went out. Without mail settings it keeps them and sends them after the next start that has some. The folder belongs in the backup.

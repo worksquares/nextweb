@@ -7,13 +7,13 @@ const parts = [
   { id: 'when', says: 'Your pump 2214 was delivered in March 2018.', from: 'Delivery note 4471', text: '“Pump 2214, 1 piece, 12 March 2018, to the maintenance desk.”' },
   { id: 'why', says: 'Pumps of that year have an older shaft seal, and it wears when the water is hot.', from: 'Manual 2214, page 31', text: '“Until 2019: seal S-2. Not for water above 70 °C for longer than one hour.”' },
   { id: 'what', says: 'The newer seal S-4 fits without any change to the pump.', from: 'Service note 12', text: '“S-4 replaces S-2 in all pumps of the types 2210 to 2218. No other part is needed.”' },
-  { id: 'price', says: 'It costs ₹ 1,240, and we have it here.', from: 'Price list of 1 December, and the stock', text: '“S-4: 1,240.” In stock this morning: 14 pieces.' },
+  { id: 'price', says: 'It costs ₹ 1,240, and we have it in stock.', from: 'Price list of 1 December, and the stock', text: '“S-4: ₹ 1,240.” In stock this morning: 14.' },
   { id: 'open', says: 'Shall we send it to the address in Erode?', from: 'Not found', text: 'There are two addresses for this customer. The agent does not guess: it asks.', you: true },
 ];
 const ends = [
-  { id: 'erode', label: 'Send it, to Erode', then: 'Sent at 08:55 with your name under it. The seal leaves tomorrow, and both emails are filed with the customer.' },
-  { id: 'plant', label: 'To the other address', then: 'Sent at 08:55. The agent notes: seals for this customer go to the other address.' },
-  { id: 'self', label: 'I answer myself', then: 'Nothing is sent. The draft stays in the file, with its four sources beside it.' },
+  { id: 'erode', label: 'Send it, to Erode', then: 'Sent at 08:55 under your name. The seal goes out tomorrow, and both emails are filed under the customer.' },
+  { id: 'plant', label: 'To the other address', then: 'Sent at 08:55. The agent makes a note: seals for this customer go to the other address.' },
+  { id: 'self', label: 'I’ll answer myself', then: 'Nothing is sent. The draft stays on file, with its four sources.' },
 ];
 const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll(' °', '\u00a0°');
 ---
@@ -22,7 +22,7 @@ const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll('
   {ends.map((e) => <input type="radio" name="end" id={`end-${e.id}`} aria-label={e.label} />)}
   <div class="letter from">
     <p class="head"><b>The question</b> 08:52, by email</p>
-    <p>Our pump 2214 loses pressure after about an hour. We have changed the oil, and it is still the same. What can we do?</p>
+    <p>Our pump 2214 loses pressure after about an hour. We have changed the oil, but it makes no difference. What can we do?</p>
     <p>Meena, maintenance</p>
   </div>
   <div class="letter to">

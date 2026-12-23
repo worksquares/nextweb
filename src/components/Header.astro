@@ -37,10 +37,16 @@ const now = (href: string) => (here === href ? 'page' as const : undefined);
     summary { padding-inline: 1.125rem !important; background: #fff; border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line); }
   }
   @media (max-width: 74.99rem) {
-    summary { display: flex; align-items: center; min-height: 2.75rem; margin-inline-end: -.75rem; padding-inline: .75rem; font-weight: 500; list-style: none; cursor: pointer; }
+    summary { display: flex; align-items: center; min-height: 2.75rem; font-weight: 500; list-style: none; cursor: pointer; }
     summary::-webkit-details-marker { display: none; }
-    .menu nav { position: absolute; inset: 4.25rem 0 auto; display: grid; padding: .5rem var(--gutter) 1.5rem; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px -20px rgb(3 22 28 / .3); }
+    .menu nav { position: absolute; inset: 100% 0 auto; display: grid; padding: .5rem var(--gutter) 1.5rem; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px -20px rgb(3 22 28 / .3); }
     .menu nav a { padding-block: .8125rem; border-top: 1px solid var(--line-2); font-size: 1.25rem; font-weight: 500; letter-spacing: -.015em; text-decoration: none; }
     .menu nav a:first-child { border-top: 0; }
+  }
+  @media (max-width: 47.99rem) {
+    .top { height: 4.25rem; }
+    .top > .btn { display: none; }
+    .menu { margin-inline-end: 0; }
+    summary { margin-inline-end: 0 !important; }
   }
 </style>

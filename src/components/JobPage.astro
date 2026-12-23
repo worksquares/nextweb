@@ -42,7 +42,7 @@ const p = Astro.props;
   </section>
 
   <section class="part in" aria-labelledby="h-ask">
-    <h2 id="h-ask">Asked before you ask</h2>
+    <h2 id="h-ask">Questions and answers</h2>
     <dl class="more rows open">{p.questions.map(({ q, a }) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
     <p class="ways"><a class="go" href={p.next.href}>{p.next.label}</a><a class="go" href="/ai-agents/">All about our agents</a></p>
   </section>

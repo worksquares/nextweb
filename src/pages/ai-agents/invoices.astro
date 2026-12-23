@@ -4,26 +4,26 @@ import InvoiceTray from '../../components/InvoiceTray.astro';
 ---
 <JobPage
   title="An agent for incoming invoices | Digisquares"
-  description="It reads each invoice, compares it with the order and the goods, and enters it when all three agree. Where they don’t, it stops and asks you."
+  description="It reads each invoice, compares it with the order and the goods receipt, and enters it when all three match. Where they don’t, it stops and asks you."
   h1="Invoices that check themselves"
-  lead="Most invoices are right, and somebody still has to look at every one. The agent looks at all of them. You see only those where something does not agree."
-  piece="invoices" alt="The golden cloth in fine, even folds, like papers lying one on another."
-  note="Five made-up invoices of one morning; the sums are right. Choose one, and decide where it asks."
-  says={['From the mailbox into the accounts.', 'What agrees goes through, and what does not agree stops.']}
-  comes="Invoices as they come: by email, as a scan, as a photograph from the gate. In any layout, one or many at a time."
-  alone={['Reads the lines, the tax and the bank account.', 'Finds the order and the note of the goods that came in.', 'Compares pieces, prices, tax and sum.', 'Enters the invoice when everything agrees, with the paper attached.']}
-  yours={['A price, a number of pieces or a sum that differs.', 'An invoice without an order.', 'An invoice that looks as if it were already paid.']}
+  lead="Most invoices are right, but somebody still has to look at every one. The agent looks at all of them. You see only those where something doesn’t match."
+  piece="invoices" alt="The golden cloth in fine, even folds, like a stack of papers."
+  note="Five made-up invoices from one morning; the sums are right. Pick one, and decide where it asks."
+  says={['From the mailbox into the accounts.', 'What matches goes through; what doesn’t, stops.']}
+  comes="Invoices as they come: by email, as a scan, as a photo from the gate. In any layout, one or many at a time."
+  alone={['Reads the lines, the tax and the bank account.', 'Finds the order and the goods receipt.', 'Compares quantities, prices, tax and total.', 'Enters the invoice when everything matches, with the document attached.']}
+  yours={['A price, a quantity or a total that is different.', 'An invoice without an order.', 'An invoice that looks as if it has already been paid.']}
   never={['Enter a new bank account, or change one.', 'Release a payment. That stays with the people who do it today.']}
-  needs={['The mailbox or folder where invoices arrive, and a few hundred old ones to test with.', 'A user in your accounts who may enter, but not pay.', 'Your rules: how much a price may differ before you want to see it.']}
-  wrong="Then you see it before money moves, because it does not pay. You correct the entry, the agent keeps the case, and the case becomes part of the test. In the first weeks it only proposes, and your people enter."
+  needs={['The mailbox or folder where invoices arrive, and a few hundred old ones to test with.', 'A user in your accounts that may enter, but not pay.', 'Your rules: how far a price may be off before you want to see it.']}
+  wrong="You see it before any money moves, because the agent never pays. You correct the entry, and the case becomes part of the test. In the first weeks it only proposes, and your people make the entries."
   one="invoice" many="Invoices"
   questions={[
-    { q: 'What about handwriting and bad scans?', a: 'It says how sure it is of each figure. What it can’t read for certain, it shows you, with the place on the paper.' },
-    { q: 'We often have no order number on the invoice.', a: 'Then it looks for supplier, goods and sum. If it finds one order that fits, it proposes it. If it finds two, it asks.' },
-    { q: 'Our accounting program is old.', a: 'That is usual. If it has no interface, it can nearly always read in a file. We look at it before we promise anything.' },
-    { q: 'Can the auditor follow it?', a: 'Yes. For each invoice there is a record: what was compared, what differed, who decided and when.' },
+    { q: 'What about handwriting and bad scans?', a: 'It says how sure it is of each figure. What it can’t read for certain, it shows you, with the place on the document.' },
+    { q: 'We often have no order number on the invoice.', a: 'Then it searches by supplier, goods and amount. If one order fits, it proposes it. If two fit, it asks.' },
+    { q: 'Our accounting program is old.', a: 'That is common. If it has no interface, it can nearly always import a file. We look at it before we promise anything.' },
+    { q: 'Can the auditor follow it?', a: 'Yes. For each invoice there is a record: what was compared, what was different, who decided and when.' },
   ]}
-  talk="How many invoices lie on the table today?"
+  talk="How many invoices are waiting today?"
   next={{ href: '/ai-agents/support-mail/', label: 'The next job: support mail' }}
 >
   <InvoiceTray />

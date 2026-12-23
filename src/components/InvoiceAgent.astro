@@ -9,12 +9,12 @@ const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0');
 const done = [
   ['09:14', 'Read the invoice.', 'Three lines, ₹ 1,18,295 with tax.'],
   ['09:14', 'Found the order.', 'It is number 5120.'],
-  ['09:15', 'Checked the goods.', '40 housings and 80 flanges came in on Monday.'],
-  ['09:15', 'Compared the prices.', 'Two lines agree with the order, one does not.'],
+  ['09:15', 'Checked the goods.', '40 housings and 80 flanges arrived on Monday.'],
+  ['09:15', 'Compared the prices.', 'Two lines match the order, one doesn’t.'],
 ];
 const answers = [
-  { id: 'as-ordered', label: 'Pay as ordered', then: [['Entered the invoice.', '₹ 1,14,047 is paid on the usual day, ₹ 4,248 is held back.'], ['Wrote to the supplier', 'and asked for a credit note of ₹ 4,248, tax included.']] },
-  { id: 'as-billed', label: 'Pay as billed', then: [['Entered the invoice.', '₹ 1,18,295 is paid on the usual day.'], ['Noted the new price.', 'The next invoice is checked against ₹ 1,980.']] },
+  { id: 'as-ordered', label: 'Pay as ordered', then: [['Entered the invoice.', '₹ 1,14,047 will be paid on the usual day; ₹ 4,248 is held back.'], ['Wrote to the supplier', 'and asked for a credit note for ₹ 4,248, including tax.']] },
+  { id: 'as-billed', label: 'Pay as billed', then: [['Entered the invoice.', '₹ 1,18,295 will be paid on the usual day.'], ['Noted the new price.', 'The next invoice will be checked against ₹ 1,980.']] },
   { id: 'ask-them', label: 'Ask purchasing', then: [['Sent it to purchasing:', 'the invoice, the order and the difference.'], ['Waiting.', 'Until they answer, nothing is entered and nothing is paid.']] },
 ];
 ---
@@ -45,7 +45,7 @@ const answers = [
     <div class="stage">
       <fieldset class="ask">
         <legend class="vh">Your decision on invoice 318</legend>
-        <p>{nb('The housing was ordered at ')}<b>₹&nbsp;1,890</b> and is billed at <b>₹&nbsp;1,980</b>. That is ₹&nbsp;3,600 too much, before tax. What should happen?</p>
+        <p>{nb('The housing was ordered at ')}<b>₹&nbsp;1,890</b> but billed at <b>₹&nbsp;1,980</b>. That is ₹&nbsp;3,600 too much, before tax. What should happen?</p>
         <p class="answers">{answers.map((a) => <label for={a.id}>{a.label}</label>)}</p>
       </fieldset>
       {answers.map((a) => (
@@ -113,7 +113,7 @@ const answers = [
     .job { margin-inline: calc(-1 * var(--gutter) + .5rem); }
     .bar { padding: 1rem 1.125rem; }
     .from, .log time { display: none; }
-    .desk { padding: .5rem; }
+    .desk { padding: .5rem; overflow-x: auto; }
     .sheet { width: 100%; }
     .sheet th, .sheet td { padding: .6875rem 0 .6875rem .5rem !important; }
     .was { display: inline-block; max-width: 5rem; white-space: normal; }

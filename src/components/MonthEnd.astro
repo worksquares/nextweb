@@ -4,19 +4,19 @@
  * one; the browser counts what is left (a CSS counter), and when nothing is left the month can be closed.
  */
 const open = [
-  { id: 'part', when: '3 Nov', what: '₹ 45,000 received', guess: 'Half of invoice 5088, which is ₹ 90,000. The other half is still open.', act: 'Book as a part payment' },
-  { id: 'digits', when: '9 Nov', what: '₹ 7,350 paid', guess: 'The ledger says ₹ 7,530. Two digits have changed places.', act: 'Correct the ledger' },
-  { id: 'charges', when: '14 Nov', what: '₹ 354 taken by the bank', guess: 'Bank charges: ₹ 300 and 18 % tax. They are not in the ledger yet.', act: 'Enter the charges' },
-  { id: 'twice', when: '18 Nov', what: '₹ 11,800 paid twice', guess: 'Same supplier, same invoice, one day apart. The second one was too much.', act: 'Ask for it back' },
-  { id: 'cheque', when: '26 Nov', what: '₹ 2,36,000 in the ledger only', guess: 'A cheque that nobody has cashed yet. It will come in December.', act: 'Leave it open, with a note' },
-  { id: 'rate', when: '27 Nov', what: '$ 1,200 received', guess: 'Booked at ₹ 84.10, the bank paid ₹ 83.90 for a dollar: a difference of ₹ 240.', act: 'Book the difference' },
+  { id: 'part', when: '3 Nov', what: '₹ 45,000 received', guess: 'Half of invoice 5088, which is for ₹ 90,000. The other half is still open.', act: 'Book as a part payment' },
+  { id: 'digits', when: '9 Nov', what: '₹ 7,350 paid', guess: 'The ledger says ₹ 7,530. Two digits were swapped.', act: 'Correct the ledger' },
+  { id: 'charges', when: '14 Nov', what: '₹ 354 taken by the bank', guess: 'Bank charges: ₹ 300 plus 18 % tax. They are not in the ledger yet.', act: 'Enter the charges' },
+  { id: 'twice', when: '18 Nov', what: '₹ 11,800 paid twice', guess: 'Same supplier, same invoice, one day apart. The second payment was a mistake.', act: 'Ask for it back' },
+  { id: 'cheque', when: '26 Nov', what: '₹ 2,36,000 in the ledger only', guess: 'A cheque that hasn’t been cashed yet. It will show up in December.', act: 'Leave it open, with a note' },
+  { id: 'rate', when: '27 Nov', what: '$ 1,200 received', guess: 'Booked at ₹ 84.10, but the bank paid ₹ 83.90 to the dollar: a difference of ₹ 240.', act: 'Book the difference' },
 ];
 const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll('$ ', '$\u00a0').replaceAll(' %', '\u00a0%');
 ---
 <form class="win month">
   <div class="bar">
     <strong>November, bank and ledger</strong>
-    <span class="agree"><i class="sq"></i>412 of 418 payments agree</span>
+    <span class="agree"><i class="sq"></i>412 of 418 payments match</span>
   </div>
   <ul>
     {open.map((o) => (
@@ -29,7 +29,7 @@ const nb = (words: string) => words.replaceAll('₹ ', '₹\u00a0').replaceAll('
       </li>
     ))}
   </ul>
-  <p class="left" aria-live="polite"><span class="some"><i class="sq you"></i><b class="count"></b> open. You decide on each of them.</span><span class="none"><i class="sq"></i><b>Everything agrees.</b> The month can be closed, and the note for the file is written: what was open, what was decided, and by whom.</span></p>
+  <p class="left" aria-live="polite"><span class="some"><i class="sq you"></i><b class="count"></b> open. You decide on each of them.</span><span class="none"><i class="sq"></i><b>Everything matches.</b> The month can be closed, and the note for the file is written: what was open, what was decided, and by whom.</span></p>
   <p class="again"><button class="go" type="reset">Open them again</button></p>
 </form>
 
