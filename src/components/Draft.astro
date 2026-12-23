@@ -1,0 +1,57 @@
+---
+/**
+ * Our mark, as a weaver would draw it: on squared paper, where a filled square says that the upright thread lies on top, and
+ * as the cloth that comes of it. The mark is eight squares wide and high; here each of them is three threads. Two fillings
+ * for the same rings, and a choice between them. Radio buttons and CSS, no script.
+ */
+const c = 10, m = 4 * c, unit = 3 * c; // one thread; the margin; one square of the mark
+const ring = (from: number, to: number) => `M${m + from * unit} ${m + from * unit}h${(8 - 2 * from) * unit}v${(8 - 2 * from) * unit}h${-(8 - 2 * from) * unit}z M${m + to * unit} ${m + to * unit}v${(8 - 2 * to) * unit}h${(8 - 2 * to) * unit}v${-(8 - 2 * to) * unit}z`;
+const rings = [{ d: ring(0, 1), up: true }, { d: ring(1, 2), up: false }, { d: ring(2, 3), up: true }];
+---
+<form class="win draft" aria-label="Our mark, on squared paper and as cloth">
+  <input type="radio" name="draft" id="d-paper" checked aria-label="On squared paper" /><input type="radio" name="draft" id="d-cloth" aria-label="As cloth" />
+  <div class="told">
+    <h2>Our mark, as a weaver would draw it</h2>
+    <p>Before a loom starts, the pattern is drawn on squared paper. A dark square means that the upright thread lies on top there. That is how squares become cloth.</p>
+    <p class="choose"><label for="d-paper">On squared paper</label><label for="d-cloth">As cloth</label></p>
+    <p class="city">Coimbatore is a city of looms and foundries. That is where the cloth on these pages comes from, and the pumps in our examples.</p>
+  </div>
+  <svg viewBox="0 0 320 320" role="img" aria-label="Three nested squares, drawn thread by thread">
+    <defs>
+      <pattern id="w-grid" width={c} height={c} patternUnits="userSpaceOnUse"><path d={`M0 0h${c}v${c}H0z`} fill="#fff" /><path d={`M${c} 0v${c}H0`} fill="none" stroke="#c6d1d2" stroke-width=".6" /></pattern>
+      <pattern id="w-full" width={c} height={c} patternUnits="userSpaceOnUse"><path d={`M0 0h${c}v${c}H0z`} fill="#fff" /><rect x=".6" y=".6" width="8.8" height="8.8" rx=".7" fill="#0a3a45" /></pattern>
+      <pattern id="w-half" width={c} height={c} patternUnits="userSpaceOnUse"><path d={`M0 0h${c}v${c}H0z`} fill="#fff" /><rect x=".6" y=".6" width="8.8" height="8.8" rx=".7" fill="#f1d9bd" /></pattern>
+      {/* the upright thread on top: petrol, with the crossing one pressing through from below */}
+      <pattern id="w-up" width={c} height={c} patternUnits="userSpaceOnUse"><path d={`M0 0h${c}v${c}H0z`} fill="#05232b" /><path d="M.7 0h8.6v10H.7z" fill="#0f4a57" /><path d="M2.2 0h2.6v10H2.2z" fill="#2c6f7c" /><path d="M.7 4.4h8.6" stroke="#05232b" stroke-opacity=".28" stroke-width="1.6" /></pattern>
+      {/* the crossing thread on top: gold */}
+      <pattern id="w-over" width={c} height={c} patternUnits="userSpaceOnUse"><path d={`M0 0h${c}v${c}H0z`} fill="#8a5a22" /><path d="M0 .7h10v8.6H0z" fill="#e2b265" /><path d="M0 2.2h10v2.6H0z" fill="#fbe3a4" /><path d="M4.6 .7v8.6" stroke="#8a5a22" stroke-opacity=".25" stroke-width="1.6" /></pattern>
+      {/* the plain ground: one over, one under */}
+      <pattern id="w-plain" width={2 * c} height={2 * c} patternUnits="userSpaceOnUse">
+        <path d="M0 0h20v20H0z" fill="#d9d2c2" />
+        {[[0, 0], [10, 10]].map(([x, y]) => <><path d={`M${x + .7} ${y - .6}h8.6v11.2h-8.6z`} fill="#f3eee2" /><path d={`M${x + 2.4} ${y - .6}h2.4v11.2h-2.4z`} fill="#fffdf7" /></>)}
+        {[[10, 0], [0, 10]].map(([x, y]) => <><path d={`M${x - .6} ${y + .7}h11.2v8.6h-11.2z`} fill="#ebe4d4" /><path d={`M${x - .6} ${y + 2.4}h11.2v2.4h-11.2z`} fill="#faf6ec" /></>)}
+      </pattern>
+    </defs>
+    <g class="paper"><path fill="url(#w-grid)" d="M0 0h320v320H0z" />{rings.map((r) => <path fill={`url(#${r.up ? 'w-full' : 'w-half'})`} d={r.d} />)}</g>
+    <g class="cloth"><path fill="url(#w-plain)" d="M0 0h320v320H0z" />{rings.map((r) => <path fill={`url(#${r.up ? 'w-up' : 'w-over'})`} d={r.d} />)}</g>
+  </svg>
+</form>
+
+<style>
+  .draft { position: relative; display: grid; grid-template-columns: minmax(0, 33fr) minmax(0, 28fr); box-shadow: var(--shadow-page); overflow: clip; }
+  .draft > input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .told { display: flex; flex-direction: column; padding: clamp(1.75rem, 3.4vw, 3rem); }
+  h2 { max-width: 11em; font-size: clamp(1.75rem, 2.9vw, 2.625rem); line-height: 1.1; }
+  .told p { max-width: 31em; margin-top: 1.25rem; color: var(--ink-2); font-size: 1.125rem; line-height: 1.5; }
+  .told .choose { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.75rem; }
+  .choose label { display: flex; align-items: center; min-height: 2.75rem; padding-inline: 1.125rem; border-radius: var(--r); box-shadow: inset 0 0 0 1px #7d898e; color: var(--ink); font-size: 1rem; font-weight: 500; cursor: pointer; transition: background-color .18s ease-out, box-shadow .18s ease-out; }
+  .choose label:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+  .told .city { margin-top: auto; padding-top: 2.5rem; color: var(--ink); }
+  svg { display: block; width: 100%; height: auto; border-inline-start: 1px solid var(--line-2); }
+  .cloth { opacity: 0; transition: opacity .6s ease-out; }
+  #d-cloth:checked ~ svg .cloth { opacity: 1; }
+  #d-paper:checked ~ .told [for='d-paper'], #d-cloth:checked ~ .told [for='d-cloth'] { background: var(--ink); color: #fff; box-shadow: none; }
+  #d-paper:focus-visible ~ .told [for='d-paper'], #d-cloth:focus-visible ~ .told [for='d-cloth'] { outline: 2px solid var(--ink); outline-offset: 3px; }
+  @media (max-width: 61.99rem) { .draft { grid-template-columns: minmax(0, 1fr); } svg { border-inline-start: 0; border-top: 1px solid var(--line-2); } .told .city { margin-top: 1.5rem; padding-top: 0; } }
+  @media (max-width: 47.99rem) { .draft { margin-inline: calc(-1 * var(--gutter) + .5rem); } .told { padding: 1.5rem 1.125rem; } }
+</style>
