@@ -1,0 +1,202 @@
+---
+/**
+ * How we work, from the first message to the end: one thread, and at every step a page in the customer's hand. The visitor
+ * decides as a customer would: "Stop here" really stops it, and the thread goes straight to the end, with whatever exists by
+ * then. Radio buttons and CSS, no script. One made-up example runs through all pages: orders that come by email.
+ */
+const steps = [
+  { id: 'talk', title: 'The first talk', text: 'You write two or three sentences about a job that takes your people too long. A person reads them and writes back to you.',
+    need: 'Two or three sentences. No documents yet.', get: 'A first answer, also when it is “this is no job for a machine”.', decide: 'You decide if we talk on.' },
+  { id: 'case', title: 'One case', text: 'Together we write down what a good result looks like, and how we will measure it. One job, not ten.',
+    need: 'Somebody who does the job today.', get: 'The case, on one page.', decide: 'You decide which case.' },
+  { id: 'data', title: 'Your data', text: 'We look at a sample before we promise anything. Then you hear what is missing, whether training is needed at all, and what it will cost.',
+    need: 'A sample of the papers, by a way we agree on first.', get: 'What we found, and the price.', decide: 'You decide if it is worth it.' },
+  { id: 'test', title: 'The test', text: 'We build it, and we test it on cases from your own files that it has never seen. Your own people judge the answers.',
+    need: 'The people who know what is right, and some of their time.', get: 'Every case, every answer, and what your people said.', decide: 'You decide if it is good enough.' },
+  { id: 'work', title: 'Daily work', text: 'It starts beside your people: it proposes, they approve. Prices and products change, so we keep watching, and what it gets wrong goes into the next training.',
+    need: 'Somebody it may ask.', get: 'A record of what it did, and of what it got wrong.', decide: 'You decide how much it may do alone.' },
+  { id: 'end', title: 'The end', text: 'The work ends when you say so. What we made is yours, and you can go on without us.',
+    need: 'Nothing more.', get: 'Everything that was made for you, and our word in writing that our copies are gone.', decide: '' },
+];
+const wrong = [8, 21, 35, 40, 52], asked = [5, 17, 18, 31, 46, 58]; // of sixty
+---
+<form class="thread" aria-label="From the first talk to the end, step by step">
+  {steps.map((s) => (
+    <section class={`step s-${s.id}`} aria-labelledby={`t-${s.id}`}>
+      <div class="words">
+        <h2 id={`t-${s.id}`}><i class="sq" aria-hidden="true"></i>{s.title}</h2>
+        <p class="text">{s.text}</p>
+        <dl><div><dt>We need</dt><dd>{s.need}</dd></div><div><dt>You get</dt><dd>{s.get}</dd></div></dl>
+        {s.decide && (
+          <fieldset class="ask">
+            <legend class="you"><i class="sq" aria-hidden="true"></i>{s.decide}</legend>
+            <p class="answers">
+              <span><input type="radio" name={s.id} id={`${s.id}-on`} /><label for={`${s.id}-on`}>Go on</label></span>
+              <span><input type="radio" name={s.id} id={`${s.id}-stop`} /><label for={`${s.id}-stop`}>Stop here</label></span>
+            </p>
+          </fieldset>
+        )}
+        {s.id === 'end' && <p class="again"><button class="go" type="reset">Go on after all</button></p>}
+      </div>
+
+      <div class:list={['paper', s.id === 'talk' && 'two']}>
+        {s.id === 'talk' && <div class="mail">
+          <p class="to"><span>To contact@digisquares.com</span><span>An example. We made it up.</span></p>
+          <p>Good morning,</p>
+          <p>our orders come by email, and two of our people type them into the order book until noon. Half of the questions they ask are about part names. Can a machine do the typing?</p>
+          <p>The head of sales, a maker of pumps</p>
+        </div>}
+        {s.id === 'talk' && <div class="mail">
+          <p class="to"><span>Our answer</span></p>
+          <p>Good morning,</p>
+          <p>probably yes, for the orders that come as text. Two questions first. Is it kept what your people typed in for each email? And who knows which part is meant when a customer gives it another name?</p>
+          <p>Digisquares</p>
+        </div>}
+        {s.id === 'case' && <>
+          <h3>The case, on one page</h3>
+          <dl class="fields">
+            <div><dt>The job</dt><dd>Orders that come by email go into the order book.</dd></div>
+            <div><dt>Good means</dt><dd>The right part, the right address, the right number and day, for every line of the order.</dd></div>
+            <div><dt>Measured on</dt><dd>Orders of the past, against what your people typed in.</dd></div>
+            <div><dt>Not part of it</dt><dd>Prices and discounts. They stay with your sales desk.</dd></div>
+          </dl>
+        </>}
+        {s.id === 'data' && <>
+          <h3>What we found, and what it costs</h3>
+          <ul class="found">
+            <li><i class="sq"></i><p><b>Orders in the email itself.</b> Good examples, and the right entry for each.</p></li>
+            <li><i class="sq"></i><p><b>Orders as an attachment.</b> Good too. Three old forms are left out, nobody uses them now.</p></li>
+            <li><i class="sq no"></i><p><b>Orders as a photograph.</b> Nobody kept what was typed in from them. Not in the first step.</p></li>
+          </ul>
+          <dl class="fields">
+            <div><dt>Is training needed?</dt><dd>For the part names, yes. For addresses and days a general model is enough.</dd></div>
+            <div><dt>The price</dt><dd>It stands here before you decide.</dd></div>
+          </dl>
+        </>}
+        {s.id === 'test' && <>
+          <h3>The test</h3>
+          <p class="sixty" role="img" aria-label="Sixty orders the model had never seen. Most answers were right, a few were wrong, and in a few cases it asked a person.">{Array.from({ length: 60 }, (_, i) => <i class:list={['sq', wrong.includes(i) && 'no', asked.includes(i) && 'you']}></i>)}</p>
+          <p class="key"><span><i class="sq"></i>right</span><span><i class="sq no"></i>wrong</span><span><i class="sq you"></i>asked a person</span></p>
+          <p>Every square is one order that it had never seen. Where it was wrong:</p>
+          <ul class="dash"><li>Two customers with the same name in one town.</li><li>“The old one” from a customer who had never bought one.</li></ul>
+          <p><a class="go" href="/custom-ai-training/#test-sheet">Read a whole test sheet</a></p>
+        </>}
+        {s.id === 'work' && <>
+          <h3>What it may do</h3>
+          <table>
+            <thead><tr><th scope="col">An order with</th><th scope="col">At first</th><th scope="col">Later</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">a known customer and a known part</th><td class="you"><i class="sq"></i>your yes</td><td><i class="sq"></i>alone</td></tr>
+              <tr><th scope="row">a new address</th><td class="you"><i class="sq"></i>your yes</td><td class="you"><i class="sq"></i>your yes</td></tr>
+              <tr><th scope="row">another price</th><td><i class="sq no"></i>never</td><td><i class="sq no"></i>never</td></tr>
+            </tbody>
+          </table>
+          <p>What it got wrong is kept, put right by your people, and learned in the next training.</p>
+        </>}
+        {s.id === 'end' && <>
+          <h3>What is in your hands</h3>
+          <ul class="found">
+            <li class="from-case"><i class="sq"></i><p>The case, on one page</p></li>
+            <li class="from-data"><i class="sq"></i><p>What we found in your data</p></li>
+            <li class="from-test"><i class="sq"></i><p>The trained model</p></li>
+            <li class="from-test"><i class="sq"></i><p>The cleaned data it learned from</p></li>
+            <li class="from-test"><i class="sq"></i><p>The test cases, and every result</p></li>
+            <li class="only-talk"><i class="sq no"></i><p>A first answer, and nothing to give back. You have sent us no documents.</p></li>
+          </ul>
+          <p class="gone from-data"><b>And on our side:</b> our copies of your documents are deleted. You get that in writing.</p>
+        </>}
+      </div>
+    </section>
+  ))}
+</form>
+
+<style>
+  .s-talk { padding-top: clamp(3.5rem, 5vw, 4.5rem) !important; }
+  .s-talk .paper { margin-top: clamp(-14rem, -15vw, -9rem); }
+  .step { position: relative; display: grid; grid-template-columns: minmax(0, 27fr) minmax(0, 31fr); gap: 2rem clamp(2.5rem, 6vw, 6.5rem); align-items: start; padding: 0 0 clamp(4rem, 7vw, 6.5rem) 2.75rem; }
+  /* the thread: from square to square, down to the last one */
+  .step:not(.s-end)::before { content: ''; position: absolute; left: .3125rem; top: 0; bottom: 0; width: 1.5px; background: var(--petrol); }
+  .s-end::before { content: ''; position: absolute; left: .3125rem; top: 0; height: 1rem; width: 1.5px; background: var(--petrol); }
+  h2 { position: relative; font-size: clamp(1.75rem, 2.7vw, 2.25rem); line-height: 1.15; }
+  h2 .sq { position: absolute; left: -2.75rem; top: .75rem; }
+  .text { max-width: 30em; margin-top: .875rem; color: var(--ink-2); font-size: 1.125rem; line-height: 1.5; }
+  .words dl { margin-top: 1.25rem; }
+  .words dl div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .75rem; padding-block: .625rem; border-top: 1px solid var(--line-2); }
+  dt { font-weight: 600; }
+  dd { color: var(--ink-2); }
+  .ask { margin-top: 1rem; padding: 1.125rem 1.25rem 1.25rem; }
+  legend { float: left; width: 100%; display: flex; align-items: baseline; gap: .625rem; font-weight: 500; }
+  .answers { clear: both; padding-top: .875rem; margin-top: 0; }
+  .answers > span { position: relative; padding: 0; background: none !important; box-shadow: none !important; min-height: 0; }
+  .answers input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .answers label { display: flex; align-items: center; min-height: 2.75rem; padding-inline: 1.125rem; border-radius: var(--r); background: #fff; box-shadow: inset 0 0 0 1px rgb(10 20 24 / .22); color: var(--ink); font-weight: 500; cursor: pointer; transition: background-color .18s ease-out, box-shadow .18s ease-out; }
+  .answers label:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+  .answers input:checked + label { background: var(--ink); color: #fff; box-shadow: none; }
+  .answers input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 3px; }
+  /* decided: nothing waits for a person here any more */
+  .ask { transition: background-color .25s ease-out; }
+  .ask:has(:checked) { background: var(--mist); }
+  .ask:has(:checked) legend { color: var(--ink); }
+  .ask:has(:checked) legend .sq { background: var(--petrol); }
+
+  /* the page one holds at the end of the step */
+  .paper { padding: 2rem 2.25rem 2.125rem; background: #fff; border-radius: 3px; box-shadow: var(--shadow-page); font-size: 1.0625rem; }
+  .paper > * + * { margin-top: 1.125rem; }
+  .paper h3 { font-size: 1.375rem; }
+  .paper p { color: var(--ink-2); }
+  .paper b { color: var(--ink); }
+  .paper.two { padding: 0; background: none; box-shadow: none; }
+  .two .mail { padding: 2rem 2.25rem 2.125rem; background: #fff; border-radius: 3px; box-shadow: var(--shadow-page); }
+  .two .mail + .mail { width: calc(100% - 2.75rem); margin: 1.25rem 0 0 2.75rem; }
+  .mail > * + * { margin-top: .75rem; }
+  .mail p { color: var(--ink); }
+  .mail .to { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .125rem 1.5rem; padding-bottom: .75rem; border-bottom: 1px solid var(--line-2); color: var(--ink-3); }
+  .fields div { padding-block: .75rem; border-top: 1px solid var(--line-2); }
+  .fields div:last-child { padding-bottom: 0; }
+  .found li { display: grid; grid-template-columns: .75rem minmax(0, 1fr); gap: .875rem; align-items: baseline; padding-block: .625rem; border-top: 1px solid var(--line-2); }
+  .found p { color: var(--ink-2); }
+  .s-end .found p { color: var(--ink); font-weight: 500; }
+  .sixty { display: grid; grid-template-columns: repeat(12, 1fr); gap: .5rem; max-width: 27rem; }
+  .sixty .sq { width: 100%; height: auto; aspect-ratio: 1; border-radius: 2px; }
+  .key { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+  .key span { display: inline-flex; align-items: baseline; gap: .5rem; }
+  .dash li { position: relative; padding-inline-start: 1.25rem; color: var(--ink-2); }
+  .dash li + li { margin-top: .25rem; }
+  .dash li::before { content: '–'; position: absolute; left: 0; }
+  table { width: 100%; border-collapse: collapse; }
+  table th, table td { padding: .6875rem .75rem .6875rem 0; border-top: 1px solid var(--line-2); text-align: start; font-weight: 400; vertical-align: baseline; }
+  thead th { border-top: 0; color: var(--ink-3); }
+  td { white-space: nowrap; font-weight: 500 !important; }
+  td .sq { margin-inline-end: .5rem; }
+  .gone { padding-top: 1.125rem; border-top: 1px solid var(--line-2); }
+
+  /* stopped: the thread goes straight to the end, and the end holds what exists by then */
+  .again, .found .only-talk { display: none; }
+  .thread:has(#talk-stop:checked) :is(.s-case, .s-data, .s-test, .s-work),
+  .thread:has(#case-stop:checked) :is(.s-data, .s-test, .s-work),
+  .thread:has(#data-stop:checked) :is(.s-test, .s-work),
+  .thread:has(#test-stop:checked) .s-work { display: none; }
+  .thread:has(#talk-stop:checked) .s-end :is(.from-case, .from-data, .from-test),
+  .thread:has(#case-stop:checked) .s-end :is(.from-data, .from-test),
+  .thread:has(#data-stop:checked) .s-end .from-test { display: none; }
+  .thread:has(#talk-stop:checked) .found .only-talk { display: grid; }
+  .thread:has([id$='-stop']:checked) .again { display: block; margin-top: 1.25rem; }
+  @supports not selector(:has(a)) { .answers { display: none; } }
+
+  @media (max-width: 61.99rem) { .step { grid-template-columns: minmax(0, 1fr); } .s-talk .paper { margin-top: 0; } }
+  @media (max-width: 47.99rem) {
+    /* one after the other: what happens, the page in your hand, your decision */
+    .step { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+    .words { display: contents; }
+    .words > * { order: 1; }
+    .step .paper { order: 2; margin-top: 1.5rem; }
+    .words > .ask { order: 3; }
+    .answers label { width: 100%; justify-content: center; }
+    .step { padding-inline-start: 1.625rem; padding-bottom: 3.5rem; }
+    h2 .sq { left: -1.625rem; top: .5625rem; }
+    .paper, .two .mail { padding: 1.375rem 1.25rem 1.5rem; }
+    .two .mail + .mail { width: calc(100% - 1.25rem); margin-inline-start: 1.25rem; }
+    .sixty { gap: .375rem; }
+    td { white-space: normal; }
+  }
+</style>
