@@ -87,6 +87,9 @@ h2 span, h3 span { color: var(--ink-3); }
 /* ---- sections */
 .in { max-width: calc(var(--wide) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
 .part { padding-block: clamp(4.5rem, 7.4vw, 6.75rem); }
+/* a long page starts as fast as a short one: what comes after the second section is left out of the first layout, and
+   cloth.js gives each section its turn in an idle moment. Not when the address leads to a place in the page */
+@media screen { main:not(:has(:target)) > :is(section, div):nth-of-type(n + 3) { content-visibility: auto; contain-intrinsic-size: auto 60rem; } }
 .mist { background: var(--mist); }
 .more { margin-top: clamp(2.25rem, 3.4vw, 3rem); }
 /* a list of facts between hairlines: what it is, and what there is to say about it */

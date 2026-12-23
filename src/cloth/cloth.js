@@ -105,3 +105,10 @@ function hold(on) { held = on; for (const c of all) { c.label(); c.look(); } }
 calm.addEventListener('change', () => hold(calm.matches));
 document.addEventListener('visibilitychange', () => { for (const c of all) c.look(); });
 for (const box of document.querySelectorAll('[data-cloth]')) all.push(new Cloth(box));
+
+// The sections further down were left out of the first layout (styles/site.css). Now each gets its turn, when nothing else is to do.
+settled.then(() => {
+  const far = [...document.querySelectorAll('main > *')].filter((part) => getComputedStyle(part).contentVisibility === 'auto');
+  const next = () => { const part = far.shift(); if (!part) return; part.style.contentVisibility = 'visible'; requestAnimationFrame(later); };
+  const later = () => (window.requestIdleCallback ? requestIdleCallback(next, { timeout: 400 }) : setTimeout(next, 50)); later();
+});
