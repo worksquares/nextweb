@@ -1,16 +1,23 @@
 ---
 import Logo from './Logo.astro';
-import { LAST_LINE, LEGAL, NAV } from '../lib/site';
+import { COMPANY, LAST_LINE, LEGAL, NAV } from '../lib/site';
 // the legal pages exist as soon as their texts do
 const there = Object.keys(import.meta.glob('../legal/*.html')).map((f) => f.split('/').pop()!.replace('.html', ''));
 const legal = LEGAL.filter(({ href }) => there.includes(href.split('/')[2]));
+// the home page names the company's number and how to reach it; the address stands on Company and Contact
+const home = Astro.url.pathname === '/';
+const [phone] = COMPANY.phones;
+const [who, ...rest] = LAST_LINE;
 ---
 <footer class="foot">
   <div class="in">
     <a class="brand" href="/" aria-label="Digisquares, home"><Logo /></a>
     <nav aria-label="Pages">{NAV.map(({ href, label }) => <a href={href}>{label}</a>)}<a href="/your-data/">Your data</a><a href="/contact/">Contact</a></nav>
     {legal.length > 0 && <nav aria-label="Legal">{legal.map(({ href, label }) => <a href={href}>{label}</a>)}</nav>}
-    <p class="last">{LAST_LINE.map((words) => <span>{words}</span>)}</p>
+    <p class="last">
+      <span class="who"><span>{who}</span>{home && <><span>CIN {COMPANY.cin}</span><a href={`tel:${phone.dial}`}>{phone.show}</a><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></>}</span>
+      {rest.map((words) => <span>{words}</span>)}
+    </p>
   </div>
 </footer>
 
@@ -22,5 +29,8 @@ const legal = LEGAL.filter(({ href }) => there.includes(href.split('/')[2]));
   nav a { display: block; width: fit-content; padding-block: .1875rem; text-decoration: none; }
   nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .4em; }
   .last { display: flex; flex: 1 0 100%; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line-2); color: var(--ink-3); }
+  .who { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+  .who a { text-decoration: none; }
+  .who a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .4em; }
   @media (max-width: 47.99rem) { .brand { flex: 1 0 100%; } }
 </style>
